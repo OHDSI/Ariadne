@@ -332,6 +332,61 @@ class ParentSelectionConfig:
             self.neighbour_cache_file = resolve_path(self.neighbour_cache_file)
 
 
+PARENT_SCOPES = ("primitive", "any")
+
+
+@dataclass
+class LlmParentSelectionConfig:
+    """Parent selection by an LLM from the nearest SNOMED neighbours and their ancestors.
+
+    ``parent_scope: primitive`` offers only primitive candidates (stated parents for the RF2 export and
+    classifier); ``parent_scope: any`` offers any concept and the result is the final parent set.
+    """
+
+    # Nearest standard SNOMED concepts whose ancestors form the candidate pool.
+    num_neighbours: int = 10
+    # Concepts retrieved per term before exclusions; at least num_neighbours.
+    candidate_pool_size: int = 50
+    min_similarity: float = 0.6
+    # Ancestor levels of each neighbour added to the pool (min_levels_of_separation).
+    ancestor_levels: int = 2
+    parent_scope: str = "primitive"
+    # Maximum number of candidates shown to the LLM (neighbours first, then nearest ancestors).
+    max_candidates: int = 60
+    # Optional cap on the number of parents after removing ancestors of other selections.
+    max_parents: Optional[int] = None
+    # Show, per candidate, its most specific ancestors within the pool.
+    include_pool_parents: bool = True
+    # OMOP concept_id of the root of the allowed parent set (441840 = Clinical finding); also the fallback.
+    root_concept_id: int = 441840
+    # OMOP concept_id of the "Primitive" definition status (900000000000074008).
+    primitive_status_concept_id: int = 40642538
+    # Evaluation guard: drop the source concept and its descendants from the neighbours.
+    exclude_source_descendants: bool = True
+    max_workers: int = 4
+    neighbour_cache_file: str = "data/notebook_results/hierarchy_parent_selection_neighbours.json"
+    responses_folder: str = "data/llm_parent_selector_responses"
+    system_prompt: str = ""
+
+    def __post_init__(self) -> None:
+        if self.num_neighbours < 1:
+            raise ValueError("llm_parent_selection.num_neighbours must be >= 1.")
+        if self.candidate_pool_size < self.num_neighbours:
+            raise ValueError("llm_parent_selection.candidate_pool_size must be >= num_neighbours.")
+        if self.ancestor_levels < 0:
+            raise ValueError("llm_parent_selection.ancestor_levels must be >= 0.")
+        if self.parent_scope not in PARENT_SCOPES:
+            raise ValueError(f"llm_parent_selection.parent_scope must be one of {PARENT_SCOPES}.")
+        if self.max_candidates < 1:
+            raise ValueError("llm_parent_selection.max_candidates must be >= 1.")
+        if self.max_parents is not None and self.max_parents < 1:
+            raise ValueError("llm_parent_selection.max_parents must be >= 1 or null.")
+        if self.neighbour_cache_file:
+            self.neighbour_cache_file = resolve_path(self.neighbour_cache_file)
+        if self.responses_folder:
+            self.responses_folder = resolve_path(self.responses_folder)
+
+
 @dataclass
 class EvaluationConfig:
     """Output  for hierarchy evaluation."""
@@ -430,6 +485,7 @@ class HierarchySettings:
     index_build: IndexBuildConfig = field(default_factory=IndexBuildConfig)
     retrieval: RetrievalConfig = field(default_factory=RetrievalConfig)
     parent_selection: ParentSelectionConfig = field(default_factory=ParentSelectionConfig)
+    llm_parent_selection: LlmParentSelectionConfig = field(default_factory=LlmParentSelectionConfig)
     evaluation: EvaluationConfig = field(default_factory=EvaluationConfig)
     prompts: PromptsConfig = field(default_factory=PromptsConfig)
     # The SNOMED attributes of the pipeline, keyed by pipeline attribute key (``hierarchy.attributes``).

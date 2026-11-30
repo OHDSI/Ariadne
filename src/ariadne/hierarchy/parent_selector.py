@@ -43,7 +43,12 @@ import psycopg
 from psycopg import sql
 
 from ariadne.utils.concurrency import run_concurrently
-from ariadne.utils.settings import ConceptFilterSettings, ParentSelectionConfig, PgvectorSearchSettings
+from ariadne.utils.settings import (
+    ConceptFilterSettings,
+    LlmParentSelectionConfig,
+    ParentSelectionConfig,
+    PgvectorSearchSettings,
+)
 from ariadne.vector_search.pgvector_concept_searcher import PgvectorConceptSearcher
 
 logger = logging.getLogger(__name__)
@@ -273,7 +278,9 @@ def _save_neighbour_cache(cache: dict[str, list[Neighbour]], settings: ParentSel
         json.dump(payload, fh)
 
 
-def retrieve_neighbours(terms: Sequence[str], settings: ParentSelectionConfig) -> dict[str, list[Neighbour]]:
+def retrieve_neighbours(
+    terms: Sequence[str], settings: ParentSelectionConfig | LlmParentSelectionConfig
+) -> dict[str, list[Neighbour]]:
     """Return the ``candidate_pool_size`` most similar standard SNOMED concepts per term.
 
     Results are cached in ``settings.neighbour_cache_file``; only uncached terms are searched.
@@ -339,6 +346,35 @@ def _source_key(entry: dict) -> int | str | None:
     return entry.get("source_key")
 
 
+def filter_neighbours(
+    entries: Sequence[tuple[int | str, str]],
+    neighbours: dict[str, list[Neighbour]],
+    conn: psycopg.Connection,
+    schema: str,
+    settings: ParentSelectionConfig | LlmParentSelectionConfig,
+) -> dict[int | str, list[Neighbour]]:
+    """Return the usable neighbours per source key.
+
+    Drops the source concept and its descendants (when ``exclude_source_descendants``) and neighbours
+    below ``min_similarity``, then keeps the first ``num_neighbours``.
+    """
+    excluded: dict[int, set[int]] = defaultdict(set)
+    if settings.exclude_source_descendants:
+        source_ids = [key for key, _ in entries if isinstance(key, int)]
+        pool_ids = {n.concept_id for hits in neighbours.values() for n in hits}
+        excluded = fetch_descendants(source_ids, pool_ids, conn, schema)
+        for sid in source_ids:
+            excluded.setdefault(sid, set()).add(sid)
+
+    usable: dict[int | str, list[Neighbour]] = {}
+    for key, term in entries:
+        skip = excluded.get(key, set()) if isinstance(key, int) else set()
+        usable[key] = [
+            n for n in neighbours.get(term, []) if n.concept_id not in skip and n.similarity >= settings.min_similarity
+        ][: settings.num_neighbours]
+    return usable
+
+
 def build_stated_parents_map(
     raw_results: list[dict],
     conn: psycopg.Connection,
@@ -366,20 +402,7 @@ def build_stated_parents_map(
     if neighbours is None:
         neighbours = retrieve_neighbours([term for _, term in entries], settings)
 
-    excluded: dict[int, set[int]] = defaultdict(set)
-    if settings.exclude_source_descendants:
-        source_ids = [key for key, _ in entries if isinstance(key, int)]
-        pool_ids = {n.concept_id for hits in neighbours.values() for n in hits}
-        excluded = fetch_descendants(source_ids, pool_ids, conn, schema)
-        for sid in source_ids:
-            excluded.setdefault(sid, set()).add(sid)
-
-    usable: dict[int | str, list[Neighbour]] = {}
-    for key, term in entries:
-        skip = excluded.get(key, set()) if isinstance(key, int) else set()
-        usable[key] = [
-            n for n in neighbours.get(term, []) if n.concept_id not in skip and n.similarity >= settings.min_similarity
-        ][: settings.num_neighbours]
+    usable = filter_neighbours(entries, neighbours, conn, schema, settings)
 
     ancestry = fetch_primitive_ancestry(
         {n.concept_id for hits in usable.values() for n in hits}, conn, schema, settings

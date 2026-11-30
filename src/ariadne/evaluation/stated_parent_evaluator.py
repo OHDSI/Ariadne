@@ -1,7 +1,13 @@
-"""Evaluate selected stated parents against the proximal primitive parents of held-out SNOMED concepts.
+"""Evaluate selected parents against the parents of held-out SNOMED concepts.
 
-For a held-out concept the reference is its proximal primitive parent set: the most specific
-primitive ancestors (within the allowed parent set) in the inferred hierarchy. Outcomes:
+Two references are supported:
+
+- ``proximal_primitive``: the most specific primitive ancestors (within the allowed parent set) in the
+  inferred hierarchy. Used for stated parents that feed the RF2 export and classifier.
+- ``direct``: the direct (inferred) parents within the allowed parent set. Used for
+  ``llm_parent_selection`` with ``parent_scope: any``, where the selected parents are final.
+
+Outcomes:
 
 - ``exact``: the selected parents equal the reference set.
 - ``partial``: at least one reference parent selected; every other selected parent is an ancestor
@@ -19,22 +25,26 @@ import numpy as np
 import pandas as pd
 import psycopg
 
+from ariadne.hierarchy.llm_parent_selector import CandidateVocabulary, fetch_direct_parents
 from ariadne.hierarchy.parent_selector import (
     PrimitiveAncestry,
     fetch_primitive_ancestry,
     proximal_primitive_parents,
 )
-from ariadne.utils.settings import ParentSelectionConfig
+from ariadne.utils.settings import LlmParentSelectionConfig, ParentSelectionConfig
 
 OUTCOMES = ["exact", "partial", "too_general", "wrong", "no_reference"]
+REFERENCES = ("proximal_primitive", "direct")
 
 
 def _concept_id(key) -> int | None:
     return int(key) if isinstance(key, (int, np.integer)) else None
 
 
-def classify_parents(predicted: set[int], expected: set[int], ancestry: PrimitiveAncestry) -> str:
-    """Classify a selected parent set against the reference proximal primitive parents."""
+def classify_parents(
+    predicted: set[int], expected: set[int], ancestry: PrimitiveAncestry | CandidateVocabulary
+) -> str:
+    """Classify a selected parent set against the reference parents."""
     if not expected:
         return "no_reference"
     if predicted == expected:
@@ -52,9 +62,15 @@ def evaluate_stated_parents(
     details: pd.DataFrame,
     conn: psycopg.Connection,
     schema: str,
-    settings: ParentSelectionConfig,
+    settings: ParentSelectionConfig | LlmParentSelectionConfig,
+    reference: str | None = None,
 ) -> pd.DataFrame:
-    """Compare ``build_stated_parents_map`` details with the held-out concepts' proximal primitive parents.
+    """Compare selected parents with the held-out concepts' reference parents.
+
+    Args:
+        details: Details from ``build_stated_parents_map`` or ``build_llm_parents_map``.
+        reference: ``"proximal_primitive"`` or ``"direct"``. Defaults to ``"direct"`` when
+            ``settings.parent_scope == "any"``, else ``"proximal_primitive"``.
 
     Returns:
         One row per source with selected and reference parents and the outcome.
@@ -65,12 +81,20 @@ def evaluate_stated_parents(
         parent_names=("parent_concept_name", lambda s: "; ".join(s)),
     )
     source_ids = [cid for key in selected.index if (cid := _concept_id(key)) is not None]
-    ancestry = fetch_primitive_ancestry(source_ids, conn, schema, settings)
+    if reference is None:
+        reference = "direct" if getattr(settings, "parent_scope", "primitive") == "any" else "proximal_primitive"
+    if reference == "direct":
+        ancestry, reference_parents = fetch_direct_parents(source_ids, conn, schema, settings)
+    elif reference == "proximal_primitive":
+        ancestry = fetch_primitive_ancestry(source_ids, conn, schema, settings)
+        reference_parents = {cid: proximal_primitive_parents(cid, ancestry) for cid in source_ids}
+    else:
+        raise ValueError(f"reference must be one of {REFERENCES}, got {reference!r}.")
 
     rows = []
     for key, row in selected.iterrows():
         cid = _concept_id(key)
-        expected = proximal_primitive_parents(cid, ancestry) if cid is not None else []
+        expected = reference_parents.get(cid, []) if cid is not None else []
         rows.append(
             {
                 "source_concept_id": key,

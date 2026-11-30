@@ -102,6 +102,23 @@ def test_reference_searcher_builds_examples_with_attributes(connection, monkeypa
     assert connection.executed[-1][1] == ([1001, 1002], SETTINGS.snomed_relationships)
 
 
+def test_reference_searcher_uses_configured_top_k_by_default(connection, monkeypatch):
+    searcher = _reference_searcher(
+        monkeypatch,
+        _hits(
+            (1001, "Acute myocardial infarction", 0.02),
+            (1002, "Myocardial infarction", 0.05),
+        ),
+    )
+    connection.responses = [[]]
+
+    result = searcher.search("heart attack")
+
+    assert [example["concept_id"] for example in result.examples] == [1001, 1002]
+    assert searcher._concept_searcher.settings.max_candidates == SETTINGS.retrieval.num_reference_examples * 2
+    assert connection.executed[-1][1] == ([1001, 1002], SETTINGS.snomed_relationships)
+
+
 def test_reference_searcher_returns_no_examples_without_hits(connection, monkeypatch):
     searcher = _reference_searcher(monkeypatch, None, cost=0.123)
 

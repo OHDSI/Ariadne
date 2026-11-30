@@ -207,8 +207,7 @@ def add_concept_context(
         result = connection.execute(query)
         context_df = pd.DataFrame(result.fetchall(), columns=result.keys())
     merged_df = concept_table.merge(context_df, left_on=concept_id_column, right_on="concept_id", how="left")
-    merged_df.drop(columns=["concept_id"], inplace=True)
-    return merged_df
+    return merged_df.drop(columns=["concept_id"])
 
 
 if __name__ == "__main__":

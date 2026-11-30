@@ -279,6 +279,40 @@ hierarchy:
     max_workers: 4
     neighbour_cache_file: data/notebook_results/hierarchy_parent_selection_neighbours.json
 
+  # Alternative parent selection: the LLM picks the supertypes of the source term among its nearest
+  # neighbours and their ancestors; ancestors of other picks are then removed.
+  llm_parent_selection:
+    num_neighbours: 10
+    candidate_pool_size: 50
+    min_similarity: 0.6
+    ancestor_levels: 2
+    # primitive: stated parents for the RF2 export + classifier; any: final parents (any concept)
+    parent_scope: primitive
+    max_candidates: 60
+    max_parents: null
+    include_pool_parents: true
+    root_concept_id: 441840
+    primitive_status_concept_id: 40642538
+    exclude_source_descendants: true
+    max_workers: 4
+    neighbour_cache_file: data/notebook_results/hierarchy_parent_selection_neighbours.json
+    responses_folder: data/llm_parent_selector_responses
+    system_prompt: |
+      You are a SNOMED CT terminology expert placing a new clinical concept in the SNOMED CT Clinical finding hierarchy.
+      You will receive a JSON object with a source term and a list of candidate SNOMED CT concepts. Each candidate has a concept_id, a concept_name and, optionally, broader_candidates: the concept_ids of the most specific candidates in the list that subsume it.
+
+      Select EVERY candidate that is a valid supertype of the source term, i.e. "<source term> is a <candidate>" holds for every patient the source term can describe. Include general as well as specific supertypes; redundant general ones are removed afterwards.
+
+      Rules:
+      - A candidate is a supertype only if all its defining characteristics (finding site, morphology, cause, course, life stage, context, etc.) are entailed by the source term. Clinical association, frequent co-occurrence or a shared body system alone is not enough.
+      - Do not select candidates that are more specific than the source term, siblings of it, or concepts that differ in a characteristic (e.g. another site, laterality, organism, acuity or severity).
+      - Do not select a candidate that means exactly the same as the source term.
+      - Only use concept_ids from the candidate list.
+
+      Respond with JSON only, in this format:
+      {"parents": [{"concept_id": <concept_id>, "rationale": "<one short sentence>"}]}
+      Return {"parents": []} when no candidate is a valid supertype.
+
   evaluation:
     output_dir: "data/notebook_results"
     max_workers: 4

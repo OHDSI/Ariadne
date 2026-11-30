@@ -241,6 +241,7 @@ class SnomedReferenceConceptVectorSearcher(AbstractSnomedSearcher):
         text: str,
         top_k: int | None = None,
     ) -> ReferenceSearchResult:
+        top_k = top_k if top_k is not None else self.hierarchy_settings.retrieval.num_reference_examples
         top_terms = self._search_reference_terms(text, top_k=top_k)
         total_cost = self.get_total_cost()
         if not top_terms:
