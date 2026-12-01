@@ -24,8 +24,9 @@ def evaluate_simple_hierarchy(
     ancestor/descendant of a prediction.
 
     Args:
-        predictions: Columns ``source_concept_id``, ``parent_concept_id``.
-        gold_standard: Columns ``source_concept_id``, ``source_term``, ``target_concept_id``.
+        predictions: Columns ``source_concept_id``, ``parent_concept_id`` (optional ``parent_concept_name``).
+        gold_standard: Columns ``source_concept_id``, ``source_term``, ``target_concept_id`` (optional
+            ``target_concept_name``). Names are added to the per-term output when available.
         hierarchy: Provides ``ancestor_descendant_pairs(ids)``.
 
     Returns:
@@ -36,6 +37,15 @@ def evaluate_simple_hierarchy(
     pred_by_source = {
         sid: set(g["parent_concept_id"].astype(int)) for sid, g in predictions.groupby("source_concept_id")
     }
+
+    names: Dict[int, str] = {}
+    if "target_concept_name" in gold_standard.columns:
+        names.update(zip(gold_standard["target_concept_id"].astype(int), gold_standard["target_concept_name"]))
+    if "parent_concept_name" in predictions.columns:
+        names.update(zip(predictions["parent_concept_id"].astype(int), predictions["parent_concept_name"]))
+
+    def join_names(ids: Iterable[int]) -> str:
+        return "; ".join(names.get(i, "") for i in sorted(ids))
 
     rows = []
     for source_id, gold in gold_by_source.items():
@@ -56,7 +66,9 @@ def evaluate_simple_hierarchy(
                 "source_concept_id": source_id,
                 "source_term": terms[source_id],
                 "gold_parents": ";".join(map(str, sorted(gold))),
+                "gold_parent_names": join_names(gold),
                 "predicted_parents": ";".join(map(str, sorted(predicted))),
+                "predicted_parent_names": join_names(predicted),
                 "exact_precision": exact[0],
                 "exact_recall": exact[1],
                 "exact_f1": exact[2],
