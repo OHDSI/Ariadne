@@ -1,0 +1,138 @@
+import json
+
+import pandas as pd
+
+from ariadne.evaluation.simple_hierarchy_evaluator import evaluate_simple_hierarchy
+from ariadne.simple_hierarchy import llm_parent_reviewer as reviewer_module
+from ariadne.simple_hierarchy.llm_parent_reviewer import LlmParentReviewer
+from ariadne.simple_hierarchy.simple_hierarchy_mapper import SimpleHierarchyMapper, results_to_frames
+from ariadne.simple_hierarchy.vocabulary_hierarchy import lowest_level_concepts
+from ariadne.utils.config_simple_hierarchy import ConfigSimpleHierarchy
+from ariadne.utils.settings import SimpleHierarchySettings
+
+# 1 -> 2 -> 3 (source) ; 1 -> 4 ; 5 unrelated. Edges are (ancestor, descendant).
+PAIRS = {(1, 2), (1, 3), (2, 3), (1, 4)}
+NAMES = {1: "Root", 2: "Mid", 3: "Source", 4: "Side", 5: "Other"}
+SEARCH = [3, 2, 4, 5]
+
+
+class FakeHierarchy:
+    def descendant_ids(self, concept_id):
+        return {d for a, d in PAIRS if a == concept_id} | {concept_id}
+
+    def ancestors(self, concept_ids, max_levels):
+        return {a: NAMES[a] for a, d in PAIRS if d in set(concept_ids)}
+
+    def ancestor_descendant_pairs(self, concept_ids):
+        ids = set(concept_ids)
+        return {(a, d) for a, d in PAIRS if a in ids and d in ids}
+
+
+class FakeSearcher:
+    def __init__(self, ids):
+        self.ids = ids
+        self.calls = 0
+
+    def search_term(self, query):
+        self.calls += 1
+        return pd.DataFrame({"concept_id": self.ids, "concept_name": [NAMES[i] for i in self.ids]})
+
+
+def _settings(tmp_path, **kwargs):
+    return SimpleHierarchySettings(output_folder=str(tmp_path), system_prompt="sys", **kwargs)
+
+
+def _fake_llm(monkeypatch, approved, calls=None):
+    def fake(prompt, **kwargs):
+        if calls is not None:
+            calls.append(prompt)
+        return {
+            "parsed_json": {"approved_concept_ids": approved, "rationale": "r"},
+            "content": "",
+            "usage": {"total_cost_usd": 0.01},
+        }
+
+    monkeypatch.setattr(reviewer_module.gen_ai_api, "get_llm_response", fake)
+
+
+def test_lowest_level_concepts_keeps_different_branches():
+    assert lowest_level_concepts([1, 2, 4], PAIRS) == [2, 4]
+    assert lowest_level_concepts([1, 5], PAIRS) == [1, 5]
+    assert lowest_level_concepts([], PAIRS) == []
+
+
+def test_pool_excludes_source_and_descendants_and_adds_ancestors(tmp_path):
+    mapper = SimpleHierarchyMapper(FakeSearcher(SEARCH), FakeHierarchy(), None, _settings(tmp_path))
+    pool = mapper.build_pool(3, "Source", exclude_concept_ids={3})
+    origins = dict(zip(pool["matched_concept_id"], pool["origin"]))
+    assert origins == {2: "candidate", 4: "candidate", 5: "candidate", 1: "ancestor"}
+
+
+def test_pool_respects_max_candidates(tmp_path):
+    mapper = SimpleHierarchyMapper(FakeSearcher(SEARCH), FakeHierarchy(), None, _settings(tmp_path, max_candidates=1))
+    pool = mapper.build_pool(3, "Source", exclude_concept_ids={3})
+    assert list(pool.loc[pool["origin"] != "ancestor", "matched_concept_id"]) == [2]
+
+
+def test_map_terms_end_to_end_with_caching(tmp_path, monkeypatch):
+    calls = []
+    _fake_llm(monkeypatch, [1, 2, 4, 99], calls)
+    searcher = FakeSearcher(SEARCH)
+    settings = _settings(tmp_path)
+    mapper = SimpleHierarchyMapper(
+        searcher, FakeHierarchy(), LlmParentReviewer("sys", str(tmp_path / "llm")), settings
+    )
+    terms = pd.DataFrame({"source_concept_id": [3], "source_term": ["Source"]})
+    results = mapper.map_terms(terms)
+    assert results[0]["parent_concept_ids"] == [2, 4]  # 99 is not in the pool; 1 has descendants
+    assert (tmp_path / "llm" / "input_3.txt").exists()
+
+    again = mapper.map_terms(terms)
+    assert again[0]["parent_concept_ids"] == [2, 4]
+    assert len(calls) == 1 and searcher.calls == 1
+
+    parents, pool = results_to_frames(results)
+    assert set(parents["parent_concept_id"]) == {2, 4}
+    assert pool["approved"].sum() == 3
+
+
+def test_failed_term_is_reported_not_raised(tmp_path):
+    class Broken(FakeSearcher):
+        def search_term(self, query):
+            return None
+
+    mapper = SimpleHierarchyMapper(Broken([]), FakeHierarchy(), None, _settings(tmp_path))
+    results = mapper.map_terms(pd.DataFrame({"source_concept_id": [3], "source_term": ["Source"]}))
+    assert "error" in results[0]
+    parents, _ = results_to_frames(results)
+    assert parents.empty
+
+
+def test_stale_cache_is_ignored_when_prompt_changes(tmp_path, monkeypatch):
+    calls = []
+    _fake_llm(monkeypatch, [1], calls)
+    reviewer = LlmParentReviewer("sys", str(tmp_path))
+    pool = pd.DataFrame({"matched_concept_id": [1], "matched_concept_name": ["Root"]})
+    reviewer.review(3, "Source", pool)
+    reviewer.review(3, "Source changed", pool)
+    assert len(calls) == 2
+    assert json.loads((tmp_path / "response_3.json").read_text())["approved_concept_ids"] == [1]
+
+
+def test_evaluate_exact_and_lenient():
+    gold = pd.DataFrame(
+        {"source_concept_id": [3, 3, 6], "source_term": ["Source"] * 2 + ["NoPred"], "target_concept_id": [2, 4, 5]}
+    )
+    predictions = pd.DataFrame({"source_concept_id": [3, 3], "parent_concept_id": [1, 4]})
+    per_term, summary = evaluate_simple_hierarchy(predictions, gold, FakeHierarchy())
+    row = per_term.set_index("source_concept_id").loc[3]
+    assert row["exact_precision"] == 0.5 and row["exact_recall"] == 0.5
+    assert row["lenient_precision"] == 1.0 and row["lenient_recall"] == 1.0
+    assert per_term.set_index("source_concept_id").loc[6, "exact_f1"] == 0.0
+    assert summary["n_terms"] == 2
+
+
+def test_repo_config_loads():
+    config = ConfigSimpleHierarchy()
+    assert config.simple_hierarchy.max_candidates == 25
+    assert config.hecate_search.max_candidates >= config.simple_hierarchy.max_candidates

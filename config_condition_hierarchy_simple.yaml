@@ -1,0 +1,48 @@
+# ============================================
+# Simple hierarchy placement configuration
+# (vector search -> ancestors -> LLM review -> lowest-level parents)
+# ============================================
+hecate_search:
+  # Fetch size. Candidates that are excluded (source concept and its descendants) are removed afterwards,
+  # so fetch more than simple_hierarchy.max_candidates.
+  max_candidates: 50
+  substrings_to_remove:
+    - "(machine translation)"
+    - "(disorder)"
+    - "(event)"
+    - "(finding)"
+    - "(procedure)"
+  filter:
+    standard_concept:
+      - S
+    vocabulary_ids:
+      - SNOMED
+    domain_ids:
+      - Condition
+    concept_class_ids:
+      - Clinical Finding
+      - Disorder
+
+simple_hierarchy:
+  gold_standard_file: data/gold_standards/hierarchy_snomed_gs.csv
+  output_folder: data/simple_hierarchy
+  max_candidates: 25
+  max_ancestor_levels: 2
+  # Needed when the source terms are SNOMED concepts themselves (as in the SNOMED gold standard)
+  exclude_source_and_descendants: true
+  # Limit the number of terms for quick runs; null = all
+  max_terms: null
+  max_workers: 4
+  system_prompt: |
+    You are a SNOMED CT expert. Given a source clinical term and a list of candidate SNOMED concepts, select every
+    candidate that is a valid parent of the source term: the source term must be a kind of (a subtype of) the candidate,
+    so that the statement "<source term> is a <candidate>" is clinically correct.
+
+    # Guidelines
+    - Select all valid parents, at any level of specificity; a more general candidate is valid if the source term is a
+      subtype of it. The most specific ones will be determined afterwards.
+    - Do not select candidates that are merely related, or that are narrower than, equivalent in meaning to, or
+      unrelated to the source term.
+    - Pay attention to details such as anatomical site, cause, acuity, severity, and laterality: a candidate that
+      contradicts a detail of the source term is not a valid parent.
+    - Only use concept IDs from the candidate list. Select none if no candidate is valid.

@@ -1,0 +1,73 @@
+from typing import Dict, Iterable, Set, Tuple
+
+import pandas as pd
+
+
+def _prf(tp_pred: int, n_pred: int, tp_gold: int, n_gold: int) -> Tuple[float, float, float]:
+    precision = tp_pred / n_pred if n_pred else 0.0
+    recall = tp_gold / n_gold if n_gold else 0.0
+    f1 = 2 * precision * recall / (precision + recall) if precision + recall else 0.0
+    return precision, recall, f1
+
+
+def evaluate_simple_hierarchy(
+    predictions: pd.DataFrame,
+    gold_standard: pd.DataFrame,
+    hierarchy,
+) -> Tuple[pd.DataFrame, Dict[str, float]]:
+    """Evaluates predicted parents against the gold standard, per source term and macro-averaged.
+
+    Every gold-standard source term is scored; terms without predictions get precision, recall and F1 of 0.
+
+    Exact: predicted and gold parent IDs must be identical. Lenient: a predicted parent counts as correct when it is
+    a gold parent or an ancestor/descendant of one; a gold parent counts as found when it is predicted or an
+    ancestor/descendant of a prediction.
+
+    Args:
+        predictions: Columns ``source_concept_id``, ``parent_concept_id``.
+        gold_standard: Columns ``source_concept_id``, ``source_term``, ``target_concept_id``.
+        hierarchy: Provides ``ancestor_descendant_pairs(ids)``.
+
+    Returns:
+        A per-term DataFrame and a summary dict of macro-averaged metrics.
+    """
+    gold_by_source = {sid: set(g["target_concept_id"].astype(int)) for sid, g in gold_standard.groupby("source_concept_id")}
+    terms = gold_standard.drop_duplicates("source_concept_id").set_index("source_concept_id")["source_term"]
+    pred_by_source = {
+        sid: set(g["parent_concept_id"].astype(int)) for sid, g in predictions.groupby("source_concept_id")
+    }
+
+    rows = []
+    for source_id, gold in gold_by_source.items():
+        predicted: Set[int] = pred_by_source.get(source_id, set())
+        pairs = hierarchy.ancestor_descendant_pairs(gold | predicted) if predicted else set()
+        related = {frozenset(pair) for pair in pairs}
+
+        def is_related(a: int, b: int) -> bool:
+            return a == b or frozenset((a, b)) in related
+
+        exact_hits = predicted & gold
+        exact = _prf(len(exact_hits), len(predicted), len(exact_hits), len(gold))
+        lenient_pred = sum(any(is_related(p, g) for g in gold) for p in predicted)
+        lenient_gold = sum(any(is_related(g, p) for p in predicted) for g in gold)
+        lenient = _prf(lenient_pred, len(predicted), lenient_gold, len(gold))
+        rows.append(
+            {
+                "source_concept_id": source_id,
+                "source_term": terms[source_id],
+                "gold_parents": ";".join(map(str, sorted(gold))),
+                "predicted_parents": ";".join(map(str, sorted(predicted))),
+                "exact_precision": exact[0],
+                "exact_recall": exact[1],
+                "exact_f1": exact[2],
+                "lenient_precision": lenient[0],
+                "lenient_recall": lenient[1],
+                "lenient_f1": lenient[2],
+            }
+        )
+
+    per_term = pd.DataFrame(rows)
+    metric_columns = [c for c in per_term.columns if c.startswith(("exact_", "lenient_"))]
+    summary = {f"macro_{c}": float(per_term[c].mean()) for c in metric_columns} if not per_term.empty else {}
+    summary["n_terms"] = len(per_term)
+    return per_term, summary

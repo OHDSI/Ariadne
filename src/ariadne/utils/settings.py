@@ -424,6 +424,27 @@ class MrcmSettings:
 
 
 @dataclass
+class SimpleHierarchySettings:
+    """Everything the simple vector-search + LLM parent placement workflow needs."""
+
+    gold_standard_file: str = "data/gold_standards/hierarchy_snomed_gs.csv"
+    output_folder: str = "data/simple_hierarchy"
+    # Candidates kept per source term after exclusions (the Hecate fetch size is hecate_search.max_candidates).
+    max_candidates: int = 25
+    max_ancestor_levels: int = 2
+    exclude_source_and_descendants: bool = True
+    max_terms: Optional[int] = None
+    max_workers: int = 4
+    system_prompt: str = ""
+
+    def __post_init__(self) -> None:
+        if self.max_candidates < 1 or self.max_ancestor_levels < 0:
+            raise ValueError("simple_hierarchy.max_candidates must be >= 1 and max_ancestor_levels >= 0.")
+        self.gold_standard_file = resolve_path(self.gold_standard_file)
+        self.output_folder = resolve_path(self.output_folder)
+
+
+@dataclass
 class HierarchySettings:
     """Settings block loaded from the optional top-level ``hierarchy`` config key."""
 
