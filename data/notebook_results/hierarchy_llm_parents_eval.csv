@@ -1,0 +1,276 @@
+source_concept_id,source_term,selected_parents,reference_parents,outcome
+22274,Neoplasm of uncertain behavior of larynx,Neoplasm of uncertain behavior of neck; Neoplasm of uncertain behavior of upper respiratory tract; Neoplasm of uncertain behavior of digestive and respiratory systems,Neoplasm of larynx; Neoplasm of uncertain behavior of neck; Neoplasm of uncertain behavior of upper respiratory tract,wrong
+22288,Hereditary elliptocytosis,Hereditary hemolytic anemia; Anemia due to membrane defect; Autosomal hereditary disorder; Erythrocyte membrane abnormality; Elliptocytosis,Hereditary hemolytic anemia; Erythrocyte membrane abnormality; Congenital hemolytic anemia; Congenital malformation; Developmental hereditary disorder,wrong
+22350,Edema of larynx,Disorder of the larynx; Disorder characterized by edema; Oedema of neck,Disorder of the larynx; Disorder characterized by edema,wrong
+22492,Foreign body in pharynx,Disorder of upper gastrointestinal tract; Foreign body in upper respiratory tract; Disorder of pharynx; Foreign body in digestive tract; Foreign body of neck,Foreign body in upper respiratory tract; Disorder of pharynx; Foreign body in digestive tract,wrong
+22557,Malignant tumor of submandibular gland,Malignant tumor of major salivary gland; Neoplasm of submaxillary gland,Malignant tumor of major salivary gland; Neoplasm of submaxillary gland; Malignant tumor of neck,partial
+22665,Chronic peptic ulcer with hemorrhage AND with perforation but without obstruction,Peptic ulcer with hemorrhage AND with perforation but without obstruction; Chronic peptic ulcer with hemorrhage AND perforation; Disorder of digestive organ,Peptic ulcer with hemorrhage AND with perforation but without obstruction; Chronic digestive system disorder,wrong
+22666,Vomiting after gastrointestinal tract surgery,Gastrointestinal complication; Postoperative vomiting; Complication of surgical procedure,Postoperative vomiting,wrong
+22722,Accessory salivary gland,Accessory salivary gland or duct,Congenital anomaly of salivary gland,wrong
+22820,Tuberculosis of esophagus,Mycobacterial esophagitis; Tuberculosis of gastrointestinal tract,Bacterial esophagitis; Tuberculosis of gastrointestinal tract,wrong
+22871,Neoplasm of uncertain behavior of pineal gland,Neoplasm of uncertain behavior of endocrine glands and nervous system; Neoplasm of uncertain behavior of brain,Neoplasm of uncertain behavior of endocrine glands and nervous system; Neoplasm of uncertain behavior of cerebrum; Neoplasm of pineal gland,partial
+22955,Perforation of esophagus,Gastrointestinal perforation; Laceration of esophagus; Rupture of esophagus,Gastrointestinal perforation; Lesion of esophagus; Esophageal injury,wrong
+23034,Neonatal hypoglycemia,Disorder of glucose metabolism; Neonatal metabolic disorder,Hypoglycemia; Neonatal metabolic disorder,wrong
+23137,Chlamydial pharyngitis,Chlamydia trachomatis infection; Infective pharyngitis; Bacterial upper respiratory infection; Bacterial infection of the digestive tract,Chlamydial infection; Infective pharyngitis; Bacterial upper respiratory infection; Bacterial infection of the digestive tract,wrong
+23164,Disorder of anterior pituitary,Disorder of pituitary gland,Disorder of pituitary gland,exact
+23220,Chronic tonsillitis,Chronic disease of tonsil; Tonsillitis; Chronic inflammatory disorder,Chronic pharyngitis; Chronic disease of tonsil; Tonsillitis,partial
+23237,Acute peptic ulcer with hemorrhage AND obstruction,Peptic ulcer with hemorrhage AND obstruction; Acute peptic ulcer with obstruction; Acute peptic ulcer with hemorrhage; Peptic ulcer with obstruction; Disorder of digestive organ,Peptic ulcer with hemorrhage AND obstruction; Acute peptic ulcer with obstruction; Acute peptic ulcer with hemorrhage,wrong
+23245,Esophageal bleeding,Upper gastrointestinal bleeding; Disorder of esophagus,Upper gastrointestinal bleeding; Disorder of esophagus,exact
+23247,Chronic peptic ulcer with perforation but without obstruction,Peptic ulcer with perforation but without obstruction; Chronic peptic ulcer with perforation,Peptic ulcer with perforation but without obstruction; Chronic peptic ulcer with perforation,exact
+23304,Neck webbing,Clinical finding,Congenital anomaly of skin; Disorder of skin of neck; Skin lesion; Congenital anomaly of neck; Lesion of neck,too_general
+23567,Branchial cleft cyst,Branchial cleft anomaly; Congenital anomaly of neck,Branchial cleft anomaly; Mass of head and/or neck; Cyst,wrong
+26286,Burn of neck,Burn of skin of body region; Disorder of skin of neck; Burn of head AND/OR neck; Injury of neck,Burn of head AND/OR neck; Injury of neck; Lesion of neck,wrong
+23653,Foreign body in esophagus,Disorder of upper gastrointestinal tract; Foreign body in digestive tract; Disorder of digestive organ,Disorder of esophagus; Foreign body in digestive tract,partial
+23731,Benign neoplasm of larynx,Benign neoplasm of upper respiratory tract; Neoplasm of larynx; Benign neoplasm of neck,Benign neoplasm of upper respiratory tract; Neoplasm of larynx; Benign neoplasm of neck,exact
+23798,Acute laryngopharyngitis,Acute laryngitis; Pharyngolaryngitis; Acute pharyngitis; Upper respiratory infection,Acute laryngitis; Pharyngolaryngitis; Acute pharyngitis,wrong
+23806,Atrophy of salivary gland,Lesion of salivary gland; Degenerative disorder,Disorder of salivary gland; Degenerative disorder,wrong
+23808,"Chronic peptic ulcer without hemorrhage, without perforation AND without obstruction","Peptic ulcer without hemorrhage, without perforation AND without obstruction; Chronic peptic ulcer without hemorrhage AND without perforation; Disorder of digestive organ","Peptic ulcer without hemorrhage, without perforation AND without obstruction; Chronic peptic ulcer without hemorrhage AND without perforation",wrong
+23865,Congenital anomaly of pharynx,Congenital malformation of upper alimentary tract; Congenital anomaly of digestive organ; Congenital anomaly of upper respiratory system,Congenital malformation of upper alimentary tract; Congenital anomaly of digestive organ; Congenital anomaly of upper respiratory system; Disorder of pharynx,partial
+23868,Congenital anomaly of esophagus,Congenital malformation of upper alimentary tract; Congenital anomaly of gastrointestinal tract; Congenital anomaly of digestive organ; Disorder of esophagus,Congenital malformation of upper alimentary tract; Congenital anomaly of gastrointestinal tract; Congenital anomaly of digestive organ; Disorder of esophagus,exact
+23986,Disorder of pituitary gland,Disorder of endocrine system,Disorder of endocrine system; Disorder of brain,partial
+24076,Chronic peptic ulcer with hemorrhage AND obstruction,Peptic ulcer with hemorrhage AND obstruction; Chronic peptic ulcer with obstruction; Peptic ulcer with obstruction,Peptic ulcer with hemorrhage AND obstruction; Chronic peptic ulcer with obstruction; Chronic peptic ulcer with hemorrhage,wrong
+24134,Neck pain,Pain finding at anatomical site; Problem of neck,Pain finding at anatomical site; Finding of neck region,wrong
+24148,Congenital diverticulum of pharynx,Congenital deformity of pharynx,Congenital anomaly of pharynx; Lesion of pharynx,wrong
+24198,Contusion of esophagus,Contusion; Closed injury of esophagus,Contusion; Closed injury of esophagus,exact
+24230,Foreign body in larynx,Foreign body in upper respiratory tract; Disorder of the larynx; Foreign body of neck,Foreign body in upper respiratory tract; Disorder of the larynx; Foreign body of neck,exact
+24296,Primary malignant neoplasm of pituitary gland,Malignant tumor of pituitary and hypothalamus; Primary malignant neoplasm of endocrine gland; Malignant neoplasm of pituitary gland and craniopharyngeal duct,Primary malignant neoplasm of cerebrum; Primary malignant neoplasm of endocrine gland; Malignant tumor of pituitary gland,wrong
+24397,"Chronic peptic ulcer with hemorrhage, with perforation AND with obstruction","Peptic ulcer with hemorrhage, with perforation AND with obstruction; Chronic peptic ulcer with hemorrhage AND obstruction; Chronic peptic ulcer with perforation AND obstruction; Chronic peptic ulcer with hemorrhage AND perforation; Peptic ulcer with obstruction","Peptic ulcer with hemorrhage, with perforation AND with obstruction; Chronic peptic ulcer with hemorrhage AND obstruction; Chronic peptic ulcer with perforation AND obstruction; Chronic peptic ulcer with hemorrhage AND perforation",wrong
+24602,Benign neoplasm of esophagus,Benign tumor of digestive organ; Benign neoplasm of gastrointestinal tract; Neoplasm of esophagus,Benign tumor of digestive organ; Benign neoplasm of gastrointestinal tract; Neoplasm of esophagus,exact
+24660,Acute tonsillitis,Acute upper respiratory infection; Infective pharyngitis; Acute pharyngitis; Tonsillitis; Infective disorder of head; Infectious disorder of immune system,Acute pharyngitis; Tonsillitis,wrong
+24818,Injury of neck,Injury of head and/or neck; Disorder of neck,Injury of head and/or neck; Disorder of neck,exact
+24884,Benign neoplasm of carotid body,Benign neoplasm of paraganglion; Neoplasm of carotid body,Benign neoplasm of paraganglion; Neoplasm of carotid body; Benign neoplasm of neck,partial
+24897,Carcinoma in situ of larynx,Carcinoma in situ of upper respiratory tract; Neoplasm of neck,Carcinoma in situ of upper respiratory tract; Neoplasm of larynx,partial
+24966,Esophageal varices,Venous varices; Disorder of esophagus,Abnormality of systemic vein; Disorder of blood vessels of thorax; Trunk varices; Disorder of digestive system,wrong
+24969,Laryngitis,Inflammatory disease of mucous membrane; Inflammatory disorder of upper respiratory tract; Lesion of larynx; Inflammation of specific body organs,Inflammatory disorder of upper respiratory tract; Inflammation of specific body organs; Disorder of the larynx,wrong
+24970,Chronic laryngitis,Laryngitis; Chronic inflammatory disorder; Chronic disease of respiratory system,Laryngitis; Chronic inflammatory disorder; Chronic disease of respiratory system,exact
+24973,Chronic peptic ulcer without hemorrhage AND without perforation but with obstruction,Peptic ulcer without hemorrhage AND without perforation but with obstruction; Chronic peptic ulcer with obstruction,Peptic ulcer without hemorrhage AND without perforation but with obstruction; Chronic peptic ulcer with obstruction; Chronic peptic ulcer without hemorrhage AND without perforation,partial
+24974,Stenosis of larynx,Clinical finding,Lesion of larynx,too_general
+24977,Mucocele of salivary gland,Cyst of salivary gland; Disorder of soft tissue of head; Lesion of soft tissue; Mass of soft tissue,Cyst of salivary gland,wrong
+24978,Chronic adenotonsillitis,Chronic tonsillitis; Chronic adenoiditis; Tonsillar adenitis,Chronic tonsillitis; Chronic adenoiditis,wrong
+25056,Congenital anomaly of neck,Congenital malformation,Congenital malformation; Disorder of neck,partial
+25068,Branchial cleft sinus and fistula,Branchial cleft anomaly; Congenital anomaly of neck,Branchial cleft sinus; Fistula of branchial cleft,wrong
+25189,Malignant tumor of oral cavity,"Malignant neoplasm of lip, oral cavity and pharynx; Malignant tumor of digestive organ; Tumor of oral cavity","Malignant neoplasm of lip, oral cavity and pharynx; Tumor of oral cavity",wrong
+25211,Iatrogenic pituitary disorder,Disorder of pituitary gland; Iatrogenic disorder,Disorder of pituitary gland; Iatrogenic disorder,exact
+25297,Acute pharyngitis,Pharyngitis; Acute disease,Pharyngitis; Acute respiratory disease; Acute digestive system disorder; Acute inflammatory disease,partial
+25486,Primary malignant neoplasm of islets of Langerhans,Malignant tumor of Islets of Langerhans; Primary malignant neoplasm of pancreas,Primary malignant neoplasm of endocrine gland; Primary malignant neoplasm of pancreas; Malignant tumor of endocrine pancreas,wrong
+25572,Disorder of salivary gland,"Disorder of salivary structure; Oral cavity, dental and salivary gland disorder",Salivary gland finding; Disorder of salivary structure,wrong
+25582,Tracheoesophageal fistula,Esophageal fistula; Tracheal fistula,Internal esophageal fistula; Tracheal fistula,partial
+25698,Complication of transplanted pancreas,Disorder of abdomen; Disorder affecting transplanted structure; Complication of surgical procedure; Disorder of digestive organ; Postoperative complication,Disorder of pancreas; Disorder affecting transplanted structure; Postoperative complication; Transplant present,wrong
+25748,Overlapping malignant neoplasm of esophagus,Primary malignant neoplasm of esophagus; Overlapping malignant neoplasm of gastrointestinal tract,Overlapping malignant neoplasm of gastrointestinal tract; Malignant tumor of esophagus,wrong
+25757,Primary malignant neoplasm of aortic body,Primary malignant neoplasm of paraganglion; Neoplasm of aortic body; Malignant neoplasm of endocrine gland; Neoplasm of cardiovascular system,Primary malignant neoplasm of paraganglion; Neoplasm of aortic body,wrong
+25780,Pituitary dwarfism,Growth hormone deficiency; Short stature disorder,Disorder of anterior pituitary; Short stature co-occurrent and due to endocrine disorder; Central nervous system complication,wrong
+25844,Ulcer of esophagus,Lesion of esophagus; Disorder of gastrointestinal tract mucous membrane; Lesion of mucosa; Ulcer,Peptic ulcer; Lesion of esophagus,wrong
+26052,Primary malignant neoplasm of larynx,Primary malignant neoplasm of upper respiratory tract; Primary malignant neoplasm of neck; Malignant tumor of larynx,Primary malignant neoplasm of upper respiratory tract; Primary malignant neoplasm of neck; Malignant tumor of larynx,exact
+26060,Benign neoplasm of tonsil,Benign neoplasm of Waldeyer's ring; Neoplasm of tonsil; Benign neoplasm of lateral wall of oropharynx,Benign neoplasm of Waldeyer's ring; Neoplasm of tonsil; Benign neoplasm of lateral wall of oropharynx,exact
+26069,Postablative testicular hypofunction,Gonad postablative failure; Iatrogenic testicular hypofunction; Testicular hypofunction following procedure,Postsurgical testicular hypofunction; Testicular hypofunction following procedure,wrong
+26141,Barrett's esophagus with esophagitis,Esophagitis; Barrett's esophagus,Esophagitis; Barrett's esophagus,exact
+26213,Congenital salivary gland fistula,Congenital anomaly of salivary gland; Fistula of salivary gland,Congenital anomaly of salivary gland; Fistula of salivary gland,exact
+26361,Primary malignant neoplasm of pineal gland,Primary malignant neoplasm of endocrine gland; Primary malignant neoplasm of brain; Malignant tumor of pineal gland,Primary malignant neoplasm of cerebrum; Primary malignant neoplasm of endocrine gland; Malignant tumor of pineal gland,partial
+26378,Hyperpituitarism,Disorder of anterior pituitary,Disorder of anterior pituitary; Increased hormone production,partial
+26441,Bleeding ulcer of esophagus,Ulcer of esophagus; Esophageal bleeding,Ulcer of esophagus; Peptic ulcer with hemorrhage; Esophageal bleeding,partial
+26459,Acute esophagitis,Esophagitis,Esophagitis,exact
+26638,Primary malignant neoplasm of esophagus,Malignant tumor of esophagus,Primary malignant neoplasm of gastrointestinal tract; Malignant tumor of esophagus,partial
+26662,Testicular hypofunction,Disorder of endocrine testis; Hypogonadism; Endocrine andrology disorder,Male hypogonadism; Decreased hormone production,wrong
+26711,Chronic pharyngitis,Pharyngitis; Chronic inflammatory disorder; Chronic disease of respiratory system; Chronic digestive system disorder,Pharyngitis; Chronic inflammatory disorder; Chronic disease of respiratory system; Chronic digestive system disorder,exact
+26718,Acute peptic ulcer with perforation AND obstruction,Peptic ulcer with perforation AND obstruction; Acute peptic ulcer with obstruction; Peptic ulcer with obstruction,Peptic ulcer with perforation AND obstruction; Acute peptic ulcer with obstruction; Acute peptic ulcer with perforation,wrong
+26719,Chronic laryngotracheitis,Chronic laryngitis and laryngotracheitis; Chronic tracheitis,Chronic laryngitis and laryngotracheitis; Chronic tracheitis,exact
+26727,Hematemesis,Vomiting; Bleeding,Vomiting; Upper gastrointestinal bleeding,partial
+26899,Tuberculous laryngitis,Bacterial upper respiratory infection; Respiratory tuberculosis,Bacterial upper respiratory infection; Infective laryngitis; Respiratory tuberculosis,partial
+26908,Vincent's angina,Acute ulcerative gingivitis; Acute mucositis; Acute necrotizing stomatitis; Ulcerative stomatitis; Necrotizing ulcerative gingivitis; Gingival disease caused by bacteria; Necrotizing ulcerative mucositis; Necrotizing gingivostomatitis; Acute infectious disease,Infective pharyngitis; Bacterial upper respiratory infection; Infection caused by Fusobacterium; Spirochetal infection; Bacterial infection of the digestive tract; Gangrenous pharyngitis,wrong
+26935,Disorder of endocrine testis,Disorder of testis; Endocrine andrology disorder; Endocrine finding,Disorder of testis; Disorder of endocrine gonad,wrong
+27235,Primary malignant neoplasm of carotid body,Malignant neoplasm of carotid body; Primary malignant neoplasm of paraganglion,Primary malignant neoplasm of neck; Malignant neoplasm of carotid body; Primary malignant neoplasm of paraganglion,partial
+27438,Burn of esophagus,Burn of gastrointestinal tract; Burn of internal organ,Burn of gastrointestinal tract; Lesion of esophagus; Burn of internal organ; Esophageal injury,partial
+27516,Neoplasm of uncertain behavior of paraganglia,Neoplasm of uncertain behavior of peripheral nerves and peripheral autonomic nervous system; Neoplasm of uncertain behavior of endocrine gland; Neoplasm of paraganglion,Neoplastic disease of uncertain behavior; Neoplasm of paraganglion,wrong
+27835,Neoplasm of uncertain behavior of pituitary gland,Neoplasm of uncertain behavior of endocrine glands and nervous system; Neoplasm of uncertain behavior of head,Neoplasm of uncertain behavior of endocrine glands and nervous system; Neoplasm of uncertain behavior of cerebrum; Neoplasm of pituitary gland,partial
+27918,Eosinophilic esophagitis,Esophagitis; Lesion of esophagus; Allergic disorder of digestive system,Chronic esophagitis; Chronic disease of immune function; Allergic disorder of digestive system,wrong
+28060,Streptococcal sore throat,Streptococcal infectious disease; Infective pharyngitis; Bacterial upper respiratory infection; Acute pharyngitis; Bacterial infection of the digestive tract,Streptococcal infectious disease; Infective pharyngitis; Bacterial upper respiratory infection; Bacterial infection of the digestive tract,wrong
+28083,Primary malignant neoplasm of pharynx,Primary malignant neoplasm of upper respiratory tract; Malignant tumor of oropharynx; Malignant tumor of hypopharynx,Primary malignant neoplasm of upper respiratory tract; Malignant tumor of pharynx,wrong
+28109,Carcinoma in situ of esophagus,Carcinoma in situ of digestive organ; Carcinoma in situ of gastrointestinal tract; Neoplasm of esophagus,Carcinoma in situ of digestive organ; Carcinoma in situ of gastrointestinal tract; Neoplasm of esophagus,exact
+28115,Benign neoplasm of pineal gland,"Pinealoma; Benign neoplasm of brain, supratentorial; Benign neoplasm of endocrine gland",Benign cerebral tumor; Benign neoplasm of endocrine gland; Neoplasm of pineal gland,wrong
+28356,Overlapping malignant neoplasm of major salivary gland,Malignant tumor of major salivary gland; Malignant neoplasm of oral cavity and lip and salivary gland,Malignant tumor of major salivary gland; Malignant neoplasm of overlapping sites of digestive system,wrong
+28385,Disorder of posterior pituitary,Disorder of pituitary gland,Disorder of pituitary gland,exact
+28403,Gigantism and acromegaly,Hyperpituitarism,Acromegaly; Gigantism,too_general
+28457,Hypertrophy of tonsils,Finding of size of tonsil; Tonsil and/or adenoid hypertrophy; Disorder of tonsil (palatine tonsil),Enlargement of left tonsil; Enlargement of right tonsil; Disorder of tonsil (palatine tonsil),wrong
+28461,Hypertrophy of salivary gland,Lesion of salivary gland; Swelling of salivary gland,Disorder of salivary gland,wrong
+28462,Fistula of salivary gland,Lesion of salivary gland; Fistula of digestive system,Lesion of salivary gland; Oral fistula,partial
+28716,Benign neoplasm of aortic body,Benign neoplasm of endocrine gland; Benign neoplasm of paraganglion; Neoplasm of aortic body; Neoplasm of cardiovascular system,Benign neoplasm of paraganglion; Neoplasm of aortic body,wrong
+28779,Bleeding esophageal varices,Gastroesophageal varices; Esophageal bleeding; Lesion of esophagus; Venous hemorrhage; Esophageal varices,Venous hemorrhage; Esophageal varices; Lesion of soft tissue; Hemorrhage of digestive system,wrong
+28974,Candidiasis of the esophagus,Gastrointestinal candidiasis; Fungal esophagitis,Gastrointestinal candidiasis; Disorder of esophagus,wrong
+29056,Sialoadenitis,Lesion of salivary gland; Inflammation of specific body systems; Inflammatory disorder of head,Disorder of salivary gland; Inflammatory disorder of digestive tract; Inflammation of specific body organs; Inflammatory disorder of head,wrong
+29735,Candidiasis of mouth,Candidiasis; Oral mucosal fungal disease; Disorder of digestive organ,Candidiasis; Infectious disease of digestive tract; Disease of mouth; Infective disorder of head,wrong
+29979,Crushing injury of neck,"Crush injury, face, scalp and neck; Injury of neck",Crushing injury; Injury of neck; Lesion of neck,wrong
+30061,Neoplasm of uncertain behavior of major salivary gland,Tumor of salivary gland; Neoplasm of uncertain behavior of digestive organ; Neoplasm of uncertain behavior of head; Neoplasm of uncertain behavior of digestive and respiratory systems,Neoplasm of major salivary gland; Neoplasm of uncertain behavior of oral cavity; Neoplasm of uncertain behavior of digestive organ,wrong
+30124,Obstruction of larynx,Lesion of larynx; Upper respiratory tract obstruction,Upper respiratory tract obstruction; Disorder of the larynx,wrong
+30133,Acute laryngitis,Laryngitis; Acute respiratory disease; Acute inflammatory disease,Laryngitis; Acute laryngitis and/or tracheitis,partial
+30163,Cellulitis and abscess of neck,Inflammation of specific body structures or tissue; Disorder of neck,Cellulitis of neck; Abscess of neck,too_general
+30234,Neck sprain,Sprain of spinal ligament; Dislocations/sprains/strains; Injury of cervical spine; Lesion of neck,Sprain of joint; Injury of neck; Musculoskeletal disorder of the neck; Lesion of neck,wrong
+30274,Full thickness burn of neck,Burn of skin of body region; Full thickness burn of head and/or neck; Burn of neck; Disorder of skin of neck,Full thickness burn of head and/or neck; Burn of neck; Disorder of skin AND/OR subcutaneous tissue of neck,wrong
+30284,Motion sickness,Disease,Nausea; Effect of exposure to physical force,wrong
+30333,Gonorrhea of pharynx,Infective pharyngitis; Bacterial upper respiratory infection; Gonorrhea; Bacterial infection of the digestive tract,Bacterial upper respiratory infection; Gonorrhea; Bacterial infection of the digestive tract; Disorder of pharynx,wrong
+30346,Primary malignant neoplasm of neck,Malignant tumor of neck,Primary malignant neoplasm; Malignant tumor of neck,partial
+30356,Benign neoplasm of pharynx,"Benign neoplasm of lip, oral cavity and pharynx; Benign neoplasm of upper respiratory tract; Neoplasm of pharynx","Benign tumor of digestive organ; Benign neoplasm of lip, oral cavity and pharynx; Benign neoplasm of upper respiratory tract; Neoplasm of pharynx",partial
+30361,Hypoglycemic disorder,Disorder of glucose regulation; Disorder of glucose metabolism; Disorder of endocrine system,Disorder of glucose regulation,wrong
+30439,Acute peptic ulcer with perforation but without obstruction,Peptic ulcer with perforation but without obstruction; Acute peptic ulcer with perforation,Peptic ulcer with perforation but without obstruction; Acute peptic ulcer with perforation,exact
+30441,Sialolithiasis,Disorder of salivary gland; Calculus finding,Lesion of salivary gland; Calculus finding,partial
+30442,Chronic peptic ulcer with perforation AND obstruction,Peptic ulcer with perforation AND obstruction; Chronic peptic ulcer with obstruction; Chronic peptic ulcer with perforation; Peptic ulcer with obstruction,Peptic ulcer with perforation AND obstruction; Chronic peptic ulcer with obstruction; Chronic peptic ulcer with perforation,wrong
+30679,Benign neoplasm of major salivary gland,Neoplasm of major salivary gland; Benign tumor of salivary gland,Neoplasm of major salivary gland; Benign tumor of salivary gland,exact
+30753,Esophagitis,Disorder of esophagus,Inflammatory disorder of digestive tract; Inflammation of specific body organs; Disorder of esophagus,partial
+30770,Chronic peptic ulcer with hemorrhage but without obstruction,Peptic ulcer with hemorrhage but without obstruction; Chronic peptic ulcer with hemorrhage,Peptic ulcer with hemorrhage but without obstruction; Chronic peptic ulcer with hemorrhage,exact
+31057,Disorder of pharynx,Disorder of upper gastrointestinal tract; Disorder of upper respiratory system; Disorder of digestive organ; Disorder of head; Disorder of neck,Disorder of upper digestive tract; Disorder of upper respiratory system; Disorder of digestive organ; Finding of pharynx,wrong
+31335,Acute peptic ulcer with hemorrhage but without obstruction,Peptic ulcer with hemorrhage but without obstruction; Acute peptic ulcer with hemorrhage,Peptic ulcer with hemorrhage but without obstruction; Acute peptic ulcer with hemorrhage,exact
+31386,Congenital absence of salivary gland,Congenital anomaly of salivary gland,Congenital anomaly of salivary gland; Congenital absence of mouth,partial
+31509,Primary malignant neoplasm of tonsil,Primary malignant neoplasm of lateral wall of oropharynx; Malignant tumor of tonsil,Primary malignant neoplasm of Waldeyer's ring; Primary malignant neoplasm of lateral wall of oropharynx; Malignant tumor of tonsil,partial
+31597,Acute laryngotracheitis,Acute laryngitis; Acute tracheitis; Infective laryngitis; Laryngotracheitis; Infectious disorder of trachea; Acute lower respiratory tract infection,Acute laryngitis; Acute tracheitis; Laryngotracheitis,wrong
+31598,Hypertrophy of tonsils AND adenoids,Hypertrophy of tonsils; Hypertrophy of adenoids; Tonsil and/or adenoid hypertrophy,Hypertrophy of tonsils; Hypertrophy of adenoids,wrong
+31602,Disorder of the larynx,Disorder of upper respiratory system; Disorder of neck,Disorder of upper respiratory system; Disorder of neck; Larynx finding,partial
+31609,Abscess of salivary gland,Lesion of salivary gland; Abscess,Lesion of salivary gland; Mass of salivary gland; Abscess of oral tissue,partial
+31610,Disorder of esophagus,Disorder of upper gastrointestinal tract; Disorder of digestive organ,Disorder of upper gastrointestinal tract; Disorder of digestive organ; Finding of esophagus,partial
+31668,Acquired deformity of neck,Disorder of neck; Deformity of neck,Disorder of neck; Deformity of neck,exact
+31821,Disorder of endocrine system,Disorder of body system,Disorder of body system,exact
+31884,Acquired diverticulum of esophagus,Esophageal diverticulum,Esophageal diverticulum,exact
+72245,Chlamydial infection of lower genitourinary tract,Genitourinary chlamydia infection,Genitourinary chlamydia infection,exact
+72332,Serous labyrinthitis,Labyrinthitis,Labyrinthitis,exact
+72390,Obstetric non-purulent mastitis,Disorder of puerperium; Obstetric mastitis,Obstetric mastitis,wrong
+72398,Arthropathy in Behcet's syndrome,Arthropathy associated with another disorder,Arthropathy associated with another disorder,exact
+72403,Hemarthrosis of the ankle and/or foot,Joint effusion of ankle AND/OR foot; Hemarthrosis,Disorder of joint of ankle and/or foot; Hemarthrosis,wrong
+72404,Joint stiffness,Joint function disorder; Joint finding; Stiffness,Stiffness; Finding of joint movement,wrong
+72405,Degenerative joint disease of shoulder region,Osteoarthritis; Arthritis of shoulder region joint; Finding of shoulder joint,Osteoarthritis; Arthritis of shoulder region joint,wrong
+72407,Effusion of joint of shoulder region,Effusion of joint; Disorder of upper limb,Effusion of joint; Disorder of joint of shoulder region,partial
+72410,Infection of bone,Disorder of bone; Musculoskeletal infective disorder,Disorder of bone; Musculoskeletal infective disorder,exact
+72413,Nontraumatic rupture of muscle,Rupture of skeletal muscle; Nontraumatic injury,Rupture of muscle; Nontraumatic injury,wrong
+72418,Scoliosis deformity of spine,Curvature of spine; Disorder of musculoskeletal system; Rotational deformity of spine,Curvature of spine; Disorder of musculoskeletal system,wrong
+72421,Solitary bone cyst,Bone cyst,Bone cyst,exact
+72434,Congenital hydrocele,Congenital malformation of genital organs; Lesion of genitalia,Congenital abnormality of scrotum; Lesion of genitalia,partial
+72459,Closed fracture of two ribs,Closed fracture of multiple ribs; Fracture of two ribs,Closed fracture of multiple ribs; Fracture of two ribs,exact
+72460,Open fracture of seven ribs,Fracture of seven ribs; Open fracture of multiple ribs,Fracture of seven ribs; Open fracture of multiple ribs,exact
+72468,Open dislocation of jaw,Traumatic dislocation of temporomandibular joint; Open traumatic dislocation of joint; Open wound of head AND/OR neck,Open wound of face; Open wound of jaw; Traumatic dislocation of temporomandibular joint; Open traumatic dislocation of joint,partial
+72469,Closed traumatic dislocation of joint of shoulder region,Closed traumatic dislocation of joint; Traumatic dislocation of shoulder region,Closed traumatic dislocation of joint; Traumatic dislocation of shoulder region,exact
+72486,Blister of elbow without infection,"Superficial injury of elbow, forearm and wrist; Blister of skin without infection",Blister of skin without infection; Injury of elbow; Disorder of skin of upper limb; Soft tissue lesion of elbow region,wrong
+72487,Crushing injury of foot,Crushing injury of lower limb; Injury of free lower limb,Injury of foot; Crushing injury of lower limb,partial
+72516,Burn of knee,Burn of lower limb; Injury of free lower limb,Burn of lower limb; Injury of knee,partial
+72521,Immersion foot,Effects of exposure to extreme temperature; Cold-induced dermatosis; Injury of integument; Injury of soft tissue; Cold injury,Injury of foot; Lesion of skin of foot; Injury to skin caused by trauma; Late effect of injury; Cold-induced dermatosis; Cold injury,wrong
+72562,Gonococcal spondylitis,Osteomyelitis of vertebra; Infection of musculoskeletal system caused by Neisseria gonorrhoeae; Gonorrhea,Spondylitis; Infection of musculoskeletal system caused by Neisseria gonorrhoeae; Gonorrhea; Infection of vertebra,wrong
+72566,"Primary malignant neoplasm of pelvic bones, sacrum and coccyx","Primary malignant neoplasm of pelvis; Primary malignant neoplasm of musculoskeletal system; Malignant neoplasm of pelvic bones, sacrum and coccyx","Primary malignant neoplasm of bone; Primary malignant neoplasm of pelvis; Malignant neoplasm of pelvic bones, sacrum and coccyx",partial
+72576,Benign neoplasm of breast,Neoplasm of breast; Benign neoplasm of thorax,Neoplasm of breast; Benign neoplasm of thorax,exact
+72578,Neoplasm of uncertain behavior of breast,Neoplasm of uncertain behavior of trunk,Neoplasm of breast; Neoplasm of uncertain behavior of trunk,partial
+72618,Disorder of skeletal muscle,"Muscle, ligament and fascia disorders; Disorder of muscle; Skeletal muscle problem; Neuromuscular disorder",Disorder of muscle; Disorder of soft tissue; Disorder of musculoskeletal system,wrong
+72708,Traumatic arthropathy of the shoulder region,Traumatic arthropathy of upper extremity; Disorder of joint of shoulder region,Injury of shoulder region; Traumatic arthropathy of upper extremity; Disorder of joint of shoulder region,partial
+72711,Shoulder stiff,Limitation of joint movement; Joint stiffness; Finding of shoulder joint; Problem of shoulder,Decreased range of shoulder movement; Joint stiffness,wrong
+72712,Synovial cyst,Disorder of soft tissue; Disorder of musculoskeletal system,Disorder of synovial membrane; Lesion of soft tissue; Mass of musculoskeletal structure; Cyst; Mass of soft tissue,too_general
+72715,Exostosis,Disorder of body system,Disorder of bone; Mass of musculoskeletal structure,too_general
+72717,Postoperative heterotopic calcification,Heterotopic ossification; Lesion of soft tissue,Calcinosis; Postoperative complication,wrong
+72737,Microcalcifications of the breast,Calcification of breast; Finding of lesion,Calcification of breast,wrong
+72745,Open dislocation of elbow,Traumatic dislocation of elbow joint; Open traumatic dislocation of joint; Open wound of upper limb,Traumatic dislocation of elbow joint; Open wound of elbow; Open traumatic dislocation of joint,partial
+72757,Open wound of shoulder region with complication,Open wound of shoulder region; Injury of shoulder and upper arm,,no_reference
+72817,Tuberculosis of urinary organs,Bacterial urinary infection; Tuberculosis of genitourinary system; Inflammation of specific body organs,Disorder of urinary tract; Bacterial urinary infection; Tuberculosis of genitourinary system,wrong
+72857,Late effect of rickets,Disorder of skeletal system; Sequela of disorder,Disorder of bone; Sequela of disorder,partial
+72926,Labyrinthine fistula,Ear lesion; Fistula,Labyrinthine disorder; Ear lesion; Fistula,partial
+72984,Reactive arthritis of joint of shoulder region due to and following dysentery,Arthritis of shoulder region joint; Post-dysenteric reactive arthritis; Inflammation of shoulder joint,Arthritis of shoulder region joint; Post-dysenteric reactive arthritis,wrong
+73122,Tuberculosis of knee,Tuberculous arthritis; Disorder of lower limb; Inflammatory disorder of extremity,Tuberculous arthritis; Arthritis of knee,partial
+72986,Disorder of lower leg,Disorder of free lower limb,Disorder of free lower limb,exact
+72988,Pyogenic arthritis of hand,Pyogenic bacterial arthritis; Infective arthritis of joint of hand,Suppurative arthritis; Infective arthritis of joint of hand,wrong
+72989,"Arthropathy associated with mycoses, of the ankle and/or foot",Arthropathy associated with a mycosis; Disorder of joint of ankle and/or foot,Arthropathy associated with a mycosis; Disorder of joint of ankle and/or foot,exact
+72991,Traumatic arthropathy of multiple sites,Traumatic arthropathy; Polyarthropathy,Traumatic arthropathy; Polyarthropathy,exact
+72992,Allergic arthritis,Arthritis; Disorder of immune function,Arthropathy associated with a hypersensitivity reaction; Non-IgE-mediated allergic disorder,too_general
+72995,Contracture of joint of hand,Disorder of hand; Deformity of hand; Arthropathy; Contracture of joint; Joint deformity,Disorder of hand; Deformity of hand; Contracture of joint,wrong
+72997,Articular cartilage disorder of upper arm,Disorder of upper arm; Articular cartilage disorder,Disorder of upper arm; Articular cartilage disorder,exact
+73001,Myositis,Disorder of skeletal muscle,Inflammation of specific body organs; Disorder of skeletal muscle; Inflammatory disorder of musculoskeletal system,partial
+73008,Enthesopathy,Clinical finding,Disorder of musculoskeletal system,too_general
+73017,Congenital anomaly of toe,Toe finding; Congenital deformity of foot; Congenital anomaly of digit; Congenital anomaly of musculoskeletal system,Congenital anomaly of foot; Disorder of toe; Congenital anomaly of digit,wrong
+73019,Breast engorgement in newborn,Engorgement of breasts; Disorder of breast; Finding of neonate,Engorgement of breasts; Disorder of breast; Neonatal disorder,partial
+73021,Bilateral congenital dislocation of hip,Bilateral congenital deformity of hip joints; Congenital dislocation of hip; Disorder of pelvic girdle,Congenital dislocation of left hip; Congenital dislocation of right hip; Arthropathy of bilateral hip joints,wrong
+73036,Closed fracture of olecranon process of ulna,Closed fracture of proximal end of ulna; Fracture of olecranon; Closed fracture involving joint,Closed fracture of proximal end of ulna; Fracture of olecranon; Closed fracture involving joint,exact
+73041,Closed fracture of five ribs,Closed fracture of multiple ribs; Fracture of five ribs,Closed fracture of multiple ribs; Fracture of five ribs,exact
+73042,Open fracture finger middle phalanx,Open fracture of phalanx of finger,Open fracture of phalanx of finger; Fracture of middle phalanx of finger,partial
+73043,Open dislocation of glenohumeral joint,Open dislocation of shoulder region; Dislocation of shoulder joint,Open dislocation of shoulder region; Traumatic arthropathy of shoulder; Dislocation of shoulder joint,partial
+73045,Sprain of hand,Injury of hand; Sprain of wrist and/or hand; Dislocations/sprains/strains; Disorder of joint region,Traumatic arthropathy of the hand; Sprain of wrist and/or hand; Lesion of joint; Injury of ligament of hand,wrong
+73065,Contusion of genital organ,Genital injury; Lesion of genitalia; Contusion of trunk; Pelvic injury,Genital injury; Lesion of genitalia; Contusion of trunk,wrong
+73072,Crushing injury of upper arm,Injury of upper arm; Crushing injury of upper limb,Injury of upper arm; Crushing injury of upper limb,exact
+73075,Contusion of upper limb,Contusion; Superficial injury of upper limb,Contusion; Injury of upper extremity,wrong
+73085,Injury of superficial femoral artery,Injury of femoral artery; Disorder of thigh,Injury of femoral artery; Injury of thigh,partial
+73089,Contusion of buttock,Contusion of pelvic region; Superficial injury of buttock,Contusion of trunk; Contusion of lower limb; Injury of buttock,wrong
+73090,Contusion of foot,Contusion of lower limb; Injury of free lower limb; Finding of ankle or foot,Injury of foot; Contusion of lower limb,partial
+73091,Deep third degree burn of breast,Third degree burn of breast; Deep third degree burn of trunk; Deep third degree burn of chest wall; Lesion of skin of breast,Third degree burn of breast; Deep third degree burn of trunk,wrong
+73153,Malignant neoplasm of lateral wall of urinary bladder,Malignant neoplasm of urinary bladder; Neoplasm of lateral wall of urinary bladder,Malignant neoplasm of urinary bladder; Neoplasm of lateral wall of urinary bladder,exact
+73231,Arthralgia of temporomandibular joint,Finding of temporomandibular joint,Pain in face; Pain of joint; Jaw pain; Finding of temporomandibular joint,partial
+73241,Anal and rectal polyp,Anorectal disorder; Disorder of lower gastrointestinal tract; Disorder of digestive organ,Rectal polyp; Anal polyp,too_general
+73287,Crystal arthropathy of ankle AND/OR foot,Crystal arthropathy; Disorder of free lower limb,Crystal arthropathy; Disorder of joint of ankle and/or foot,partial
+73289,Pathological dislocation of multiple joints,Pathological dislocation of joint,Polyarthropathy; Pathological dislocation of joint,partial
+73290,Contracture of joint,Disorder of soft tissue; Deformity of tissue; Disorder of musculoskeletal system,Limitation of joint movement; Movement disorder; Disorder of joint region; Deformity,wrong
+73291,Palindromic rheumatism of ankle and/or foot,Lower limb joint arthritis; Disorder of joint of ankle and/or foot; Palindromic rheumatism,Lower limb joint arthritis; Disorder of joint of ankle and/or foot; Palindromic rheumatism,exact
+73300,Radial styloid tenosynovitis,Extensor tenosynovitis of wrist; Stenosing tenosynovitis,Disorder of soft tissue of upper limb; Tenosynovitis; Inflammatory disorder of extremity,wrong
+73302,Curvature of spine,Disorder of spinal region; Deformity of spine,Disorder of spinal region; Deformity of spine,exact
+73307,Transverse deficiency of lower limb,Reduction deformity of lower limb; Partial congenital absence of limb,Congenital anomaly of lower limb; Aplasia of limb; Absence of lower limb,wrong
+73313,Longitudinal deficiency of tarsal bone,Congenital anomaly of tarsal bone; Longitudinal deficiency of foot; Congenital undergrowth of partial lower limb,Congenital abnormal shape of tarsal bone; Congenital deformity of foot; Congenital undergrowth of partial lower limb; Congenital deformity of musculoskeletal system; Deformity of bone in foot,wrong
+73318,Polydactyly of fingers,Polydactyly; Congenital anomaly of finger,Polydactyly; Congenital anomaly of finger,exact
+73334,Closed posterior dislocation of elbow,Closed traumatic dislocation of elbow joint,Dislocation of elbow joint,wrong
+73335,Closed posterior dislocation of proximal end of tibia,Closed traumatic dislocation of joint; Dislocation of knee joint; Traumatic displacement of bone; Injury of tibia,Disorder of lower leg; Dislocation of knee joint; Displacement of bone; Finding of bone of lower limb,wrong
+73336,Closed traumatic dislocation ankle joint,Traumatic dislocation of ankle joint; Closed traumatic dislocation of joint,Traumatic dislocation of ankle joint; Closed traumatic dislocation of joint,exact
+73338,Sprain of lateral collateral ligament of knee,Injury of lateral collateral ligament of knee; Sprain of knee; Dislocations/sprains/strains,Injury of lateral collateral ligament of knee; Sprain of knee,wrong
+73341,Closed fracture of head of radius,Fracture of radial head; Closed fracture of proximal epiphysis of radius,Fracture of radial head; Closed fracture involving joint; Closed fracture of proximal epiphysis of radius,partial
+73343,Closed posterior dislocation of hip,Closed traumatic dislocation of hip; Posterior traumatic dislocation of hip,Dislocation of hip joint,wrong
+73349,Injury of rectum without open wound into abdominal cavity,Lesion of rectum; Injury of rectum; Injury of intestine without open wound into abdominal cavity,Lesion of rectum; Injury of rectum; Injury of intestine without open wound into abdominal cavity,exact
+73361,Abrasion and/or friction burn of elbow with infection,"Superficial injury of elbow; Abrasion and/or friction burn of upper limb, infected","Superficial injury of elbow; Abrasion and/or friction burn of upper limb, infected; Superficial injury of elbow with infection",partial
+73362,Crushing injury of multiple sites of upper limb,Crushing injury of multiple sites; Crushing injury of upper limb; Multiple injuries of upper limb,Crushing injury of multiple sites; Crushing injury of upper limb,wrong
+73365,Epidermal burn of elbow,Epidermal burn of upper limb; Burn of elbow,Epidermal burn of upper limb; Burn of elbow; Superficial injury of elbow,partial
+73366,Crushing injury of lower leg,Injury of lower leg; Crushing injury of lower limb,Injury of lower leg; Crushing injury of lower limb,exact
+73372,Burn of breast,Burn of skin; Burn of chest wall,Burn of trunk; Lesion of breast; Injury of breast,wrong
+73373,Epidermal burn of upper limb,Burn of skin of body region; Epidermal burn of skin; Burn of upper limb; Disorder of skin of upper limb,Burn of skin of body region; Epidermal burn of skin; Burn of upper limb; Superficial injury of upper limb,partial
+73378,Frostbite of foot,Frostbite; Effect of exposure to external cause,Injury of foot; Frostbite,wrong
+73383,Full thickness burn of foot,Burn of skin of body region; Burn of foot; Full thickness burn of lower limb; Disorder of skin of lower limb,Burn of foot; Full thickness burn of lower limb; Soft tissue lesion of foot region,wrong
+73409,Primary anal syphilis,Primary extragenital syphilis; Anal infection; Bacterial gastrointestinal infectious disease; Disorder of lower gastrointestinal tract; Disorder of digestive organ; Syphilitic chancre,Primary extragenital syphilis; Anal infection; Bacterial gastrointestinal infectious disease,wrong
+73550,Crystal arthropathy of elbow,Crystal arthropathy; Arthropathy of elbow,Crystal arthropathy; Arthropathy of elbow,exact
+73553,Arthropathy,Disorder of skeletal system,Disorder of skeletal system; Joint finding; Disorder of joint region,partial
+73555,Transient arthropathy of the pelvic region and thigh,Transient arthropathy,Transient arthropathy,exact
+73557,Allergic arthritis of the pelvic region and thigh,Allergic arthritis,Allergic arthritis,exact
+73560,Calcaneal spur,Exostosis of foot; Osteophyte of bone,Finding of bone of foot; Mass of foot; Mass of musculoskeletal structure,wrong
+73561,Loose body in joint of shoulder region,Loose body in joint; Disorder of upper limb,Loose body in joint; Disorder of joint of shoulder region,partial
+73564,Full thickness rotator cuff tear,Rupture of rotator cuff of shoulder,Injury of rotator cuff,wrong
+73568,Palindromic rheumatism of shoulder region,Palindromic rheumatism; Disorder of upper limb; Inflammatory disorder of extremity,Arthritis of shoulder region joint; Palindromic rheumatism,partial
+73571,Pathological fracture,Fracture of bone,Fracture of bone,exact
+73574,Nonunion of fracture,Disorder of fracture healing,Disorder of fracture healing,exact
+73575,Deformity of toe,Disorder of toe; Deformity of foot,Toe finding; Deformity of foot,wrong
+73580,Reduction deformity of lower limb,Longitudinal deficiency of limb; Disorder of lower limb; Deformity of lower limb,Longitudinal deficiency of limb; Congenital deformity of lower limb,partial
+73609,Open fracture of clavicle,Shoulder fracture - open; Fracture of clavicle,Shoulder fracture - open; Open wound of front wall of thorax; Fracture of clavicle,partial
+73614,Closed fracture of seven ribs,Closed fracture of multiple ribs; Fracture of seven ribs,Closed fracture of multiple ribs; Fracture of seven ribs,exact
+73616,Open fracture of lunate bone of wrist,Fracture of lunate bone of wrist; Open fracture of carpal bone,Fracture of lunate bone of wrist; Open fracture of carpal bone,exact
+73649,Contusion of finger,Injury of finger; Contusion of hand,Injury of finger; Contusion of hand,exact
+73673,Disorder of prosthetic joint,Complication of internal prosthetic device; Complication associated with musculoskeletal implant; Complication of surgical procedure; Postoperative complication; Disorder of skeletal system; Disorder of joint region,Complication of internal prosthetic device; Arthropathy,wrong
+73686,Tuberculosis of genitourinary system,Infection caused by Mycobacterium tuberculosis; Granulomatous disorder; Infectious disease of genitourinary system; Inflammation of specific body systems,Tuberculosis; Inflammatory disorder of genitourinary system; Bacterial urogenital infection; Granulomatous disorder,wrong
+73712,Malignant neoplasm of dome of urinary bladder,Primary malignant neoplasm of urinary bladder; Neoplasm of dome of urinary bladder,Malignant neoplasm of urinary bladder; Neoplasm of dome of urinary bladder,wrong
+73723,Benign neoplasm of epididymis,Neoplasm of epididymis; Benign neoplasm of male genital organ,Neoplasm of epididymis; Benign neoplasm of male genital organ,exact
+73819,Pain of breast,Finding of sensation of breast; Chest pain; Breast problem,Finding of sensation of breast; Chest pain,wrong
+73838,Pyogenic arthritis of multiple sites,Arthropathy associated with bacterial disease; Pyogenic bacterial arthritis; Infective polyarthritis; Polyarthropathy associated with another disorder,Infective polyarthritis; Suppurative arthritis,wrong
+73842,Enthesopathy of elbow region,Enthesopathy of upper limb; Disorder of joint region,Enthesopathy of upper limb; Disorder of elbow,partial
+73845,Joint ankylosis of the shoulder region,Ankylosis of upper limb joint,Ankylosis of upper limb joint; Disorder of joint of shoulder region,partial
+73847,Finding of elbow joint,Finding of elbow region; Joint finding,Finding of elbow region; Joint finding,exact
+73849,Acquired lordosis deformity of spine,Lordosis deformity of spine; Acquired curvature of spine,Lordosis deformity of spine; Acquired curvature of spine,exact
+73851,Effusion of joint of multiple sites,Effusion of joint; Joint swelling,Polyarthropathy; Effusion of joint,wrong
+73854,Progressive myositis ossificans,Muscular ossification,"Autosomal dominant hereditary disorder; Muscular ossification; Ectopic bone tissue, congenital; Deposition in skeletal muscle; Lesion of skeletal muscle; Degenerative disorder of musculoskeletal system; Hereditary disorder of musculoskeletal system",partial
+73855,Arrest of bone development AND/OR growth,Clinical finding,Disorder of bone development,too_general
+73866,Congenital anomaly of breast,Congenital anomaly of thorax,Congenital anomaly of thorax; Disorder of breast,partial
+73872,Congenital deformity of knee joint,Congenital anomaly of joint; Arthropathy of knee joint; Congenital deformity of musculoskeletal system; Deformity of knee joint; Congenital deformity of lower limb,Congenital anomaly of joint; Arthropathy of knee joint; Congenital deformity of musculoskeletal system; Deformity of knee joint; Congenital deformity of lower limb,exact
+73884,Closed fracture of three ribs,Closed fracture of multiple ribs; Fracture of three ribs,Closed fracture of multiple ribs; Fracture of three ribs,exact
+73888,Open fracture of navicular bone of foot,Fracture of navicular; Open fracture of tarsal bone,Fracture of navicular; Open fracture of tarsal bone,exact
+73889,Sprain of distal tibiofibular ligament,Sprain of ankle,Sprain of ankle; Traumatic arthropathy of tibiofibular joint,partial
+73913,Burn of shoulder,Burn of skin of body region; Burn of upper limb; Injury of shoulder and/or upper arm; Disorder of skin of upper limb,Burn of upper limb; Injury of shoulder region,wrong
+73923,Contusion of upper arm,Contusion of upper limb; Injury of shoulder and/or upper arm,Injury of upper arm; Contusion of upper limb,partial
+73925,Burn of upper limb,Burn,Burn; Injury of upper extremity,partial
+74052,Labyrinthitis,Labyrinthine disorder; Inflammation of specific body systems,Labyrinthine disorder; Otitis,partial
+74064,Ankylosis of temporomandibular joint,Ankylosis of joint; Disorder of jaw; Finding of temporomandibular joint,Ankylosis of joint; Temporomandibular joint disorder; Lesion of face,partial
+74080,Orthostatic proteinuria,Functional proteinuria,Asymptomatic proteinuria,wrong
+74124,Traumatic arthropathy,Arthropathy,Joint injury; Traumatic injury,too_general
+74125,Inflammatory polyarthropathy,Polyarthropathy; Arthritis,Polyarthropathy; Arthritis,exact
+74127,Contracture of elbow joint,Disorder of upper limb; Elbow joint deformity; Contracture of joint,Decreased range of elbow movement; Disorder of elbow; Deformity of upper limb; Contracture of joint,wrong
+74739,Osteopathy from poliomyelitis,Late effects of poliomyelitis; Postinfectious osteopathy,Disorder following viral disease; Sequelae of inflammatory diseases of the central nervous system; Postinfectious osteopathy,wrong
+75070,Lordosis deformity of spine following surgical procedure,Acquired lordosis deformity of spine,Lordosis deformity of spine; Postoperative complication; Disorder of musculoskeletal system following procedure,wrong
+193782,End-stage renal disease,Chronic kidney disease stage 5; End stage organ failure,Chronic renal failure; End stage organ failure,wrong
+609115,Proliferative retinopathy of left eye due to diabetes mellitus type 1,Proliferative retinopathy due to type 1 diabetes mellitus; Proliferative retinopathy of left eye due to diabetes mellitus,Proliferative retinopathy due to type 1 diabetes mellitus; Proliferative retinopathy of left eye due to diabetes mellitus,exact
+761734,Ulcer of right ankle due to postphlebitic syndrome,Venous ulcer of right ankle; Ulcer of lower extremity due to postphlebitic syndrome,Ulcer of right ankle; Ulcer of lower extremity due to postphlebitic syndrome,wrong
+762432,Family history of hepatoma,Clinical finding,,no_reference
+4215689,Heart failure confirmed,Heart failure,,no_reference
+37164934,Intraoperative subcutaneous emphysema,Subcutaneous emphysema due to procedure; Disorder following clinical procedure; Perioperative complication,Subcutaneous emphysema; Intraoperative complication,wrong
+37167589,Obstructed labor due to interlocked twins,Obstructed labor due to fetal malposition; Fetal dystocia,Interlocked twins; Obstructed labor,wrong
+37207424,Severe muscle atrophy,Muscle atrophy,Muscle atrophy,exact
+37207425,Mild generalized edema,Disorder characterized by edema; Generalized edema,Generalized edema,wrong
+46270436,Chronic tophaceous gout of elbow caused by drug,Chronic tophaceous gout caused by drug; Gout of elbow caused by drug,Chronic tophaceous gout caused by drug; Gout of elbow caused by drug,exact

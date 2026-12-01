@@ -30,7 +30,7 @@ def main():
     llm_settings = config.hierarchy.llm_parent_selection
     output_dir = project_root / "data" / "notebook_results"
 
-    gold_standard = pd.read_csv(project_root / "data" / "gold_standards" / "hierarchy_attributes_snomed_gs.csv")
+    gold_standard = pd.read_csv(project_root / "data" / "gold_standards" / "hierarchy_snomed_gs.csv")
     raw_results = (
         gold_standard[["source_concept_id", "source_term"]].drop_duplicates("source_concept_id").to_dict("records")
     )

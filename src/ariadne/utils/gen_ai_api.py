@@ -21,6 +21,7 @@ _PRICING_TABLE = {
 }
 
 _TEMPERATURE_OK_MODELS = {"gpt-4o", "gpt-4", "gpt-35-turbo", "gpt-4o-mini", "gpt-4-turbo", "gpt-3.5-turbo"}
+_MAX_LLM_API_ATTEMPTS = 100
 
 logging.getLogger("httpcore").setLevel(logging.WARNING)
 logging.getLogger("httpcore.connection").setLevel(logging.WARNING)
@@ -195,37 +196,51 @@ def get_llm_response(
     elif force_json_object:
         create_kwargs["response_format"] = {"type": "json_object"}
 
-    try:
-        response = client.chat.completions.create(**create_kwargs)
-    except Exception as e:
-        msg = str(e).lower()
-        if structured_requested and (
-            "response_format" in msg
-            or "json_schema" in msg
-            or "unsupported" in msg
-            or "not supported" in msg
-            or "invalid_request" in msg
-        ):
-            fallback_kwargs = dict(create_kwargs)
-            fallback_kwargs.pop("response_format", None)
-            response = client.chat.completions.create(**fallback_kwargs)
-        elif any(k in msg for k in ("content filter", "content_filter", "filtered", "policy", "moderation")):
-            import warnings
+    attempts = 0
+    while attempts < _MAX_LLM_API_ATTEMPTS:
+        attempts += 1
+        try:
+            response = client.chat.completions.create(**create_kwargs)
+        except Exception as e:
+            msg = str(e).lower()
+            if structured_requested and (
+                "response_format" in msg
+                or "json_schema" in msg
+                or "unsupported" in msg
+                or "not supported" in msg
+                or "invalid_request" in msg
+            ):
+                fallback_kwargs = dict(create_kwargs)
+                fallback_kwargs.pop("response_format", None)
+                if attempts >= _MAX_LLM_API_ATTEMPTS:
+                    raise
+                attempts += 1
+                try:
+                    response = client.chat.completions.create(**fallback_kwargs)
+                except Exception:
+                    if attempts >= _MAX_LLM_API_ATTEMPTS:
+                        raise
+                    continue
+            elif any(k in msg for k in ("content filter", "content_filter", "filtered", "policy", "moderation")):
+                import warnings
 
-            warnings.warn("Content filter triggered; returning None as response content.")
-            return {
-                "content": None,
-                "parsed_json": None,
-                "usage": {
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "reasoning_tokens": 0,
-                    "total_cost_usd": 0.0,
-                    "model_used": model,
-                },
-            }
-        else:
-            raise
+                warnings.warn("Content filter triggered; returning None as response content.")
+                return {
+                    "content": None,
+                    "parsed_json": None,
+                    "usage": {
+                        "input_tokens": 0,
+                        "output_tokens": 0,
+                        "reasoning_tokens": 0,
+                        "total_cost_usd": 0.0,
+                        "model_used": model,
+                    },
+                }
+            elif attempts >= _MAX_LLM_API_ATTEMPTS:
+                raise
+            else:
+                continue
+        break
 
     usage = response.usage
     reasoning_tokens = 0

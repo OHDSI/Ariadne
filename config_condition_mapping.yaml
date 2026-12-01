@@ -287,7 +287,7 @@ hierarchy:
     min_similarity: 0.6
     ancestor_levels: 2
     # primitive: stated parents for the RF2 export + classifier; any: final parents (any concept)
-    parent_scope: primitive
+    parent_scope: any
     max_candidates: 60
     max_parents: null
     include_pool_parents: true
