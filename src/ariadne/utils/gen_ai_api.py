@@ -1,6 +1,10 @@
 import json
 import numpy as np
 import logging
+import os
+from urllib.error import HTTPError, URLError
+from urllib.parse import quote, urlparse
+from urllib.request import Request, urlopen
 from ariadne.utils.utils import get_environment_variable
 from openai import OpenAI
 from typing import List, Optional, Dict, Any, Tuple
@@ -11,6 +15,8 @@ load_dotenv()
 _PRICING_TABLE = {
     # OpenAI / Azure Standard Global
     "gpt-6.1-sol": {"input": 2.00, "output": 10.00},
+    "global.anthropic.claude-sonnet-5": {"input": 2.00, "output": 10.00},
+    "us.anthropic.claude-sonnet-5": {"input": 2.20, "output": 11.00},
     "o3": {"input": 2.00, "output": 8.00},
     "o3-mini": {"input": 1.10, "output": 4.40},
     "gpt-4o": {"input": 2.50, "output": 10.00},
@@ -22,13 +28,83 @@ _PRICING_TABLE = {
 }
 
 _TEMPERATURE_OK_MODELS = {"gpt-4o", "gpt-4", "gpt-35-turbo", "gpt-4o-mini", "gpt-4-turbo", "gpt-3.5-turbo"}
-_MAX_LLM_API_ATTEMPTS = 3
+_MAX_LLM_API_ATTEMPTS = 100
 
 logging.getLogger("httpcore").setLevel(logging.WARNING)
 logging.getLogger("httpcore.connection").setLevel(logging.WARNING)
 logging.getLogger("httpcore.http11").setLevel(logging.WARNING)
 logging.getLogger("httpx").setLevel(logging.WARNING)
 logging.getLogger("openai").setLevel(logging.WARNING)
+
+
+class _BedrockClient:
+    """Minimal client for the J&J API-key-authenticated Bedrock gateway."""
+
+    def __init__(self, model: str, api_key: str, base_url: str, anthropic_version: str):
+        parsed = urlparse(base_url)
+        if parsed.scheme not in {"http", "https"} or not parsed.netloc:
+            raise ValueError("BEDROCK_BASE_URL must be a valid HTTP(S) URL.")
+        if not model.strip():
+            raise ValueError("LLM_MODEL must not be empty.")
+        if not api_key.strip():
+            raise ValueError("BEDROCK_API_KEY must not be empty.")
+        if not anthropic_version.strip():
+            raise ValueError("BEDROCK_ANTHROPIC_VERSION must not be empty.")
+        self.model = model
+        self.api_key = api_key
+        self.base_url = base_url.rstrip("/")
+        self.anthropic_version = anthropic_version
+
+    def create(
+        self,
+        messages: List[Dict[str, Any]],
+        max_tokens: int = 32000,
+        temperature: Optional[float] = None,
+        top_p: Optional[float] = None,
+        stop_sequences: Optional[List[str]] = None,
+    ) -> Dict[str, Any]:
+        system_parts = [message["content"] for message in messages if message["role"] == "system"]
+        turns = [message for message in messages if message["role"] != "system"]
+        body: Dict[str, Any] = {
+            "anthropic_version": self.anthropic_version,
+            "max_tokens": max_tokens,
+            "messages": turns,
+        }
+        if system_parts:
+            body["system"] = "\n\n".join(system_parts)
+        if temperature is not None:
+            body["temperature"] = temperature
+        if top_p is not None:
+            body["top_p"] = top_p
+        if stop_sequences:
+            body["stop_sequences"] = stop_sequences
+
+        request = Request(
+            f"{self.base_url}/model/{quote(self.model, safe='')}/invoke",
+            data=json.dumps(body).encode("utf-8"),
+            headers={
+                "x-api-key": self.api_key,
+                "content-type": "application/json",
+                "accept": "application/json",
+            },
+            method="POST",
+        )
+        try:
+            with urlopen(request, timeout=120) as response:  # noqa: S310 - configured endpoint
+                payload = json.loads(response.read().decode("utf-8"))
+        except HTTPError as exc:
+            detail = exc.read().decode("utf-8", errors="replace")
+            raise RuntimeError(
+                f"J&J Bedrock gateway returned HTTP {exc.code}: {detail or exc.reason}"
+            ) from exc
+        except URLError as exc:
+            raise RuntimeError(f"Could not reach J&J Bedrock gateway: {exc.reason}") from exc
+        except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+            raise RuntimeError("J&J Bedrock gateway returned invalid JSON.") from exc
+        if not isinstance(payload, dict):
+            raise RuntimeError("J&J Bedrock gateway returned a non-object JSON response.")
+        return payload
+
 
 class _AIClientFactory:
 
@@ -41,21 +117,33 @@ class _AIClientFactory:
         Returns:
             client: Configured AI client
             model_name: Name of model
-            provider_type: 'openai', 'azure', or 'local'
+            provider_type: 'openai', 'azure', 'bedrock', or 'local'
         """
         provider = get_environment_variable("GENAI_PROVIDER").lower()
         api_key: Optional[str] = None
 
         if task_type == "embedding":
             model_name = get_environment_variable("EMBEDDING_MODEL")
-            if provider != "lm-studio":
+            if provider not in {"lm-studio", "bedrock"}:
                 api_key = get_environment_variable("EMBEDDING_API_KEY")
         else:
             model_name = get_environment_variable("LLM_MODEL")
-            if provider != "lm-studio":
+            if provider == "bedrock":
+                api_key = get_environment_variable("BEDROCK_API_KEY")
+            elif provider != "lm-studio":
                 api_key = get_environment_variable("LLM_API_KEY")
 
-        if provider == "azure":
+        if provider == "bedrock":
+            if task_type == "embedding":
+                raise ValueError("The Bedrock provider supports LLM requests only, not embeddings.")
+            client = _BedrockClient(
+                model_name,
+                api_key or "",
+                get_environment_variable("BEDROCK_BASE_URL"),
+                os.getenv("BEDROCK_ANTHROPIC_VERSION", "bedrock-2023-05-31"),
+            )
+            return client, model_name, "bedrock"
+        elif provider == "azure":
             if task_type == "embedding":
                 endpoint = get_environment_variable("AZURE_EMBEDDING_ENDPOINT")
             else:
@@ -178,14 +266,66 @@ def get_llm_response(
     messages = []
     if system_prompt:
         messages.append({"role": "system", "content": system_prompt})
-    messages.append({"role": "user", "content": prompt})
+    structured_requested = json_schema is not None or force_json_object
 
+    if provider == "bedrock":
+        if json_schema is not None or force_json_object:
+            prompt = (
+                f"{prompt}\n\nRespond with only a valid JSON object, no markdown fences or other text, "
+                f"matching this schema:\n"
+                f"{json.dumps(json_schema or {'type': 'object'})}"
+            )
+        messages.append({"role": "user", "content": prompt})
+        attempts = 0
+        while attempts < _MAX_LLM_API_ATTEMPTS:
+            attempts += 1
+            try:
+                response = client.create(messages=messages, max_tokens=32000)
+                break
+            except Exception:
+                if attempts >= _MAX_LLM_API_ATTEMPTS:
+                    raise
+        usage = response.get("usage", {})
+        input_tokens = int(usage.get("input_tokens", 0) or 0)
+        output_tokens = int(usage.get("output_tokens", 0) or 0)
+        response_content = response.get("content", [])
+        if isinstance(response_content, str):
+            content = response_content
+        else:
+            content = "\n".join(
+                block.get("text", "")
+                for block in response_content
+                if isinstance(block, dict) and block.get("type") == "text"
+            )
+        parsed_json = None
+        if structured_requested and content:
+            # Claude often wraps JSON in markdown fences or prose; extract the JSON object itself.
+            start, end = content.find("{"), content.rfind("}")
+            if start != -1 and end > start:
+                candidate = content[start : end + 1]
+                try:
+                    parsed_json = json.loads(candidate)
+                    content = candidate
+                except json.JSONDecodeError:
+                    pass
+        return {
+            "content": content,
+            "parsed_json": parsed_json,
+            "usage": {
+                "input_tokens": input_tokens,
+                "output_tokens": output_tokens,
+                "reasoning_tokens": 0,
+                "total_cost_usd": _calculate_cost(model, input_tokens, output_tokens, provider),
+                "model_used": model,
+            },
+        }
+
+    messages.append({"role": "user", "content": prompt})
     create_kwargs: Dict[str, Any] = {"model": model, "messages": messages}
     if model in _TEMPERATURE_OK_MODELS:
         create_kwargs["temperature"] = 0.0
     if model == "gpt-6.1-sol":
         create_kwargs["reasoning_effort"] = "medium" # low, medium (default), high, xhigh, or max.
-    structured_requested = json_schema is not None or force_json_object
     if json_schema is not None:
         create_kwargs["response_format"] = {
             "type": "json_schema",
