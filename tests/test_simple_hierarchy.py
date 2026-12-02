@@ -1,3 +1,4 @@
+import pytest
 import json
 
 import pandas as pd
@@ -47,7 +48,11 @@ def _fake_llm(monkeypatch, approved, calls=None):
         if calls is not None:
             calls.append(prompt)
         return {
-            "parsed_json": {"approved_concept_ids": approved, "rationale": "r"},
+            "parsed_json": {
+                "valid_ancestors": [
+                    {"term": NAMES.get(i, "unknown"), "id": str(i), "subsumption_check": "r"} for i in approved
+                ]
+            },
             "content": "",
             "usage": {"total_cost_usd": 0.01},
         }
@@ -76,7 +81,7 @@ def test_pool_respects_max_candidates(tmp_path):
 
 def test_map_terms_end_to_end_with_caching(tmp_path, monkeypatch):
     calls = []
-    _fake_llm(monkeypatch, [1, 2, 4, 99], calls)
+    _fake_llm(monkeypatch, [1, 2, 4], calls)
     searcher = FakeSearcher(SEARCH)
     settings = _settings(tmp_path)
     mapper = SimpleHierarchyMapper(
@@ -84,7 +89,7 @@ def test_map_terms_end_to_end_with_caching(tmp_path, monkeypatch):
     )
     terms = pd.DataFrame({"source_concept_id": [3], "source_term": ["Source"]})
     results = mapper.map_terms(terms)
-    assert results[0]["parent_concept_ids"] == [2, 4]  # 99 is not in the pool; 1 has descendants
+    assert results[0]["parent_concept_ids"] == [2, 4]  # 1 has descendants
     assert (tmp_path / "llm" / "input_3.txt").exists()
 
     again = mapper.map_terms(terms)
@@ -117,6 +122,35 @@ def test_stale_cache_is_ignored_when_prompt_changes(tmp_path, monkeypatch):
     reviewer.review(3, "Source changed", pool)
     assert len(calls) == 2
     assert json.loads((tmp_path / "response_3.json").read_text())["approved_concept_ids"] == [1]
+    assert json.loads((tmp_path / "response_3.json").read_text())["valid_ancestors"][0]["id"] == "1"
+
+
+def _bad_then_good(monkeypatch, bad_calls, calls):
+    def fake(prompt, **kwargs):
+        calls.append(prompt)
+        ancestor = {"term": "Root", "id": "1", "subsumption_check": "c"}
+        if len(calls) <= bad_calls:
+            ancestor["term"] = "Wrong name"
+        return {"parsed_json": {"valid_ancestors": [ancestor]}, "content": "", "usage": {"total_cost_usd": 0.01}}
+
+    monkeypatch.setattr(reviewer_module.gen_ai_api, "get_llm_response", fake)
+
+
+def test_mismatch_is_retried_then_succeeds(tmp_path, monkeypatch):
+    calls = []
+    _bad_then_good(monkeypatch, 2, calls)
+    pool = pd.DataFrame({"matched_concept_id": [1], "matched_concept_name": ["Root"]})
+    approved, _, cost = LlmParentReviewer("sys", str(tmp_path)).review(3, "Source", pool)
+    assert approved == [1] and len(calls) == 3 and cost == pytest.approx(0.03)
+
+
+def test_mismatch_errors_after_three_attempts(tmp_path, monkeypatch):
+    calls = []
+    _bad_then_good(monkeypatch, 99, calls)
+    pool = pd.DataFrame({"matched_concept_id": [1], "matched_concept_name": ["Root"]})
+    with pytest.raises(ValueError):
+        LlmParentReviewer("sys", str(tmp_path)).review(3, "Source", pool)
+    assert len(calls) == 3 and not (tmp_path / "response_3.json").exists()
 
 
 def test_evaluate_exact_and_lenient():

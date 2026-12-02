@@ -10,6 +10,7 @@ load_dotenv()
 
 _PRICING_TABLE = {
     # OpenAI / Azure Standard Global
+    "gpt-6.1-sol": {"input": 2.00, "output": 10.00},
     "o3": {"input": 2.00, "output": 8.00},
     "o3-mini": {"input": 1.10, "output": 4.40},
     "gpt-4o": {"input": 2.50, "output": 10.00},
@@ -21,7 +22,7 @@ _PRICING_TABLE = {
 }
 
 _TEMPERATURE_OK_MODELS = {"gpt-4o", "gpt-4", "gpt-35-turbo", "gpt-4o-mini", "gpt-4-turbo", "gpt-3.5-turbo"}
-_MAX_LLM_API_ATTEMPTS = 100
+_MAX_LLM_API_ATTEMPTS = 3
 
 logging.getLogger("httpcore").setLevel(logging.WARNING)
 logging.getLogger("httpcore.connection").setLevel(logging.WARNING)
@@ -182,7 +183,8 @@ def get_llm_response(
     create_kwargs: Dict[str, Any] = {"model": model, "messages": messages}
     if model in _TEMPERATURE_OK_MODELS:
         create_kwargs["temperature"] = 0.0
-
+    if model == "gpt-6.1-sol":
+        create_kwargs["reasoning_effort"] = "medium" # low, medium (default), high, xhigh, or max.
     structured_requested = json_schema is not None or force_json_object
     if json_schema is not None:
         create_kwargs["response_format"] = {

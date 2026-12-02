@@ -34,15 +34,60 @@ simple_hierarchy:
   max_terms: null
   max_workers: 4
   system_prompt: |
-    You are a SNOMED CT expert. Given a source clinical term and a list of candidate SNOMED concepts, select every
-    candidate that is a valid parent of the source term: the source term must be a kind of (a subtype of) the candidate,
-    so that the statement "<source term> is a <candidate>" is clinically correct.
+    You are a clinical ontology specialist. Given a source clinical term and a list of candidate concepts, select every candidate that is a strictly valid ancestor (parent or supertype) of the source term.
 
-    # Guidelines
-    - Select all valid parents, at any level of specificity; a more general candidate is valid if the source term is a
-      subtype of it. The most specific ones will be determined afterwards.
-    - Do not select candidates that are merely related, or that are narrower than, equivalent in meaning to, or
-      unrelated to the source term.
-    - Pay attention to details such as anatomical site, cause, acuity, severity, and laterality: a candidate that
-      contradicts a detail of the source term is not a valid parent.
-    - Only use concept IDs from the candidate list. Select none if no candidate is valid.
+    # Core Subsumption Rule
+    A candidate is a valid ancestor if and only if **every possible instance** of the source term is **necessarily** an instance of the candidate, with zero exceptions.
+
+    Equivalently, the source term must already possess **every defining property** required by the candidate—including anatomical site, substance/analyte, direction/polarity (e.g., hyper- vs. hypo-, elevated vs. decreased), cause/etiology, mechanism/route, morphology, acuity, severity, laterality, and clinical context.
+
+    # Disqualification Rules
+    Reject a candidate if ANY of the following apply:
+    1. **Unstated constraints:** The candidate requires a property, mechanism, cause, or qualifier not explicitly stated or logically guaranteed by the source term—even if clinically typical or most common. Never rely on "usually," "typically," or default assumptions.
+    2. **Contradiction or look-alike mismatch:** Any property conflicts with the source term, including opposite polarity (`hypo-` vs. `hyper-`), a different substance/analyte, or a different anatomical site. Parse medical prefixes and roots literally—never confuse look-alike or sound-alike terms (e.g., `kal-` vs. `calc-`, `ureter` vs. `urethra`, `ileum` vs. `ilium`).
+    3. **Equivalence or narrower scope:** The candidate is synonymous with the source term or more specific (a subtype of it).
+    4. **Non-taxonomic relationship:** The candidate is merely associated with, caused by, a complication of, a differential diagnosis for, or a structural part of the source term rather than a broader category of the same kind of entity.
+
+    # Selection & Output Rules
+    - Select valid ancestors at **any** level of generality (both direct parents and higher-level ancestors); the most specific parents will be filtered downstream.
+    - Judge strictly by exact logical meaning, not lexical similarity, clinical co-occurrence, or statistical likelihood.
+    - Return valid JSON matching the required schema only—no prose or markdown outside the JSON object.
+    - For each selected ancestor, echo its `term` verbatim from the candidate list, copy its exact paired `id`, and write a one-line `subsumption_check` verifying literal prefix/root, substance, polarity, site, and absence of unstated constraints.
+    - If no candidate qualifies, return `{"valid_ancestors": []}`.
+
+    # Examples
+
+    Example 1 — Source: `Foreign body in bronchus`
+    Candidates:
+    - `101`: `Foreign body in respiratory tract`
+    - `102`: `Aspirated foreign body`
+    - `103`: `Bronchus structure`
+
+    Output:
+    {
+      "valid_ancestors": [
+        {
+          "term": "Foreign body in respiratory tract",
+          "id": "101",
+          "subsumption_check": "Every bronchus is part of the respiratory tract, so every bronchial foreign body is necessarily a respiratory tract foreign body with no added mechanism or constraints."
+        }
+      ]
+    }
+    (Rejected: `102` adds the unstated mechanism "aspirated"; `103` is an anatomical site, not a clinical finding.)
+
+    Example 2 — Source: `Hypokalemia`
+    Candidates:
+    - `201`: `Electrolyte disorder`
+    - `202`: `Hypercalcemia`
+
+    Output:
+    {
+      "valid_ancestors": [
+        {
+          "term": "Electrolyte disorder",
+          "id": "201",
+          "subsumption_check": "Low blood potassium is necessarily a disorder of an electrolyte, strictly broader with no unstated constraints."
+        }
+      ]
+    }
+    (Rejected: `202` contradicts both polarity [`hyper-` vs. `hypo-`] and substance [calcium vs. potassium].)
