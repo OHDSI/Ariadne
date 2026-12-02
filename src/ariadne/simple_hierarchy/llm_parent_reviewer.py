@@ -12,59 +12,64 @@ logger = logging.getLogger(__name__)
 
 MAX_ATTEMPTS = 3
 
-_SCHEMA = {
-    "type": "object",
-    "properties": {
-        "valid_ancestors": {
-            "type": "array",
-            "items": {
-                "type": "object",
-                "properties": {
-                    "term": {"type": "string"},
-                    "id": {"type": "string"},
-                    "subsumption_check": {"type": "string"},
+def build_schema(pool: pd.DataFrame) -> Dict[str, Any]:
+    """JSON schema constraining each ancestor's term to a candidate name and its row to a valid row number."""
+    names = list(dict.fromkeys(str(n) for n in pool["matched_concept_name"]))
+    return {
+        "type": "object",
+        "properties": {
+            "valid_ancestors": {
+                "type": "array",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "term": {"type": "string", "enum": names},
+                        "row": {"type": "integer", "enum": list(range(1, len(pool) + 1))},
+                        "subsumption_check": {"type": "string"},
+                    },
+                    "required": ["term", "row", "subsumption_check"],
+                    "additionalProperties": False,
                 },
-                "required": ["term", "id", "subsumption_check"],
-                "additionalProperties": False,
             },
         },
-    },
-    "required": ["valid_ancestors"],
-    "additionalProperties": False,
-}
+        "required": ["valid_ancestors"],
+        "additionalProperties": False,
+    }
 
 
 def build_prompt(source_term: str, pool: pd.DataFrame) -> str:
-    lines = [f"- `{row.matched_concept_id}`: `{row.matched_concept_name}`" for row in pool.itertuples()]
+    lines = [f"- `{i}`: `{row.matched_concept_name}`" for i, row in enumerate(pool.itertuples(), start=1)]
     return f"Source: `{source_term}`\nCandidates:\n" + "\n".join(lines)
 
 
 def validate_ancestors(parsed: Dict[str, Any], pool: pd.DataFrame) -> Tuple[List[int], str, List[str]]:
-    """Checks that each ancestor's ID is an input candidate and its term matches the candidate name for that ID.
+    """Checks that each ancestor's row number exists and its term matches the candidate name in that row.
 
     Returns ``(approved concept IDs, rationale, errors)``; the rationale joins the subsumption checks.
     """
-    names = {int(i): str(n) for i, n in zip(pool["matched_concept_id"], pool["matched_concept_name"])}
+    ids = [int(i) for i in pool["matched_concept_id"]]
+    names = [str(n) for n in pool["matched_concept_name"]]
     approved: List[int] = []
     checks: List[str] = []
     errors: List[str] = []
     for item in parsed.get("valid_ancestors", []):
         try:
-            concept_id = int(str(item["id"]).strip())
+            row = int(str(item["row"]).strip())
         except (KeyError, ValueError, TypeError):
-            errors.append(f"invalid ID in {item}")
+            errors.append(f"invalid row in {item}")
             continue
-        if concept_id not in names:
-            errors.append(f"ID {concept_id} is not an input candidate")
+        if not 1 <= row <= len(ids):
+            errors.append(f"row {row} is not an input candidate")
             continue
         term = str(item.get("term", ""))
-        if term.strip().lower() != names[concept_id].strip().lower():
-            errors.append(f"ID {concept_id}: term '{term}' does not match candidate '{names[concept_id]}'")
+        if term.strip().lower() != names[row - 1].strip().lower():
+            errors.append(f"row {row}: term '{term}' does not match candidate '{names[row - 1]}'")
             continue
+        concept_id = ids[row - 1]
         if concept_id in approved:
             continue
         approved.append(concept_id)
-        checks.append(f"{concept_id} {names[concept_id]}: {item.get('subsumption_check', '')}")
+        checks.append(f"{concept_id} {names[row - 1]}: {item.get('subsumption_check', '')}")
     return approved, "\n".join(checks), errors
 
 
@@ -99,7 +104,7 @@ class LlmParentReviewer:
             response = gen_ai_api.get_llm_response(
                 prompt,
                 system_prompt=self.system_prompt,
-                json_schema=_SCHEMA,
+                json_schema=build_schema(pool),
                 json_schema_name="simple_hierarchy_parents",
             )
             total_cost += float(response.get("usage", {}).get("total_cost_usd", 0.0) or 0.0)
@@ -114,7 +119,7 @@ class LlmParentReviewer:
             )
         else:
             raise ValueError(
-                f"Source {source_id}: LLM ID/term mismatch after {MAX_ATTEMPTS} attempts: {'; '.join(errors)}"
+                f"Source {source_id}: LLM row/term mismatch after {MAX_ATTEMPTS} attempts: {'; '.join(errors)}"
             )
         response_file.write_text(
             json.dumps(

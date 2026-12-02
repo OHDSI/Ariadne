@@ -1,5 +1,6 @@
 import pytest
 import json
+import re
 
 import pandas as pd
 
@@ -47,10 +48,11 @@ def _fake_llm(monkeypatch, approved, calls=None):
     def fake(prompt, **kwargs):
         if calls is not None:
             calls.append(prompt)
+        rows = {name: int(n) for n, name in re.findall(r"- `(\d+)`: `(.*)`", prompt)}
         return {
             "parsed_json": {
                 "valid_ancestors": [
-                    {"term": NAMES.get(i, "unknown"), "id": str(i), "subsumption_check": "r"} for i in approved
+                    {"term": NAMES[i], "row": rows[NAMES[i]], "subsumption_check": "r"} for i in approved
                 ]
             },
             "content": "",
@@ -122,13 +124,13 @@ def test_stale_cache_is_ignored_when_prompt_changes(tmp_path, monkeypatch):
     reviewer.review(3, "Source changed", pool)
     assert len(calls) == 2
     assert json.loads((tmp_path / "response_3.json").read_text())["approved_concept_ids"] == [1]
-    assert json.loads((tmp_path / "response_3.json").read_text())["valid_ancestors"][0]["id"] == "1"
+    assert json.loads((tmp_path / "response_3.json").read_text())["valid_ancestors"][0]["row"] == 1
 
 
 def _bad_then_good(monkeypatch, bad_calls, calls):
     def fake(prompt, **kwargs):
         calls.append(prompt)
-        ancestor = {"term": "Root", "id": "1", "subsumption_check": "c"}
+        ancestor = {"term": "Root", "row": 1, "subsumption_check": "c"}
         if len(calls) <= bad_calls:
             ancestor["term"] = "Wrong name"
         return {"parsed_json": {"valid_ancestors": [ancestor]}, "content": "", "usage": {"total_cost_usd": 0.01}}
