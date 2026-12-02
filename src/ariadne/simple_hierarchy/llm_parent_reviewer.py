@@ -11,6 +11,7 @@ from ariadne.utils import gen_ai_api
 logger = logging.getLogger(__name__)
 
 MAX_ATTEMPTS = 3
+DEFAULT_BATCH_SIZE = 25
 
 def build_schema(pool: pd.DataFrame) -> Dict[str, Any]:
     """JSON schema constraining each ancestor's term to a candidate name and its row to a valid row number."""
@@ -76,19 +77,39 @@ def validate_ancestors(parsed: Dict[str, Any], pool: pd.DataFrame) -> Tuple[List
 class LlmParentReviewer:
     """Asks the LLM which pooled concepts are valid parents of a source term; caches prompt and response on disk."""
 
-    def __init__(self, system_prompt: str, cache_folder: str):
+    def __init__(self, system_prompt: str, cache_folder: str, batch_size: int = DEFAULT_BATCH_SIZE):
+        if batch_size < 1:
+            raise ValueError("batch_size must be at least 1")
         self.system_prompt = system_prompt
         self.cache_folder = Path(cache_folder)
+        self.batch_size = batch_size
         self.cache_folder.mkdir(parents=True, exist_ok=True)
 
     def review(self, source_id: Any, source_term: str, pool: pd.DataFrame) -> Tuple[List[int], str, float]:
-        """Returns ``(approved concept IDs, rationale, cost in USD)``; the cost is 0 for cached responses."""
-        if pool.empty:
-            return [], "", 0.0
+        """Returns ``(approved concept IDs, rationale, cost in USD)``; the cost is 0 for cached responses.
+
+        The pool is presented to the LLM in batches of at most ``batch_size`` candidates.
+        """
+        approved: List[int] = []
+        rationales: List[str] = []
+        total_cost = 0.0
+        for batch_index, start in enumerate(range(0, len(pool), self.batch_size)):
+            batch = pool.iloc[start : start + self.batch_size]
+            batch_approved, rationale, cost = self._review_batch(source_id, source_term, batch, batch_index)
+            approved.extend(i for i in batch_approved if i not in approved)
+            if rationale:
+                rationales.append(rationale)
+            total_cost += cost
+        return approved, "\n".join(rationales), total_cost
+
+    def _review_batch(
+        self, source_id: Any, source_term: str, pool: pd.DataFrame, batch_index: int
+    ) -> Tuple[List[int], str, float]:
+        suffix = f"_b{batch_index}" if batch_index else ""
         prompt = build_prompt(source_term, pool)
         prompt_hash = hashlib.sha256((self.system_prompt + "\n" + prompt).encode("utf-8")).hexdigest()
-        input_file = self.cache_folder / f"input_{source_id}.txt"
-        response_file = self.cache_folder / f"response_{source_id}.json"
+        input_file = self.cache_folder / f"input_{source_id}{suffix}.txt"
+        response_file = self.cache_folder / f"response_{source_id}{suffix}.json"
 
         if response_file.exists():
             cached = json.loads(response_file.read_text(encoding="utf-8"))
