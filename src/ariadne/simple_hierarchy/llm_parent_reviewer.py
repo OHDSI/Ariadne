@@ -39,7 +39,7 @@ def build_schema(pool: pd.DataFrame) -> Dict[str, Any]:
 
 def build_prompt(source_term: str, pool: pd.DataFrame) -> str:
     lines = [f"- `{i}`: `{row.matched_concept_name}`" for i, row in enumerate(pool.itertuples(), start=1)]
-    return f"Source: `{source_term}`\nCandidates:\n" + "\n".join(lines)
+    return f"Source Term: `{source_term}`\nCandidates Parents:\n" + "\n".join(lines)
 
 
 def validate_ancestors(parsed: Dict[str, Any], pool: pd.DataFrame) -> Tuple[List[int], str, List[str]]:
