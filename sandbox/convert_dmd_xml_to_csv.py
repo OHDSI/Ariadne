@@ -312,19 +312,21 @@ def denormalize(output_dir: Path) -> None:
     print(f"Denormalization complete. Successfully exported {len(flat_df)} rows for OHDSI mapping.")
 
 
-def sample_denormalized(output_dir: Path, sample_size: int = 250, random_state: int = 42) -> Path:
+def sample_denormalized(output_dir: Path, sample_size: int = 1000, random_state: int = 42) -> Path:
     """Create a random sample CSV from dmd_ohdsi_denormalized.csv in the same folder."""
     source_path = output_dir / "dmd_ohdsi_denormalized.csv"
-    sample_path = output_dir / "dmd_ohdsi_denormalized_sample_250.csv"
+    sample_path = output_dir / f"dmd_ohdsi_denormalized_sample_{sample_size}.csv"
 
-    denormalized_df = pd.read_csv(source_path)
+    id_columns = ["APID", "APPID"]
+    denormalized_df = pd.read_csv(source_path, dtype={col: str for col in id_columns})
     if denormalized_df.empty:
         sampled_df = denormalized_df
     else:
         n = min(sample_size, len(denormalized_df))
         sampled_df = denormalized_df.sample(n=n, random_state=random_state)
 
-    sampled_df.to_csv(sample_path, index=False)
+    # Quote string values (incl. the IDs) so other tools don't parse IDs as floats.
+    sampled_df.to_csv(sample_path, index=False, quoting=csv.QUOTE_NONNUMERIC)
     print(f"Wrote random sample ({len(sampled_df)} rows): {sample_path}")
     return sample_path
 

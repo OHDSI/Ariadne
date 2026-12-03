@@ -22,6 +22,7 @@ ROOT = Path(__file__).resolve().parent.parent
 INPUT_CSV = ROOT / "data" / "sample_data" / "drug_codes_2_sample.csv"
 INPUT_DICT_MD = ROOT / "data" / "sample_data" / "drug_codes_2_dictionary.md"
 DOSE_FORMS_CSV = ROOT / "sandbox" / "dose_forms_selection.csv"
+GOLD_STANDARD_CSV = ROOT / "data" / "gold_standards" / "drug_dose_forms.csv"
 RESPONSES_FOLDER = ROOT / "data" / "decision_model_dose_form_responses"
 OUTPUT_CSV = ROOT / "sandbox" / "dose_form_mapping_results.csv"
 
@@ -89,7 +90,10 @@ def main() -> None:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s  %(message)s")
     RESPONSES_FOLDER.mkdir(parents=True, exist_ok=True)
 
+    gold = pd.read_csv(GOLD_STANDARD_CSV, dtype={"drug_code": str}).set_index("drug_code")
+    # Keep the original row index so cached responses stay valid
     drugs = pd.read_csv(INPUT_CSV, dtype=str)
+    drugs = drugs[drugs["APPID"].isin(gold.index)]
     dose_forms = pd.read_csv(DOSE_FORMS_CSV)
     names = {str(int(r.concept_id)): r.concept_name for r in dose_forms.itertuples()}
     criteria = {key: {"name": name} for key, name in names.items()}
@@ -98,13 +102,17 @@ def main() -> None:
 
     input_tokens = output_tokens = 0
     output_rows = []
-    for index, row in drugs.iterrows():
+    best_guess_correct = []
+    for n, (index, row) in enumerate(drugs.iterrows(), start=1):
+        gold_id = int(gold.loc[row["APPID"], "dose_form_concept_id"])
         base = {
             "APPID": row.get("APPID"),
             "NM_AMPP": row.get("NM_AMPP"),
             "VPID": row.get("VPID"),
             "NM_VMP": row.get("NM_VMP"),
             "DOSE_FORM": row.get("DOSE_FORM"),
+            "gold_dose_form_concept_id": gold_id,
+            "gold_dose_form_concept_name": gold.loc[row["APPID"], "dose_form_concept_name"],
         }
         request_body = {
             "model": MODEL,
@@ -131,6 +139,8 @@ def main() -> None:
             logging.warning("Row %s (%s) failed: %s", index, base["APPID"], e)
             probabilities, confidence = {}, None
 
+        if probabilities:
+            best_guess_correct.append(int(max(probabilities, key=probabilities.get)) == gold_id)
         selected = sorted(
             ((k, p) for k, p in probabilities.items() if p > MIN_PROBABILITY), key=lambda kp: kp[1], reverse=True
         )
@@ -143,21 +153,28 @@ def main() -> None:
                         "dose_form_concept_name": names[key],
                         "probability": probability,
                         "confidence": confidence,
+                        "agrees_with_gold_standard": int(key) == gold_id,
                     }
                 )
         else:
             output_rows.append(
                 {**base, "dose_form_concept_id": None, "dose_form_concept_name": None,
-                 "probability": None, "confidence": confidence}
+                 "probability": None, "confidence": confidence,
+                 "agrees_with_gold_standard": False}
             )
-        if (index + 1) % 25 == 0:
-            logging.info("Processed %d / %d drugs", index + 1, len(drugs))
+        if n % 25 == 0:
+            logging.info("Processed %d / %d drugs", n, len(drugs))
 
     result = pd.DataFrame(output_rows)
     result["dose_form_concept_id"] = result["dose_form_concept_id"].astype("Int64")
     result.to_csv(OUTPUT_CSV, index=False)
     cost = (input_tokens * INPUT_COST_PER_MILLION + output_tokens * OUTPUT_COST_PER_MILLION) / 1_000_000
     logging.info("Wrote %d rows for %d drugs to %s", len(result), len(drugs), OUTPUT_CSV)
+    if best_guess_correct:
+        logging.info(
+            "Best guess agrees with gold standard for %d / %d drugs (%.1f%%)",
+            sum(best_guess_correct), len(best_guess_correct), 100 * sum(best_guess_correct) / len(best_guess_correct),
+        )
     logging.info("Tokens (non-cached): %d input, %d output; cost $%.4f", input_tokens, output_tokens, cost)
 
 
