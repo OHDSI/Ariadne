@@ -30,7 +30,7 @@ API_URL = "https://api.typesafe.ai/v1/systemone"
 API_KEY_ENV_VAR = "TYPESAFE_API_KEY"
 MODEL = "jev-1.13.0"
 QUESTION_ID = "dose_form"
-MIN_PROBABILITY = 0.10
+MIN_PROBABILITY = 0.01
 TIMEOUT_SECONDS = 60
 MAX_RETRIES = 3
 INPUT_COST_PER_MILLION = 0.042
@@ -90,10 +90,13 @@ def main() -> None:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s  %(message)s")
     RESPONSES_FOLDER.mkdir(parents=True, exist_ok=True)
 
-    gold = pd.read_csv(GOLD_STANDARD_CSV, dtype={"drug_code": str}).set_index("drug_code")
+    gold = pd.read_csv(GOLD_STANDARD_CSV, dtype={"drug_code": str})
+    # A drug can have multiple acceptable gold standard dose forms
+    gold_ids = gold.groupby("drug_code")["dose_form_concept_id"].agg(lambda ids: {int(i) for i in ids}).to_dict()
+    gold_names = gold.groupby("drug_code")["dose_form_concept_name"].agg("; ".join).to_dict()
     # Keep the original row index so cached responses stay valid
     drugs = pd.read_csv(INPUT_CSV, dtype=str)
-    drugs = drugs[drugs["APPID"].isin(gold.index)]
+    drugs = drugs[drugs["APPID"].isin(gold_ids.keys())]
     dose_forms = pd.read_csv(DOSE_FORMS_CSV)
     names = {str(int(r.concept_id)): r.concept_name for r in dose_forms.itertuples()}
     criteria = {key: {"name": name} for key, name in names.items()}
@@ -104,15 +107,15 @@ def main() -> None:
     output_rows = []
     best_guess_correct = []
     for n, (index, row) in enumerate(drugs.iterrows(), start=1):
-        gold_id = int(gold.loc[row["APPID"], "dose_form_concept_id"])
+        gold_id_set = gold_ids[row["APPID"]]
         base = {
             "APPID": row.get("APPID"),
             "NM_AMPP": row.get("NM_AMPP"),
             "VPID": row.get("VPID"),
             "NM_VMP": row.get("NM_VMP"),
             "DOSE_FORM": row.get("DOSE_FORM"),
-            "gold_dose_form_concept_id": gold_id,
-            "gold_dose_form_concept_name": gold.loc[row["APPID"], "dose_form_concept_name"],
+            "gold_dose_form_concept_id": ";".join(str(i) for i in sorted(gold_id_set)),
+            "gold_dose_form_concept_name": gold_names[row["APPID"]],
         }
         request_body = {
             "model": MODEL,
@@ -140,7 +143,7 @@ def main() -> None:
             probabilities, confidence = {}, None
 
         if probabilities:
-            best_guess_correct.append(int(max(probabilities, key=probabilities.get)) == gold_id)
+            best_guess_correct.append(int(max(probabilities, key=probabilities.get)) in gold_id_set)
         selected = sorted(
             ((k, p) for k, p in probabilities.items() if p > MIN_PROBABILITY), key=lambda kp: kp[1], reverse=True
         )
@@ -153,7 +156,7 @@ def main() -> None:
                         "dose_form_concept_name": names[key],
                         "probability": probability,
                         "confidence": confidence,
-                        "agrees_with_gold_standard": int(key) == gold_id,
+                        "agrees_with_gold_standard": int(key) in gold_id_set,
                     }
                 )
         else:

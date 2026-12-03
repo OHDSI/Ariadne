@@ -1,121 +1,121 @@
-concept_id,concept_name,vocabulary_id,cd_count
-19082573,Oral Tablet,RxNorm,19550
-19082170,Oral Solution,RxNorm,17248
-19082103,Injectable Solution,RxNorm,16456
-19082168,Oral Capsule,RxNorm,6976
-19082227,Topical Ointment,RxNorm,4341
-19082191,Oral Suspension,RxNorm,3972
-46234469,Injection,RxNorm,3897
-19082224,Topical Cream,RxNorm,3481
-19082228,Topical Solution,RxNorm,2915
-19126920,Prefilled Syringe,RxNorm,2810
-19095976,Oral Powder,RxNorm,2051
-19082104,Injectable Suspension,RxNorm,1826
-19001949,Delayed Release Oral Tablet,RxNorm,1727
-19082651,Oral Granules,RxNorm,1625
-19082079,Extended Release Oral Tablet,RxNorm,1613
-19095973,Topical Gel,RxNorm,1554
-19129634,Ophthalmic Solution,RxNorm,1258
-19082200,Rectal Suppository,RxNorm,1189
-19135866,Chewable Tablet,RxNorm,1075
-19082077,Extended Release Oral Capsule,RxNorm,1045
-19082225,Topical Lotion,RxNorm,868
-19008697,Medicated Shampoo,RxNorm,782
-19095898,Inhalation Solution,RxNorm,756
-19082253,Oral Lozenge,RxNorm,747
-19095912,Topical Spray,RxNorm,689
-19082076,Disintegrating Oral Tablet,RxNorm,610
-19082286,Topical Powder,RxNorm,599
-19011167,Nasal Spray,RxNorm,530
-19082229,Transdermal System,RxNorm,467
-19010880,Vaginal Gel,RxNorm,433
-19082109,Medicated Liquid Soap,RxNorm,414
-19082259,Inhalation Powder,RxNorm,414
-19135925,Ophthalmic Ointment,RxNorm,392
-19082165,Nasal Solution,RxNorm,361
-19130307,Medicated Pad,RxNorm,341
-19127579,Dry Powder Inhaler,RxNorm,325
-19082258,Gas for Inhalation,RxNorm,324
-19082255,Delayed Release Oral Capsule,RxNorm,321
-19095916,Oral Gel,RxNorm,310
-45775491,Powder for Oral Solution,RxNorm,298
-19082195,Otic Solution,RxNorm,274
-44817840,Effervescent Oral Tablet,RxNorm,273
-42629089,Medicated Patch,RxNorm,270
-19095918,Oral Paste,RxNorm,240
-45775492,Powder for Oral Suspension,RxNorm,230
-19082285,Sublingual Tablet,RxNorm,210
-19126590,Mouthwash,RxNorm,207
-19095972,Topical Foam,RxNorm,200
-19126918,Metered Dose Inhaler,RxNorm,195
-19010878,Vaginal Cream,RxNorm,175
-19082652,Oral Pellet,RxNorm,164
-46234467,Pen Injector,RxNorm,159
-46234468,Cartridge,RxNorm,152
-19010962,Vaginal Tablet,RxNorm,151
-19124968,Drug Implant,RxNorm,146
-19009068,Toothpaste,RxNorm,140
-19016586,Irrigation Solution,RxNorm,135
-46234466,Auto-Injector,RxNorm,132
-19095911,Oral Spray,RxNorm,126
-19082108,Medicated Bar Soap,RxNorm,123
-19082167,Ophthalmic Suspension,RxNorm,119
-46234410,Topical Suspension,RxNorm,115
-19082627,Enema,RxNorm,105
-19082166,Ophthalmic Gel,RxNorm,86
-19082283,Rectal Solution,RxNorm,81
-19093368,Vaginal Suppository,RxNorm,80
-19082197,Rectal Cream,RxNorm,65
-40164192,Buccal Film,RxNorm,62
-19082282,Rectal Ointment,RxNorm,60
-19082164,Nasal Ointment,RxNorm,53
-36250064,Metered Dose Nasal Spray,RxNorm,50
-19102296,Chewing Gum,RxNorm,46
-1356079,Vaginal Insert,RxNorm,41
-19095975,Oral Ointment,RxNorm,36
-19082574,Rectal Foam,RxNorm,35
-19095977,Nasal Suspension,RxNorm,35
-19059413,Ophthalmic Irrigation Solution,RxNorm,31
-19082575,Urethral Suppository,RxNorm,30
-40175589,Buccal Tablet,RxNorm,30
-37498347,Oral Film,RxNorm,28
-19082196,Otic Suspension,RxNorm,27
-1356078,Inhalation Suspension,RxNorm,23
-19095917,Rectal Gel,RxNorm,22
-19082221,Rectal Suspension,RxNorm,21
-19082163,Nasal Gel,RxNorm,20
-19082576,Ophthalmic Cream,RxNorm,20
-19082281,Powder Spray,RxNorm,20
-19082169,Oral Cream,RxNorm,18
-19112649,Vaginal Spray,RxNorm,18
-19082199,Rectal Spray,RxNorm,17
-19082194,Otic Ointment,RxNorm,16
-19018195,Inhalant,RxNorm,16
-19082260,Intrathecal Suspension,RxNorm,16
-19095971,Oral Foam,RxNorm,12
-19112648,Douche,RxNorm,12
-37498348,Sublingual Film,RxNorm,12
-19082162,Nasal Inhalant,RxNorm,11
-21014172,Impregnated cigarette,RxNorm Extension,11
-19082287,Vaginal Ointment,RxNorm,11
-19082198,Rectal Powder,RxNorm,9
-1718367,Intrauterine System,RxNorm,8
-19082222,Sustained Release Buccal Tablet,RxNorm,8
-19095974,Urethral Gel,RxNorm,8
-19082161,Nasal Cream,RxNorm,7
-19124967,Cement,RxNorm,7
-37496609,Vaginal System,RxNorm,7
-35606051,Intratracheal Suspension,RxNorm,6
-37499223,Inhalation Spray,RxNorm,6
-43126087,Medicated Nail Polish,RxNorm Extension,6
-2900820,Plant Bud For Smoking,RxNorm Extension,5
-35604877,Nasal Powder,RxNorm,4
-1465278,Otic Gel,RxNorm,3
-19010879,Vaginal Foam,RxNorm,2
-37353807,Powder for Intravesical Suspension,RxNorm,2
-37353808,Intravesical Solution,RxNorm,2
-779945,Drug-Eluting Contact Lens,RxNorm,1
-1146250,Powder for Pyelocalyceal Solution,RxNorm,1
-1201361,Ophthalmic Spray,RxNorm,1
-37353639,Powder for Intravesical Solution,RxNorm,1
-37353809,Intravesical Suspension,RxNorm,1
+concept_id,concept_name,vocabulary_id,cd_count,bucket
+46234468,Cartridge,RxNorm,152,b1
+46234467,Pen Injector,RxNorm,159,b1
+19126920,Prefilled Syringe,RxNorm,2810,b1
+19127579,Dry Powder Inhaler,RxNorm,325,b2
+19018195,Inhalant,RxNorm,16,b2
+19082259,Inhalation Powder,RxNorm,414,b2
+19126918,Metered Dose Inhaler,RxNorm,195,b2
+19130307,Medicated Pad,RxNorm,341,b3
+42629089,Medicated Patch,RxNorm,270,b3
+19082229,Transdermal System,RxNorm,467,b3
+19082224,Topical Cream,RxNorm,3481,b4
+19082227,Topical Ointment,RxNorm,4341,b4
+19010878,Vaginal Cream,RxNorm,175,b4
+19082287,Vaginal Ointment,RxNorm,11,b4
+19082197,Rectal Cream,RxNorm,65,b5
+19082282,Rectal Ointment,RxNorm,60,b5
+19082169,Oral Cream,RxNorm,18,b6
+19095975,Oral Ointment,RxNorm,36,b6
+19095918,Oral Paste,RxNorm,240,b6
+19082576,Ophthalmic Cream,RxNorm,20,b7
+19135925,Ophthalmic Ointment,RxNorm,392,b7
+19082161,Nasal Cream,RxNorm,7,b8
+19082164,Nasal Ointment,RxNorm,53,b8
+46234466,Auto-Injector,RxNorm,132,
+40164192,Buccal Film,RxNorm,62,
+40175589,Buccal Tablet,RxNorm,30,
+19124967,Cement,RxNorm,7,
+19135866,Chewable Tablet,RxNorm,1075,
+19102296,Chewing Gum,RxNorm,46,
+19082255,Delayed Release Oral Capsule,RxNorm,321,
+19001949,Delayed Release Oral Tablet,RxNorm,1727,
+19082076,Disintegrating Oral Tablet,RxNorm,610,
+19112648,Douche,RxNorm,12,
+19124968,Drug Implant,RxNorm,146,
+779945,Drug-Eluting Contact Lens,RxNorm,1,
+44817840,Effervescent Oral Tablet,RxNorm,273,
+19082627,Enema,RxNorm,105,
+19082077,Extended Release Oral Capsule,RxNorm,1045,
+19082079,Extended Release Oral Tablet,RxNorm,1613,
+19082258,Gas for Inhalation,RxNorm,324,
+21014172,Impregnated cigarette,RxNorm Extension,11,
+19095898,Inhalation Solution,RxNorm,756,
+37499223,Inhalation Spray,RxNorm,6,
+1356078,Inhalation Suspension,RxNorm,23,
+19082103,Injectable Solution,RxNorm,16456,
+19082104,Injectable Suspension,RxNorm,1826,
+46234469,Injection,RxNorm,3897,
+19082260,Intrathecal Suspension,RxNorm,16,
+35606051,Intratracheal Suspension,RxNorm,6,
+1718367,Intrauterine System,RxNorm,8,
+37353808,Intravesical Solution,RxNorm,2,
+37353809,Intravesical Suspension,RxNorm,1,
+19016586,Irrigation Solution,RxNorm,135,
+19082108,Medicated Bar Soap,RxNorm,123,
+19082109,Medicated Liquid Soap,RxNorm,414,
+43126087,Medicated Nail Polish,RxNorm Extension,6,
+19008697,Medicated Shampoo,RxNorm,782,
+36250064,Metered Dose Nasal Spray,RxNorm,50,
+19126590,Mouthwash,RxNorm,207,
+19082163,Nasal Gel,RxNorm,20,
+19082162,Nasal Inhalant,RxNorm,11,
+35604877,Nasal Powder,RxNorm,4,
+19082165,Nasal Solution,RxNorm,361,
+19011167,Nasal Spray,RxNorm,530,
+19095977,Nasal Suspension,RxNorm,35,
+19082166,Ophthalmic Gel,RxNorm,86,
+19059413,Ophthalmic Irrigation Solution,RxNorm,31,
+19129634,Ophthalmic Solution,RxNorm,1258,
+1201361,Ophthalmic Spray,RxNorm,1,
+19082167,Ophthalmic Suspension,RxNorm,119,
+19082168,Oral Capsule,RxNorm,6976,
+37498347,Oral Film,RxNorm,28,
+19095971,Oral Foam,RxNorm,12,
+19095916,Oral Gel,RxNorm,310,
+19082651,Oral Granules,RxNorm,1625,
+19082253,Oral Lozenge,RxNorm,747,
+19082652,Oral Pellet,RxNorm,164,
+19095976,Oral Powder,RxNorm,2051,
+19082170,Oral Solution,RxNorm,17248,
+19095911,Oral Spray,RxNorm,126,
+19082191,Oral Suspension,RxNorm,3972,
+19082573,Oral Tablet,RxNorm,19550,
+1465278,Otic Gel,RxNorm,3,
+19082194,Otic Ointment,RxNorm,16,
+19082195,Otic Solution,RxNorm,274,
+19082196,Otic Suspension,RxNorm,27,
+2900820,Plant Bud For Smoking,RxNorm Extension,5,
+37353639,Powder for Intravesical Solution,RxNorm,1,
+37353807,Powder for Intravesical Suspension,RxNorm,2,
+45775491,Powder for Oral Solution,RxNorm,298,
+45775492,Powder for Oral Suspension,RxNorm,230,
+1146250,Powder for Pyelocalyceal Solution,RxNorm,1,
+19082281,Powder Spray,RxNorm,20,
+19082574,Rectal Foam,RxNorm,35,
+19095917,Rectal Gel,RxNorm,22,
+19082198,Rectal Powder,RxNorm,9,
+19082283,Rectal Solution,RxNorm,81,
+19082199,Rectal Spray,RxNorm,17,
+19082200,Rectal Suppository,RxNorm,1189,
+19082221,Rectal Suspension,RxNorm,21,
+37498348,Sublingual Film,RxNorm,12,
+19082285,Sublingual Tablet,RxNorm,210,
+19082222,Sustained Release Buccal Tablet,RxNorm,8,
+19009068,Toothpaste,RxNorm,140,
+19095972,Topical Foam,RxNorm,200,
+19095973,Topical Gel,RxNorm,1554,
+19082225,Topical Lotion,RxNorm,868,
+19082286,Topical Powder,RxNorm,599,
+19082228,Topical Solution,RxNorm,2915,
+19095912,Topical Spray,RxNorm,689,
+46234410,Topical Suspension,RxNorm,115,
+19095974,Urethral Gel,RxNorm,8,
+19082575,Urethral Suppository,RxNorm,30,
+19010879,Vaginal Foam,RxNorm,2,
+19010880,Vaginal Gel,RxNorm,433,
+1356079,Vaginal Insert,RxNorm,41,
+19112649,Vaginal Spray,RxNorm,18,
+19093368,Vaginal Suppository,RxNorm,80,
+37496609,Vaginal System,RxNorm,7,
+19010962,Vaginal Tablet,RxNorm,151,
