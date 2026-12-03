@@ -1,42 +1,344 @@
 drug_code,drug_name,dose_form_concept_id,dose_form_concept_name
-10928511000001100,"ChloraPrep solution 3ml applicators (Becton, Dickinson UK Ltd) 1 applicator",19082228,Topical Solution
-11127511000001108,Fluorescein 88.3mg/2ml solution for injection ampoules (Special Order) 10 ampoule,19082103,Injectable Solution
+1421511000001104,Cipramil 20mg tablets (Lundbeck Ltd) 28 tablet 2 x 14 tablets,19082573,Oral Tablet
+1913711000001102,Rheumox 600mg tablets (Mercury Pharma Group Ltd) 100 tablet,19082573,Oral Tablet
+5158811000001106,Camphor water concentrated (Alliance Healthcare (Distribution) Ltd) 100 ml,19082228,Topical Solution
+5550311000001106,Gabitril 15mg tablets (Dowelhurst Ltd) 50 tablet,19082573,Oral Tablet
+8748611000001107,Cortisone 5mg capsules (Special Order) 1 capsule,19082168,Oral Capsule
+8991811000001100,Kivexa 600mg/300mg tablets (ViiV Healthcare UK Ltd) 30 tablet 3 x 10 tablets,19082573,Oral Tablet
+11795111000001109,Cyclophosphamide 75mg/5ml oral solution (Special Order) 1 ml,19082170,Oral Solution
+12596611000001106,Flecainide 6mg/5ml oral suspension (Special Order) 1 ml,19082191,Oral Suspension
+12955911000001106,Metoprolol 3.33mg/5ml oral solution (Special Order) 1 ml,19082170,Oral Solution
 13234811000001108,Pyrazinamide 450mg/5ml oral suspension (Special Order) 1 ml,19082191,Oral Suspension
-13622811000001102,Haloperidol 10mg/5ml oral solution sugar free (Pinewood Healthcare) 100 ml,19082170,Oral Solution
-1408811000001100,Cibral 20 tablets (Sun Pharma UK Ltd) 56 tablet 4 x 14 tablets,19082573,Oral Tablet
-14314311000001100,Didronel 200mg tablets (Sigma Pharmaceuticals Plc) 60 tablet,19082573,Oral Tablet
-1461611000001106,Ibuprofen 400mg tablets (Alliance Healthcare (Distribution) Ltd) 250 tablet,19082573,Oral Tablet
-14761211000001108,Voltarol Retard 100mg tablets (Sigma Pharmaceuticals Plc) 30 tablet,19082079,Extended Release Oral Tablet
-15053111000001104,Betamethasone valerate 0.1% cream (Sigma Pharmaceuticals Plc) 30 gram,19082224,Topical Cream
-15083711000001106,Ethambutol 400mg tablets (Sigma Pharmaceuticals Plc) 56 tablet,19082573,Oral Tablet
-1516711000001101,Ferrous sulfate 200mg tablets (Kent Pharma (UK) Ltd) 1000 tablet,19082573,Oral Tablet
-15422311000001104,Diamorphine 5mg powder for solution for injection ampoules (Accord-UK Ltd) 5 ampoule 5 ampoules,19082103,Injectable Solution
-16086011000001104,Topiramate 100mg tablets (Actavis UK Ltd) 60 tablet,19082573,Oral Tablet
-16253611000001104,Abilify 15mg tablets (Mawdsley-Brooks &amp; Company Ltd) 28 tablet,19082573,Oral Tablet
-16457711000001102,Casodex 50mg tablets (Mawdsley-Brooks &amp; Company Ltd) 30 tablet,19082573,Oral Tablet
-16541611000001106,Madopar 100mg/25mg dispersible tablets (Mawdsley-Brooks &amp; Company Ltd) 30 tablet,19082076,Disintegrating Oral Tablet
-17252111000001102,Glucosamine sulfate 1g capsules (Power Health Products Ltd) 90 capsule,19082168,Oral Capsule
-19180311000001100,Remifentanil 1mg powder for concentrate for solution for injection vials (Teva UK Ltd) 5 vial,19082103,Injectable Solution
+13740611000001109,Atenolol 100mg tablets (Tillomed Laboratories Ltd) 28 tablet,19082573,Oral Tablet
+17438211000001105,Rozex 0.75% cream (Mawdsley-Brooks &amp; Company Ltd) 30 gram,19082224,Topical Cream
+17826611000001102,Cefaclor 250mg capsules (Phoenix Healthcare Distribution Ltd) 21 capsule,19082168,Oral Capsule
+17939711000001109,Meloxicam 7.5mg tablets (Phoenix Healthcare Distribution Ltd) 30 tablet,19082573,Oral Tablet
+18663111000001109,Palexia 75mg tablets (Grunenthal Ltd) 28 tablet 4 x 7 tablets,19082573,Oral Tablet
+18674411000001106,Diphencyprone 0.005% in acetone liquid (Special Order) 1 ml,19082228,Topical Solution
+19513211000001106,Seven Seas Pure Evening Primrose Oil 1000mg capsules (Seven Seas Ltd) 60 capsule,19082168,Oral Capsule
 19634311000001104,Letrozole 2.5mg tablets (Dexcel-Pharma Ltd) 14 tablet,19082573,Oral Tablet
+19997511000001106,Latanoprost 50micrograms/ml / Timolol 5mg/ml eye drops (Accord-UK Ltd) 2.5 ml,19129634,Ophthalmic Solution
 20175311000001100,Desloratadine 5mg tablets (Accord-UK Ltd) 30 tablet 3 x 10 tablets,19082573,Oral Tablet
-30802211000001100,Lithium carbonate 250mg tablets (Alliance Healthcare (Distribution) Ltd) 100 tablet,19082573,Oral Tablet
-34025911000001108,Shortec 20mg/2ml solution for injection ampoules (Qdem Pharmaceuticals Ltd) 5 ampoule,19082103,Injectable Solution
-36440111000001104,Rabeprazole 20mg gastro-resistant tablets (Crescent Pharma Ltd) 28 tablet 2 x 14 tablets,19001949,Delayed Release Oral Tablet
-3866511000001102,Hioxyl 1.5% cream (Ferndale Pharmaceuticals Ltd) 100 gram,19082224,Topical Cream
-4260011000001100,Super Betavit 15mg capsules (Health+Plus Ltd) 30 capsule,19082168,Oral Capsule
-4319411000001107,Coal tar solution (Alliance Healthcare (Distribution) Ltd) 500 ml,19082228,Topical Solution
-4417311000001103,Atracurium besilate 250mg/25ml solution for injection vials (A A H Pharmaceuticals Ltd) 1 vial,19082103,Injectable Solution
-4550211000001105,Testoderm 6mg/24hours patches (Ferring Pharmaceuticals Ltd) 30 patch,19082229,Transdermal System
-4556511000001105,Neostigmine 2.5mg/1ml solution for injection ampoules (A A H Pharmaceuticals Ltd) 10 ampoule 2 x 5 x 1ml ampoules,19082103,Injectable Solution
-4767611000001102,Protirelin 200micrograms/2ml solution for injection ampoules (Alliance Healthcare (Distribution) Ltd) 10 ampoule,19082103,Injectable Solution
-5024311000001102,Steriflex No.27 glucose 5% / lidocaine 2g/500ml (0.4%) infusion 500ml bags (Fresenius Kabi Ltd) 1 bag,19082103,Injectable Solution
-5281311000001103,Augmentin-Duo 400/57 oral suspension (Dowelhurst Ltd) 70 ml,19082191,Oral Suspension
-5448811000001109,Glimepiride 1mg tablets (Dowelhurst Ltd) 30 tablet,19082573,Oral Tablet
-5455311000001107,Celiprolol 200mg tablets (Dowelhurst Ltd) 60 tablet,19082573,Oral Tablet
-5505711000001106,Quinapril 5mg tablets (Dowelhurst Ltd) 28 tablet,19082573,Oral Tablet
-6391911000001109,Ibuprofen 400mg tablets sugar coated (Kent Pharma (UK) Ltd) 48 tablet 4 x 12 tablets,19082573,Oral Tablet
-8555811000001101,Ketamine 5mg/5ml oral solution (Special Order) 1 ml,19082170,Oral Solution
-8573611000001102,Levothyroxine sodium 200micrograms/5ml oral solution (Special Order) 1 ml,19082170,Oral Solution
+20402511000001105,Coal tar 20% in Emulsifying ointment (Special Order) 1 gram,19082227,Topical Ointment
+21788911000001101,Losartan 100mg / Hydrochlorothiazide 25mg tablets (Waymade Healthcare Plc) 28 tablet,19082573,Oral Tablet
+23949011000001103,Indometacin 100mg suppositories (DE Pharmaceuticals) 10 suppository,19082200,Rectal Suppository
+30859011000001109,Prednisolone 1mg tablets (Mawdsley-Brooks &amp; Company Ltd) 28 tablet,19082573,Oral Tablet
+1363011000001107,Bendroflumethiazide 2.5mg tablets (IVAX Pharmaceuticals UK Ltd) 28 tablet 2 x 14 tablets,19082573,Oral Tablet
+1551411000001109,Metronidazole 200mg tablets (Sun Pharma UK Ltd) 21 tablet,19082573,Oral Tablet
+1808711000001104,Tildiem 60mg modified-release tablets (Sanofi) 90 tablet 6 x 15 tablets,19082079,Extended Release Oral Tablet
+1936011000001104,Calcium and Ergocalciferol tablets (A A H Pharmaceuticals Ltd) 100 tablet,19082573,Oral Tablet
+2229611000001101,Ibuprofen 5% gel (Alliance Healthcare (Distribution) Ltd) 100 gram,19095973,Topical Gel
+2637311000001100,Mianserin 20mg tablets (Alliance Healthcare (Distribution) Ltd) 28 tablet 2 x 14 tablets,19082573,Oral Tablet
+3225411000001105,Ipratropium bromide 250micrograms/1ml nebuliser liquid unit dose vials (A A H Pharmaceuticals Ltd) 20 unit dose 2 x 10 unit dose vials,19095898,Inhalation Solution
+3291811000001102,Dexamethasone 2mg tablets (Aspen Pharma Trading Ltd) 100 tablet,19082573,Oral Tablet
+4353511000001100,Ethanolamine oleate 5% solution for injection 5ml ampoules (UCB Pharma Ltd) 10 ampoule,19082103,Injectable Solution
+4610911000001100,Entrocalm tablets (Galpharm International Ltd) 24 tablet,19082573,Oral Tablet
+8496911000001102,Gliclazide 80mg/5ml oral suspension (Drug Tariff Special Order) 1 ml,19082191,Oral Suspension
 8648211000001103,Phenoxybenzamine 25mg/5ml oral suspension (Special Order) 1 ml,19082191,Oral Suspension
 8824311000001106,Numark Muscle Rub ointment (Numark Ltd) 40 gram,19082227,Topical Ointment
+11127511000001108,Fluorescein 88.3mg/2ml solution for injection ampoules (Special Order) 10 ampoule,19082103,Injectable Solution
+11981611000001109,Aspirin 62.5mg/5ml oral solution (Special Order) 1 ml,19082170,Oral Solution
+13622811000001102,Haloperidol 10mg/5ml oral solution sugar free (Pinewood Healthcare) 100 ml,19082170,Oral Solution
+15053111000001104,Betamethasone valerate 0.1% cream (Sigma Pharmaceuticals Plc) 30 gram,19082224,Topical Cream
+15083711000001106,Ethambutol 400mg tablets (Sigma Pharmaceuticals Plc) 56 tablet,19082573,Oral Tablet
+16061611000001101,Metformin 500mg tablets (Bristol Laboratories Ltd) 84 tablet 7 x 12 tablets,19082573,Oral Tablet
+17252111000001102,Glucosamine sulfate 1g capsules (Power Health Products Ltd) 90 capsule,19082168,Oral Capsule
+17842011000001107,Simvastatin 20mg/5ml oral suspension sugar free (Alliance Healthcare (Distribution) Ltd) 150 ml,19082191,Oral Suspension
+17946811000001108,Nitrofurantoin 50mg tablets (Phoenix Healthcare Distribution Ltd) 100 tablet,19082573,Oral Tablet
+18066511000001101,Rhinolast 140micrograms/dose nasal spray (Lexon (UK) Ltd) 22 ml,19011167,Nasal Spray
+19678911000001108,Salicylic acid 70% in White soft paraffin (Special Order) 1 gram,19082227,Topical Ointment
+19715111000001103,Clarithromycin 250mg tablets (DE Pharmaceuticals) 14 tablet,19082573,Oral Tablet
+20092411000001100,Hydrocortisone 5mg/5ml oral suspension sugar free (Special Order) 1 ml,19082191,Oral Suspension
+20309711000001104,Levetiracetam 1g tablets (Sandoz Ltd) 60 tablet,19082573,Oral Tablet
+20323611000001101,Bisacodyl 5mg gastro-resistant tablets (Genesis Pharmaceuticals Ltd) 500 tablet,19001949,Delayed Release Oral Tablet
+21412611000001102,Trometamol 7.2% solution for infusion 5ml ampoules (Special Order) 1 ampoule,19082103,Injectable Solution
+21875811000001108,Miconazole 1% eye drops preservative free (Special Order) 10 ml,19129634,Ophthalmic Solution
+22408411000001101,Ciclosporin 25mg capsules (DE Pharmaceuticals) 30 capsule,19082168,Oral Capsule
+28411111000001106,Lidocaine 5% medicated plasters (Ennogen Healthcare Ltd) 30 plaster 6 x 5 plasters,19082229,Transdermal System
+28928711000001107,Isosorbide dinitrate 25mg/50ml solution for infusion vials (Special Order) 10 vial,19082103,Injectable Solution
+1505111000001106,Erythromycin ethyl succinate 250mg/5ml oral suspension (Actavis UK Ltd) 100 ml,19082191,Oral Suspension
+1565811000001100,Domperidone 10mg tablets (Sandoz Ltd) 100 tablet,19082573,Oral Tablet
+2287711000001105,Calmurid HC cream (Galderma (UK) Ltd) 30 gram,19082224,Topical Cream
+2352511000001103,Detrunorm 15mg tablets (Consilient Health Ltd) 56 tablet 8 x 7 tablets,19082573,Oral Tablet
+3694611000001102,Cyclophosphamide 50mg tablets (Alliance Healthcare (Distribution) Ltd) 100 tablet 10 x 10 tablets,19082573,Oral Tablet
+3866511000001102,Hioxyl 1.5% cream (Ferndale Pharmaceuticals Ltd) 100 gram,19082224,Topical Cream
+4249511000001107,Metformin 500mg tablets (Alliance Healthcare (Distribution) Ltd) 84 tablet 6 x 14 tablets,19082573,Oral Tablet
+4313311000001103,Potassium permanganate powder (Alliance Healthcare (Distribution) Ltd) 25 gram,19082286,Topical Powder
+4634411000001108,Gonal-f 75unit powder and solvent for solution for injection vials (Merck Serono Ltd) 1 vial,19082103,Injectable Solution
+5196511000001104,Ex-Lax Senna 15mg tablets (Novartis Consumer Health UK Ltd) 12 tablet,19082573,Oral Tablet
+5505711000001106,Quinapril 5mg tablets (Dowelhurst Ltd) 28 tablet,19082573,Oral Tablet
+5507011000001102,Enalapril 20mg tablets (Dowelhurst Ltd) 30 tablet,19082573,Oral Tablet
+5578411000001103,Reminyl 12mg tablets (Dowelhurst Ltd) 56 tablet,19082573,Oral Tablet
+8433411000001109,Dexamethasone 500micrograms/5ml oral solution (Special Order) 1 ml,19082170,Oral Solution
 8934211000001106,Loratadine 5mg/5ml oral solution (A A H Pharmaceuticals Ltd) 120 ml,19082170,Oral Solution
+10274411000001105,Glimepiride 3mg tablets (A A H Pharmaceuticals Ltd) 30 tablet,19082573,Oral Tablet
+10928511000001100,"ChloraPrep solution 3ml applicators (Becton, Dickinson UK Ltd) 1 applicator",19082228,Topical Solution
+12204011000001103,Phenobarbital 125mg/5ml oral suspension (Special Order) 1 ml,19082191,Oral Suspension
+12804311000001108,Loperamide 1mg/5ml oral suspension (Special Order) 1 ml,19082191,Oral Suspension
+13196311000001104,Captopril 12.5mg tablets (Dowelhurst Ltd) 56 tablet,19082573,Oral Tablet
+13566611000001101,Alphacard MR 400microgram capsules (Ratiopharm UK Ltd) 30 capsule 3 x 10 capsules,19082077,Extended Release Oral Capsule
+13964111000001108,Senokot 7.5mg tablets (DE Pharmaceuticals) 60 tablet,19082573,Oral Tablet
+17782211000001107,Amoxicillin 250mg/5ml oral suspension sugar free (Phoenix Healthcare Distribution Ltd) 100 ml,19082191,Oral Suspension
+19623711000001104,Olanzapine 5mg orodispersible tablets (Teva UK Ltd) 28 tablet 4 x 7 tablets,19082076,Disintegrating Oral Tablet
+20029811000001104,Ursofalk 250mg capsules (Lexon (UK) Ltd) 60 capsule,19082168,Oral Capsule
+22387311000001100,Nicorandil 10mg tablets (Waymade Healthcare Plc) 60 tablet 6 x 10 tablets,19082573,Oral Tablet
+22405211000001107,Eosin 2% solution (Drug Tariff Special Order) 100 ml,19082228,Topical Solution
+24095511000001109,Pericyazine 2.5mg tablets (Mawdsley-Brooks &amp; Company Ltd) 84 tablet,19082573,Oral Tablet
+24524811000001103,Theophylline 5mg/5ml oral solution (Special Order) 1 ml,19082170,Oral Solution
+28798111000001108,Midazolam 50mg/50ml solution for infusion vials (hameln pharma Ltd) 1 vial,19082103,Injectable Solution
+28991511000001101,Glycopyrronium bromide 200micrograms/1ml solution for injection ampoules (Accord-UK Ltd) 10 ampoule,19082103,Injectable Solution
+29853711000001105,Canagliflozin 100mg tablets (Niche Pharma Ltd) 30 tablet,19082573,Oral Tablet
+1358511000001100,Indapamide 2.5mg tablets (A A H Pharmaceuticals Ltd) 28 tablet,19082573,Oral Tablet
+1408811000001100,Cibral 20 tablets (Sun Pharma UK Ltd) 56 tablet 4 x 14 tablets,19082573,Oral Tablet
+2365111000001105,Flurbiprofen 50mg tablets (A A H Pharmaceuticals Ltd) 100 tablet,19082573,Oral Tablet
+4198811000001108,Clexane Forte 120mg/0.8ml solution for injection pre-filled syringes (Sanofi) 10 pre-filled disposable injection,19082103,Injectable Solution
+4260011000001100,Super Betavit 15mg capsules (Health+Plus Ltd) 30 capsule,19082168,Oral Capsule
+4286811000001106,Magnesium malate 250mg capsules (BioCare Ltd) 90 capsule,19082168,Oral Capsule
+4763911000001104,Diprivan 2% emulsion for infusion 50ml pre-filled syringes (Aspen Pharma Trading Ltd) 1 pre-filled disposable injection,19082104,Injectable Suspension
+4803111000001100,Herceptin 150mg powder for concentrate for solution for infusion vials (Roche Products Ltd) 1 vial,19082103,Injectable Solution
+7267611000001101,Mitoxana 2g powder for solution for injection vials (Baxter Healthcare Ltd) 1 vial,19082103,Injectable Solution
+7950511000001107,Solgar Natural Vitamin E 400unit capsules (Solgar Vitamin and Herb) 250 capsule,19082168,Oral Capsule
+8145311000001101,Karvol Decongestant capsules (Reckitt Benckiser Healthcare (UK) Ltd) 20 capsule,19095898,Inhalation Solution
+8329311000001109,Carbimazole 2mg/5ml oral solution (Special Order) 1 ml,19082170,Oral Solution
+8715311000001104,Tranexamic acid 500mg/5ml oral suspension (Drug Tariff Special Order) 1 ml,19082191,Oral Suspension
+9109411000001104,Pharmalgen Wasp Venom 120nanogram powder and solvent for solution for injection vials (ALK-Abello Ltd) 1 vial,19082103,Injectable Solution
+9399811000001107,Prednisolone sodium phosphate 0.005% eye drops (Special Order) 1 ml,19129634,Ophthalmic Solution
+11014611000001103,Chlordiazepoxide 5mg tablets (Dr Reddy's Laboratories (UK) Ltd) 100 tablet,19082573,Oral Tablet
+11136711000001103,Polytar liquid (Waymade Healthcare Plc) 250 ml,19008697,Medicated Shampoo
+11794811000001103,Cyclophosphamide 75mg/5ml oral suspension (Special Order) 1 ml,19082191,Oral Suspension
+13747111000001100,Co-zidocapt 12.5mg/25mg tablets (Tillomed Laboratories Ltd) 28 tablet,19082573,Oral Tablet
+14622411000001102,Surmontil 50mg capsules (Sigma Pharmaceuticals Plc) 28 capsule,19082168,Oral Capsule
+15081311000001106,Clindamycin 150mg capsules (Sigma Pharmaceuticals Plc) 100 capsule,19082168,Oral Capsule
+16063511000001101,Prochlorperazine 5mg tablets (Bristol Laboratories Ltd) 84 tablet 7 x 12 tablets,19082573,Oral Tablet
+16242011000001104,Serevent 50micrograms/dose Accuhaler (Lexon (UK) Ltd) 60 dose,19082259,Inhalation Powder
+17786011000001103,Aspirin 75mg dispersible tablets (Phoenix Healthcare Distribution Ltd) 1000 tablet,19082076,Disintegrating Oral Tablet
+18466311000001100,Risperidone 500microgram tablets (Accord-UK Ltd) 20 tablet,19082573,Oral Tablet
+18642311000001107,Anastrozole 1mg tablets (A A H Pharmaceuticals Ltd) 28 tablet,19082573,Oral Tablet
+20162011000001104,Quetiapine 300mg tablets (Teva UK Ltd) 60 tablet 6 x 10 tablets,19082573,Oral Tablet
+21039211000001106,Phenobarbital 15mg tablets (Bristol Laboratories Ltd) 28 tablet,19082573,Oral Tablet
+21111311000001102,Irbesartan 75mg tablets (Teva UK Ltd) 28 tablet 4 x 7 tablets,19082573,Oral Tablet
+21544311000001100,Acetic acid (glacial) 0.9% gel (Special Order) 30 gram,19095973,Topical Gel
+22225611000001102,Memantine 20mg tablets (Teva UK Ltd) 28 tablet 2 x 14 tablets,19082573,Oral Tablet
+28796611000001101,Temozolomide 140mg capsules (Actavis UK Ltd) 5 capsule,19082168,Oral Capsule
+30214311000001106,Ursofalk 250mg capsules (Waymade Healthcare Plc) 100 capsule,19082168,Oral Capsule
+30927011000001105,Diclofenac 2.32% gel (DE Pharmaceuticals) 30 gram,19095973,Topical Gel
+32364611000001100,Umeclidinium bromide 65micrograms/dose / Vilanterol 22micrograms/dose dry powder inhaler (Ennogen Healthcare Ltd) 30 dose,19082259,Inhalation Powder
+1516711000001101,Ferrous sulfate 200mg tablets (Kent Pharma (UK) Ltd) 1000 tablet,19082573,Oral Tablet
+1567211000001109,Dermacort hydrocortisone 0.1% cream (Marlborough Pharmaceuticals Ltd) 15 gram,19082224,Topical Cream
+3039211000001103,Topfit Vitamin B Complex Forte tablets (Topfit Health Products Ltd) 1000 tablet,19082573,Oral Tablet
+3753311000001109,Cafergot tablets (Alliance Pharmaceuticals Ltd) 30 tablet 3 x 10 tablets,19082573,Oral Tablet
+4041211000001103,Zoton FasTab 15mg (Pfizer Ltd) 28 tablet 4 x 7 tablets,19082076,Disintegrating Oral Tablet
+4556511000001105,Neostigmine 2.5mg/1ml solution for injection ampoules (A A H Pharmaceuticals Ltd) 10 ampoule 2 x 5 x 1ml ampoules,19082103,Injectable Solution
+5180911000001107,Magnesium carbonate light powder (Alliance Healthcare (Distribution) Ltd) 500 gram,19082286,Topical Powder
+5281311000001103,Augmentin-Duo 400/57 oral suspension (Dowelhurst Ltd) 70 ml,19082191,Oral Suspension
+6391911000001109,Ibuprofen 400mg tablets sugar coated (Kent Pharma (UK) Ltd) 48 tablet 4 x 12 tablets,19082573,Oral Tablet
+10058611000001109,Arthrotec 50 gastro-resistant tablets (Pfizer Ltd) 140 tablet 14 x 10 tablets,19001949,Delayed Release Oral Tablet
+10093111000001100,Naglazyme 5mg/5ml solution for infusion vials (BioMarin (U.K.) Ltd) 1 vial,19082103,Injectable Solution
+10093111000001100,Naglazyme 5mg/5ml solution for infusion vials (BioMarin (U.K.) Ltd) 1 vial,46234469,Injection
+10983411000001100,Symbicort 100/6 Turbohaler (Waymade Healthcare Plc) 120 dose,19082259,Inhalation Powder
+11260811000001102,Viridal Duo Starter Pack 20microgram powder and solvent for solution for injection cartridges with device (Advanz Pharma) 2 cartridge,19082103,Injectable Solution
+12058911000001108,Dosulepin 150mg/5ml oral solution (Special Order) 1 ml,19082170,Oral Solution
+12633711000001105,Levothyroxine sodium 1mg/5ml oral solution (Special Order) 1 ml,19082170,Oral Solution
+12800411000001107,Lofepramine 70mg/5ml oral solution (Special Order) 1 ml,19082170,Oral Solution
+13214011000001109,Cefradine 250mg capsules (Dowelhurst Ltd) 100 capsule,19082168,Oral Capsule
+14722611000001105,Pramipexole 180microgram tablets (Sigma Pharmaceuticals Plc) 100 tablet,19082573,Oral Tablet
+16541611000001106,Madopar 100mg/25mg dispersible tablets (Mawdsley-Brooks &amp; Company Ltd) 30 tablet,19082076,Disintegrating Oral Tablet
+17073311000001103,Nature's Best Glucosamine 500mg/5ml liquid (Nature's Best Health Products Ltd) 1000 ml,19082170,Oral Solution
+17574911000001102,Lyrica 200mg capsules (Necessity Supplies Ltd) 84 capsule,19082168,Oral Capsule
+18189511000001100,Hydrea 500mg capsules (Mawdsley-Brooks &amp; Company Ltd) 100 capsule,19082168,Oral Capsule
+19353611000001104,Carboplatin 450mg/45ml concentrate for solution for infusion vials (Sun Pharmaceutical Industries Europe B.V.) 1 vial,46234469,Injection
+19534311000001109,Letrozole 2.5mg tablets (Zentiva Pharma UK Ltd) 14 tablet 2 x 7 tablets,19082573,Oral Tablet
+21545711000001102,Adrenaline (base) 0.1% eye drops preservative free (Special Order) 10 ml,19129634,Ophthalmic Solution
+21842311000001106,Paroxetine 30mg tablets (Waymade Healthcare Plc) 30 tablet,19082573,Oral Tablet
+24438911000001108,Naltrexone 5mg/5ml oral suspension (Drug Tariff Special Order) 100 ml,19082191,Oral Suspension
+27126611000001107,Flucloxacillin 250mg/5ml oral solution sugar free (Alliance Healthcare (Distribution) Ltd) 100 ml,19082170,Oral Solution
+28006011000001109,Sastravi 175mg/43.75mg/200mg tablets (Actavis UK Ltd) 100 tablet,19082573,Oral Tablet
+28624511000001108,Aripiprazole 5mg tablets (Teva UK Ltd) 28 tablet 2 x 14 tablets,19082573,Oral Tablet
+28984911000001107,Ibuprofen 400mg tablets (Crescent Pharma Ltd) 84 tablet 6 x 14 tablets,19082573,Oral Tablet
+29927811000001101,Mupirocin 2% ointment (Sigma Pharmaceuticals Plc) 15 gram,19082227,Topical Ointment
+30884811000001106,Rivastigmine 6mg capsules (Mawdsley-Brooks &amp; Company Ltd) 28 capsule,19082168,Oral Capsule
+4319411000001107,Coal tar solution (Alliance Healthcare (Distribution) Ltd) 500 ml,19082228,Topical Solution
+4417311000001103,Atracurium besilate 250mg/25ml solution for injection vials (A A H Pharmaceuticals Ltd) 1 vial,19082103,Injectable Solution
+4767611000001102,Protirelin 200micrograms/2ml solution for injection ampoules (Alliance Healthcare (Distribution) Ltd) 10 ampoule,19082103,Injectable Solution
+8434011000001103,Diazoxide 25mg/5ml oral solution (Special Order) 1 ml,19082170,Oral Solution
+8555811000001101,Ketamine 5mg/5ml oral solution (Special Order) 1 ml,19082170,Oral Solution
+12212511000001104,Azathioprine 45mg/5ml oral suspension (Special Order) 1 ml,19082191,Oral Suspension
+12248611000001107,Calcium carbonate 100mg/5ml oral suspension (Special Order) 1 ml,19082191,Oral Suspension
+12880911000001103,Salbutamol 5mg/2.5ml nebuliser liquid unit dose vials (Kent Pharma (UK) Ltd) 20 unit dose,19095898,Inhalation Solution
+12980311000001105,Mirtazapine 750micrograms/5ml oral suspension (Special Order) 1 ml,19082191,Oral Suspension
+13103011000001107,Cardicor 1.25mg tablets (Dowelhurst Ltd) 28 tablet,19082573,Oral Tablet
+13869011000001103,Ebixa 10mg tablets (DE Pharmaceuticals) 28 tablet,19082573,Oral Tablet
+13928411000001103,Lyrica 50mg capsules (DE Pharmaceuticals) 84 capsule,19082168,Oral Capsule
+15059811000001108,Aciclovir 200mg/5ml oral suspension sugar free (Sigma Pharmaceuticals Plc) 125 ml,19082191,Oral Suspension
+15254511000001102,Famciclovir 250mg tablets (Alliance Healthcare (Distribution) Ltd) 56 tablet 8 x 7 tablets,19082573,Oral Tablet
+16230111000001101,Pulmicort 100 Turbohaler (Lexon (UK) Ltd) 200 dose,19082259,Inhalation Powder
+16457711000001102,Casodex 50mg tablets (Mawdsley-Brooks &amp; Company Ltd) 30 tablet,19082573,Oral Tablet
+16534811000001108,Lamictal 50mg tablets (Mawdsley-Brooks &amp; Company Ltd) 56 tablet,19082573,Oral Tablet
+17066611000001109,Multaq 400mg tablets (Sanofi) 60 tablet 3 x 20 tablets,19082573,Oral Tablet
+17624511000001102,Priadel 400mg modified-release tablets (Necessity Supplies Ltd) 100 tablet,19082079,Extended Release Oral Tablet
+19998411000001106,Sodium thiosulfate 5g/10ml solution for injection ampoules (Special Order) 5 ampoule,19082103,Injectable Solution
+20134511000001107,Naratriptan 2.5mg tablets (Teva UK Ltd) 12 tablet 2 x 6 tablets,19082573,Oral Tablet
+21560011000001103,Morphine hydrochloride 5mg/5ml solution for injection ampoules (Special Order) 1 ampoule,19082103,Injectable Solution
+21929011000001106,Nicorette Freshmint 2mg medicated chewing gum (McNeil Products Ltd) 25 piece,19102296,Chewing Gum
+22067811000001107,Temazepam 10mg tablets (Norchem Ltd) 28 tablet,19082573,Oral Tablet
+23484011000001106,Enalapril 10mg tablets (Accord-UK Ltd) 28 tablet 2 x 14 tablets,19082573,Oral Tablet
+28023911000001109,Anatera 500mg/5ml solution for injection vials (Alcon Eye Care UK Ltd) 12 vial,19082103,Injectable Solution
+29926411000001100,Mometasone 0.1% ointment (Sigma Pharmaceuticals Plc) 100 gram,19082227,Topical Ointment
+30212811000001108,Ibuprofen 200mg tablets (Mawdsley-Brooks &amp; Company Ltd) 84 tablet,19082573,Oral Tablet
+30802211000001100,Lithium carbonate 250mg tablets (Alliance Healthcare (Distribution) Ltd) 100 tablet,19082573,Oral Tablet
+1415411000001105,Zopiclone 3.75mg tablets (Viatris UK Healthcare Ltd) 28 tablet 2 x 14 tablets,19082573,Oral Tablet
+1453911000001108,Flamrase 25 EC tablets (Teva UK Ltd) 28 tablet 2 x 14 tablets,19001949,Delayed Release Oral Tablet
+1461611000001106,Ibuprofen 400mg tablets (Alliance Healthcare (Distribution) Ltd) 250 tablet,19082573,Oral Tablet
+2933011000001108,Hydrocortisone 2.5% ointment (Kent Pharma (UK) Ltd) 15 gram,19082227,Topical Ointment
+4550211000001105,Testoderm 6mg/24hours patches (Ferring Pharmaceuticals Ltd) 30 patch,19082229,Transdermal System
+4627811000001103,Flolan 1.5mg powder and solvent (pH10.5) for solution for infusion vials (GlaxoSmithKline UK Ltd) 1 vial,19082103,Injectable Solution
+5356811000001102,Detrusitol 2mg tablets (Waymade Healthcare Plc) 56 tablet,19082573,Oral Tablet
+5358111000001108,Didronel 200mg tablets (Waymade Healthcare Plc) 60 tablet,19082573,Oral Tablet
+5992811000001100,Cimetidine 200mg/5ml oral solution sugar free (A A H Pharmaceuticals Ltd) 300 ml,19082170,Oral Solution
+7552011000001106,Co-codaprin 8mg/400mg dispersible tablets sugar free (Actavis UK Ltd) 100 tablet,19082076,Disintegrating Oral Tablet
+7986111000001109,Mirtazapine 30mg tablets (Accord-UK Ltd) 28 tablet 2 x 14 tablets,19082573,Oral Tablet
+8573611000001102,Levothyroxine sodium 200micrograms/5ml oral solution (Special Order) 1 ml,19082170,Oral Solution
+8966611000001109,Folic acid 400microgram tablets (Sovereign Medical Ltd) 90 tablet,19082573,Oral Tablet
+9329611000001102,Lamotrigine 50mg tablets (Kent Pharma (UK) Ltd) 56 tablet 4 x 14 tablets,19082573,Oral Tablet
+10205311000001105,Lamotrigine 50mg dispersible tablets sugar free (Dexcel-Pharma Ltd) 56 tablet 4 x 14 tablets,19082076,Disintegrating Oral Tablet
+10460411000001107,Zyprexa 15mg tablets (Dowelhurst Ltd) 28 tablet,19082573,Oral Tablet
+10982011000001100,Largactil 50mg tablets (Waymade Healthcare Plc) 56 tablet,19082573,Oral Tablet
+11599511000001101,Metformin 500mg/5ml oral solution sugar free (Rosemont Pharmaceuticals Ltd) 150 ml,19082170,Oral Solution
+11639611000001103,Alfacalcidol 1micrograms/5ml oral solution (Special Order) 1 ml,19082170,Oral Solution
+12150211000001108,Phenobarbital sodium 100mg/5ml oral solution (Special Order) 1 ml,19082170,Oral Solution
+12965911000001100,Zinc sulfate 200mg/5ml oral solution (Special Order) 1 ml,19082170,Oral Solution
+13221011000001102,Zonegran 25mg capsules (Dowelhurst Ltd) 14 capsule,19082168,Oral Capsule
+13858411000001109,Crestor 20mg tablets (DE Pharmaceuticals) 28 tablet,19082573,Oral Tablet
+13885611000001109,Simvastatin 20mg/5ml oral solution (Special Order) 1 ml,19082170,Oral Solution
+14761211000001108,Voltarol Retard 100mg tablets (Sigma Pharmaceuticals Plc) 30 tablet,19082079,Extended Release Oral Tablet
+15629311000001105,Dexamethasone 2mg tablets (Teva UK Ltd) 500 tablet,19082573,Oral Tablet
+17023511000001108,"Epsom Salts (Bell,Sons &amp; Co (Druggists) Ltd) 200 gram",19082286,Topical Powder
+17199211000001109,Flutamide 250mg tablets (Sovereign Medical Ltd) 84 tablet 4 x 21 tablets,19082573,Oral Tablet
+17518511000001109,Neurontin 100mg capsules (Mawdsley-Brooks &amp; Company Ltd) 100 capsule,19082168,Oral Capsule
+17991411000001105,Levothyroxine sodium 114microgram / Liothyronine 27microgram tablets (Special Order) 1 tablet,19082573,Oral Tablet
+19180311000001100,Remifentanil 1mg powder for concentrate for solution for injection vials (Teva UK Ltd) 5 vial,19082103,Injectable Solution
+21387511000001105,Levothyroxine sodium 50micrograms/5ml oral suspension (Special Order) 100 ml,19082191,Oral Suspension
+21841711000001103,Chlorpromazine 25mg tablets (Waymade Healthcare Plc) 28 tablet,19082573,Oral Tablet
+22680811000001101,Paracetamol 120mg/5ml oral suspension paediatric (A A H Pharmaceuticals Ltd) 100 ml,19082191,Oral Suspension
+23261411000001100,Paracetamol 500mg caplets (AM Distributions (Yorkshire) Ltd) 100 tablet 10 x 10 tablets,19082573,Oral Tablet
+24433511000001105,Dantrolene 100mg/5ml oral suspension (Drug Tariff Special Order) 100 ml,19082191,Oral Suspension
+26854511000001109,Nifedipine 20mg modified-release tablets (Ennogen Healthcare Ltd) 56 tablet,19082079,Extended Release Oral Tablet
+1331411000001105,Atenolol 50mg tablets (Sandoz Ltd) 28 tablet 2 x 14 tablets,19082573,Oral Tablet
+1333311000001102,Verapamil 120mg tablets (Teva UK Ltd) 28 tablet 2 x 14 tablets,19082573,Oral Tablet
+1341011000001100,Bisoprolol 5mg tablets (Sterwin Medicines) 28 tablet 2 x 14 tablets,19082573,Oral Tablet
+1399711000001109,Chloramphenicol 1% eye ointment (Kent Pharma (UK) Ltd) 4 gram,19135925,Ophthalmic Ointment
+2461211000001105,Calamine lotion (Thornton &amp; Ross Ltd) 100 ml,19082228,Topical Solution
+3682011000001104,Sodium Amytal 200mg capsules (Special Order) 100 capsule,19082168,Oral Capsule
+4647611000001104,Robitussin Dry Cough 7.5mg/5ml oral solution sugar free (Haleon UK Trading Ltd) 100 ml,19082170,Oral Solution
+4874611000001104,Glucose 50% solution for infusion 20ml ampoules (Martindale Pharmaceuticals Ltd) 10 ampoule,19082103,Injectable Solution
+4955011000001102,Fluorouracil 1g/20ml solution for injection vials (medac UK) 1 vial,19082103,Injectable Solution
+5024311000001102,Steriflex No.27 glucose 5% / lidocaine 2g/500ml (0.4%) infusion 500ml bags (Fresenius Kabi Ltd) 1 bag,19082103,Injectable Solution
+5194711000001100,Podophyllum resin powder (Alliance Healthcare (Distribution) Ltd) 25 gram,19082286,Topical Powder
+5448811000001109,Glimepiride 1mg tablets (Dowelhurst Ltd) 30 tablet,19082573,Oral Tablet
+5455311000001107,Celiprolol 200mg tablets (Dowelhurst Ltd) 60 tablet,19082573,Oral Tablet
+8239011000001101,Amisulpride 25mg/5ml oral suspension (Special Order) 1 ml,19082191,Oral Suspension
+8328511000001109,Carbimazole 10mg/5ml oral solution (Special Order) 1 ml,19082170,Oral Solution
+8617911000001100,Metformin 850mg/5ml oral solution (Special Order) 1 ml,19082170,Oral Solution
+10437811000001101,Indapamide 2.5mg tablets (Niche Generics Ltd) 28 tablet 2 x 14 tablets,19082573,Oral Tablet
+10858611000001108,Fluorets 1mg ophthalmic strips (Bausch &amp; Lomb UK Ltd) 100 strip,19124968,Drug Implant
+10908811000001109,Botulinum antitoxin 700mg powder for solution for injection vials (Special Order) 1 vial,19082103,Injectable Solution
+12793111000001109,Metformin 5mg/5ml oral solution (Special Order) 1 ml,19082170,Oral Solution
+13166111000001104,Propranolol 20mg/5ml oral suspension (Special Order) 1 ml,19082191,Oral Suspension
+13292911000001100,Thiamine 20mg/5ml oral solution (Special Order) 1 ml,19082170,Oral Solution
+14007111000001108,Topamax 25mg tablets (DE Pharmaceuticals) 60 tablet,19082573,Oral Tablet
+14014111000001101,Trospium chloride 20mg tablets (DE Pharmaceuticals) 60 tablet,19082573,Oral Tablet
+14043111000001109,Adalat LA 20mg tablets (Sigma Pharmaceuticals Plc) 14 tablet,19082079,Extended Release Oral Tablet
+14233111000001101,Estradiol 2mg tablets (Sigma Pharmaceuticals Plc) 42 tablet,19082573,Oral Tablet
+14314311000001100,Didronel 200mg tablets (Sigma Pharmaceuticals Plc) 60 tablet,19082573,Oral Tablet
+14781511000001108,Minocycline 100mg modified-release capsules (Sandoz Ltd) 56 capsule 8 x 7 capsules,19082077,Extended Release Oral Capsule
+15048711000001107,Vancomycin 1g powder for solution for infusion vials (Wockhardt UK Ltd) 1 vial,19082103,Injectable Solution
+15359811000001107,Spasmonal 60mg capsules (Waymade Healthcare Plc) 100 capsule,19082168,Oral Capsule
+15422311000001104,Diamorphine 5mg powder for solution for injection ampoules (Accord-UK Ltd) 5 ampoule 5 ampoules,19082103,Injectable Solution
+15446411000001105,Skinsan 1% skin cleanser (Ecolab Healthcare Division) 500 ml,19082228,Topical Solution
+16086011000001104,Topiramate 100mg tablets (Actavis UK Ltd) 60 tablet,19082573,Oral Tablet
+16253611000001104,Abilify 15mg tablets (Mawdsley-Brooks &amp; Company Ltd) 28 tablet,19082573,Oral Tablet
+16457311000001101,Carteolol 1% eye drops (Mawdsley-Brooks &amp; Company Ltd) 5 ml,19129634,Ophthalmic Solution
+17923511000001104,Hydrocortisone 1% ointment (Phoenix Healthcare Distribution Ltd) 15 gram,19082227,Topical Ointment
+18268911000001104,Intrinsa 300micrograms/24hours transdermal patches (Necessity Supplies Ltd) 8 patch,19082229,Transdermal System
+19240411000001101,Piperacillin 4g / Tazobactam 500mg powder for solution for injection vials (A A H Pharmaceuticals Ltd) 10 vial,19082103,Injectable Solution
+19426411000001103,Iscador M c Hg 100nanograms/1ml solution for injection ampoules (Weleda (UK) Ltd) 7 ampoule,19082103,Injectable Solution
+21381011000001107,Glycopyrronium bromide 0.05% solution (Special Order) 600 ml,19082228,Topical Solution
+21932711000001104,Dorzolamide 20mg/ml / Timolol 5mg/ml eye drops (Waymade Healthcare Plc) 5 ml,19129634,Ophthalmic Solution
+24656511000001100,Zoledronic acid 5mg/100ml solution for infusion vials (Dr Reddy's Laboratories (UK) Ltd) 1 vial,19082103,Injectable Solution
+29799111000001104,"Colecalciferol 1,000unit capsules (Sigma Pharmaceuticals Plc) 30 capsule",19082168,Oral Capsule
+30836511000001107,Dipeptiven 10g/50ml concentrate for solution for infusion bottles (Fresenius Kabi Ltd) 10 bottle,19082103,Injectable Solution
+30844411000001101,Paracetamol 500mg capsules (Mawdsley-Brooks &amp; Company Ltd) 32 capsule,19082573,Oral Tablet
+38798811000001100,Atomoxetine 10mg capsules (Medihealth (Northern) Ltd) 28 capsule,19082168,Oral Capsule
+38876811000001105,Doxepin 25mg capsules (Medihealth (Northern) Ltd) 28 capsule,19082168,Oral Capsule
+38877911000001102,Duloxetine 30mg gastro-resistant capsules (Medihealth (Northern) Ltd) 28 capsule,19082255,Delayed Release Oral Capsule
+39073011000001106,Oxycodone 20mg/2ml solution for injection ampoules (Medihealth (Northern) Ltd) 5 ampoule,19082103,Injectable Solution
+39081711000001103,Sumatriptan 3mg/0.5ml solution for injection pre-filled pens (Alliance Healthcare (Distribution) Ltd) 2 pre-filled disposable injection,19082103,Injectable Solution
+39319811000001105,Melatonin 3mg capsules (A A H Pharmaceuticals Ltd) 30 capsule 3 x 10 capsules,19082168,Oral Capsule
+39153911000001103,Quetiapine 150mg tablets (Aristo Pharma Ltd) 60 tablet 6 x 10 tablets,19082573,Oral Tablet
+39215711000001105,Ranitidine 300mg tablets (Medihealth (Northern) Ltd) 30 tablet,19082573,Oral Tablet
+38290011000001100,Entyvio 108mg/0.68ml solution for injection pre-filled pens (Takeda UK Ltd) 2 pre-filled disposable injection,19082103,Injectable Solution
+37061311000001105,Dorzolamide 20mg/ml / Timolol 5mg/ml eye drops 0.2ml unit dose preservative free (Mawdsley-Brooks &amp; Company Ltd) 60 unit dose 12 x 5 x 0.2ml unit doses,19129634,Ophthalmic Solution
+38608411000001107,Aripiprazole 5mg tablets (Crescent Pharma Ltd) 28 tablet 2 x 14 tablets,19082573,Oral Tablet
+38077711000001100,Atenolol 50mg tablets (Accord-UK Ltd) 28 tablet 2 x 14 tablets,19082573,Oral Tablet
+37255311000001109,Atomoxetine 80mg capsules (Zentiva Pharma UK Ltd) 28 capsule 4 x 7 capsules,19082168,Oral Capsule
+37741211000001109,Dermovate 0.05% cream (CST Pharma Ltd) 100 gram,19082224,Topical Cream
+37067511000001105,Fenofibrate micronised 200mg capsules (Mawdsley-Brooks &amp; Company Ltd) 28 capsule,19082168,Oral Capsule
+37525311000001101,Januvia 25mg tablets (Mawdsley-Brooks &amp; Company Ltd) 28 tablet,19082573,Oral Tablet
+37515911000001106,Latuda 18.5mg tablets (CST Pharma Ltd) 28 tablet,19082573,Oral Tablet
+37741811000001105,Lercanidipine 10mg tablets (CST Pharma Ltd) 28 tablet,19082573,Oral Tablet
+37117611000001100,Levothyroxine sodium 100micrograms/5ml oral solution sugar free (Mawdsley-Brooks &amp; Company Ltd) 100 ml,19082170,Oral Solution
+38147911000001107,Lyrinel XL 10mg tablets (DE Pharmaceuticals) 30 tablet,19082079,Extended Release Oral Tablet
+37803311000001106,Melatonin 5mg/5ml oral suspension alcohol free (Drug Tariff Special Order) 100 ml,19082191,Oral Suspension
+38416611000001109,Noradrenaline (base) 10mg/10ml solution for infusion ampoules (Special Order) 1 ampoule,19082103,Injectable Solution
+37875711000001102,Nortriptyline 25mg tablets (Alliance Healthcare (Distribution) Ltd) 84 tablet,19082573,Oral Tablet
+37694911000001103,NovoMix 30 FlexPen 100units/ml suspension for injection 3ml pre-filled pens (Ethigen Ltd) 5 pre-filled disposable injection,19082104,Injectable Suspension
+37214411000001105,Oftaox 0.25% eye drops (Kestrel Ophthalmics Ltd) 8 ml,19129634,Ophthalmic Solution
+37601411000001107,Ozalin 2mg/ml oral solution 5ml unit dose ampoules (Primex Pharmaceuticals Oy) 10 ampoule,19082170,Oral Solution
+37848411000001104,"Retinol 4,500unit / Colecalciferol 450unit capsules (Tor Generics Ltd) 84 capsule",19082168,Oral Capsule
+37982311000001109,Syonell 500mg gastro-resistant tablets (Lupin Healthcare (UK) Ltd) 30 tablet 5 x 6 tablets,19001949,Delayed Release Oral Tablet
+37649911000001106,Talzenna 0.25mg capsules (Pfizer Ltd) 30 capsule,19082168,Oral Capsule
+37827911000001109,Tramadol 37.5mg / Paracetamol 325mg tablets (DE Pharmaceuticals) 60 tablet,19082573,Oral Tablet
+38172111000001106,Unguentum M cream (DE Pharmaceuticals) 500 gram,19082224,Topical Cream
+38336511000001107,Vancomycin 2g/540ml infusion bags (Special Order) 1 bag,19082103,Injectable Solution
+37242011000001103,Vardenafil 5mg tablets (Zentiva Pharma UK Ltd) 8 tablet,19082573,Oral Tablet
+36902611000001102,Versatis 700mg medicated plasters (Originalis B.V.) 30 plaster,19082229,Transdermal System
+37548311000001107,Zyprexa 5mg tablets (CST Pharma Ltd) 28 tablet,19082573,Oral Tablet
+35777311000001107,Fluticasone 0.05% cream (Alliance Healthcare (Distribution) Ltd) 30 gram,19082224,Topical Cream
+35835911000001103,Liothyronine 50microgram tablets (Special Order) 1 tablet,19082573,Oral Tablet
+36582311000001100,Perampanel 5mg/5ml oral suspension (Special Order) 1 ml,19082191,Oral Suspension
+36440111000001104,Rabeprazole 20mg gastro-resistant tablets (Crescent Pharma Ltd) 28 tablet 2 x 14 tablets,19001949,Delayed Release Oral Tablet
+35728511000001101,Tiger Balm White ointment (Omega Pharma Ltd) 30 gram,19082227,Topical Ointment
+40932311000001108,Lenalidomide 25mg capsules (Accord-UK Ltd) 21 capsule 3 x 7 capsules,19082168,Oral Capsule
+41132011000001101,Atomoxetine 10mg capsules (Milpharm Ltd) 28 capsule 4 x 7 capsules,19082168,Oral Capsule
+40131411000001109,Trastuzumab (Herceptin) 63mg/250ml in Sodium chloride 0.9% infusion bags (Special Order) 1 bag,19082103,Injectable Solution
+40540911000001102,Pergoveris 450units/225units/0.72ml solution for injection pre-filled pens (Merck Serono Ltd) 1 pre-filled disposable injection,19082103,Injectable Solution
+40439011000001100,Calcipotriol 0.005% / Betamethasone dipropionate 0.05% gel (A A H Pharmaceuticals Ltd) 60 gram,19095973,Topical Gel
+40603311000001109,Maviret 50mg/20mg granules sachets (AbbVie Ltd) 28 sachet,19082651,Oral Granules
+40550311000001101,Glucose 5% infusion 250ml Freeflex bags (Fresenius Kabi Ltd) 1 bag,19082103,Injectable Solution
+39893411000001108,Risperidone 250microgram tablets (Medihealth (Northern) Ltd) 20 tablet,19082573,Oral Tablet
+40514211000001105,Keppra 100mg/ml oral solution (Pharmaram Ltd) 150 ml,19082170,Oral Solution
+41171611000001104,Ondansetron 4mg/2ml solution for injection ampoules (Milpharm Ltd) 5 ampoule,19082103,Injectable Solution
+34741011000001107,Venlasov XL 75mg capsules (Sovereign Medical Ltd) 28 capsule 2 x 14 capsules,19082077,Extended Release Oral Capsule
+34807611000001102,Sulfinpyrazone 200mg tablets (Special Order) 1 tablet,19082573,Oral Tablet
+34025911000001108,Shortec 20mg/2ml solution for injection ampoules (Qdem Pharmaceuticals Ltd) 5 ampoule,19082103,Injectable Solution
+35547811000001103,Sertraline 75mg/5ml oral suspension (Special Order) 1 ml,19082191,Oral Suspension
+34031511000001101,Ropilynz XL 2mg tablets (Lupin Healthcare (UK) Ltd) 28 tablet 2 x 14 tablets,19082079,Extended Release Oral Tablet
+32895111000001106,Rasagiline 1mg tablets (Flynn Pharma Ltd) 28 tablet 2 x 14 tablets,19082573,Oral Tablet
+34621211000001106,Olumiant 2mg tablets (Eli Lilly and Company Ltd) 28 tablet 2 x 14 tablets,19082573,Oral Tablet
+34196411000001107,Nortriptyline 50mg tablets (Alliance Healthcare (Distribution) Ltd) 30 tablet 3 x 10 tablets,19082573,Oral Tablet
+35598011000001101,MagnEss Gly 97.2mg (4mmol) chewable tablets (Essential-Healthcare Ltd) 50 tablet,19135866,Chewable Tablet
+33667911000001102,Magnesium citrate 150mg tablets (Special Order) 1 tablet,19082573,Oral Tablet
+35166111000001107,Losartan 50mg tablets (Milpharm Ltd) 28 tablet,19082573,Oral Tablet
+35165111000001101,Linezolid 600mg tablets (Milpharm Ltd) 10 tablet,19082573,Oral Tablet
+33630311000001108,Leveraxo 80mg modified-release tablets (Viatris UK Healthcare Ltd) 56 tablet 4 x 14 tablets,19082079,Extended Release Oral Tablet
+34240511000001101,"InVita D3 5,600unit capsules (Consilient Health Ltd) 4 capsule",19082168,Oral Capsule
+34650511000001101,Histamine phosphate 32mg/ml nebuliser liquid 5ml ampoules (Special Order) 10 ampoule,19095898,Inhalation Solution
+32826211000001100,HealthAid Vitamin C 1500mg modified-release tablets (HealthAid Ltd) 60 tablet,19082079,Extended Release Oral Tablet
+35721911000001104,Gabapentin 400mg capsules (Tillomed Laboratories Ltd) 100 capsule,19082168,Oral Capsule
+32745911000001101,Fluoxetine 10mg capsules (Medreich Plc) 30 capsule 3 x 10 capsules,19082168,Oral Capsule
+34698311000001102,Dutasteride 500microgram capsules (Teva UK Ltd) 30 capsule 3 x 10 capsules,19082168,Oral Capsule
+34698711000001103,Emtricitabine 200mg / Tenofovir disoproxil 245mg tablets (A A H Pharmaceuticals Ltd) 30 tablet,19082573,Oral Tablet
+33634111000001102,Clindamycin 150mg capsules (Accord-UK Ltd) 24 capsule,19082168,Oral Capsule
+33623211000001107,Cabometyx 40mg tablets (Ipsen Ltd) 30 tablet,19082573,Oral Tablet
+35479011000001106,Ascorb 100mg tablets (Essential-Healthcare Ltd) 28 tablet 2 x 14 tablets,19082573,Oral Tablet
+34503011000001102,A-CYS 600mg effervescent tablets (Ennogen Healthcare International Ltd) 20 tablet,19082076,Disintegrating Oral Tablet
