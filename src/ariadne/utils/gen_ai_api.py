@@ -17,6 +17,7 @@ _PRICING_TABLE = {
     "gpt-6.1-sol": {"input": 2.00, "output": 10.00},
     "global.anthropic.claude-sonnet-5": {"input": 2.00, "output": 10.00},
     "us.anthropic.claude-sonnet-5": {"input": 2.20, "output": 11.00},
+    "gemini-3.8-flash": {"input": 0.75, "output": 3.75},
     "o3": {"input": 2.00, "output": 8.00},
     "o3-mini": {"input": 1.10, "output": 4.40},
     "gpt-4o": {"input": 2.50, "output": 10.00},
@@ -106,6 +107,64 @@ class _BedrockClient:
         return payload
 
 
+class _GeminiClient:
+    """Minimal client for Gemini on Vertex AI (generateContent) using a bearer token."""
+
+    def __init__(self, model: str, api_key: str, base_url: str, project: str, location: str):
+        parsed = urlparse(base_url)
+        if parsed.scheme not in {"http", "https"} or not parsed.netloc:
+            raise ValueError("GEMINI_BASE_URL must be a valid HTTP(S) URL.")
+        if not model.strip():
+            raise ValueError("LLM_MODEL must not be empty.")
+        if not api_key.strip():
+            raise ValueError("GEMINI_KEY must not be empty.")
+        self.model = model
+        self.api_key = api_key
+        self.url = (
+            f"{base_url.rstrip('/')}/projects/{quote(project, safe='')}/locations/{quote(location, safe='')}"
+            f"/publishers/google/models/{quote(model, safe='')}:generateContent"
+        )
+
+    def create(
+        self,
+        prompt: str,
+        system_prompt: Optional[str] = None,
+        json_schema: Optional[Dict[str, Any]] = None,
+        force_json_object: bool = False,
+    ) -> Dict[str, Any]:
+        body: Dict[str, Any] = {"contents": [{"role": "user", "parts": [{"text": prompt}]}]}
+        if system_prompt:
+            body["systemInstruction"] = {"parts": [{"text": system_prompt}]}
+        if json_schema is not None or force_json_object:
+            body["generationConfig"] = {"responseMimeType": "application/json"}
+            if json_schema is not None:
+                body["generationConfig"]["responseJsonSchema"] = json_schema
+
+        request = Request(
+            self.url,
+            data=json.dumps(body).encode("utf-8"),
+            headers={
+                "Authorization": f"Bearer {self.api_key}",
+                "content-type": "application/json",
+                "accept": "application/json",
+            },
+            method="POST",
+        )
+        try:
+            with urlopen(request, timeout=120) as response:  # noqa: S310 - configured endpoint
+                payload = json.loads(response.read().decode("utf-8"))
+        except HTTPError as exc:
+            detail = exc.read().decode("utf-8", errors="replace")
+            raise RuntimeError(f"Gemini Vertex returned HTTP {exc.code}: {detail or exc.reason}") from exc
+        except URLError as exc:
+            raise RuntimeError(f"Could not reach Gemini Vertex: {exc.reason}") from exc
+        except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+            raise RuntimeError("Gemini Vertex returned invalid JSON.") from exc
+        if not isinstance(payload, dict):
+            raise RuntimeError("Gemini Vertex returned a non-object JSON response.")
+        return payload
+
+
 class _AIClientFactory:
 
     @staticmethod
@@ -117,23 +176,36 @@ class _AIClientFactory:
         Returns:
             client: Configured AI client
             model_name: Name of model
-            provider_type: 'openai', 'azure', 'bedrock', or 'local'
+            provider_type: 'openai', 'azure', 'bedrock', 'gemini', or 'local'
         """
         provider = get_environment_variable("GENAI_PROVIDER").lower()
         api_key: Optional[str] = None
 
         if task_type == "embedding":
             model_name = get_environment_variable("EMBEDDING_MODEL")
-            if provider not in {"lm-studio", "bedrock"}:
+            if provider not in {"lm-studio", "bedrock", "gemini"}:
                 api_key = get_environment_variable("EMBEDDING_API_KEY")
         else:
             model_name = get_environment_variable("LLM_MODEL")
             if provider == "bedrock":
                 api_key = get_environment_variable("BEDROCK_API_KEY")
+            elif provider == "gemini":
+                api_key = get_environment_variable("GEMINI_KEY")
             elif provider != "lm-studio":
                 api_key = get_environment_variable("LLM_API_KEY")
 
-        if provider == "bedrock":
+        if provider == "gemini":
+            if task_type == "embedding":
+                raise ValueError("The Gemini provider supports LLM requests only, not embeddings.")
+            client = _GeminiClient(
+                model_name,
+                api_key or "",
+                get_environment_variable("GEMINI_BASE_URL"),
+                get_environment_variable("GEMINI_PROJECT"),
+                os.getenv("GEMINI_LOCATION", "us-east1"),
+            )
+            return client, model_name, "gemini"
+        elif provider == "bedrock":
             if task_type == "embedding":
                 raise ValueError("The Bedrock provider supports LLM requests only, not embeddings.")
             client = _BedrockClient(
@@ -267,6 +339,41 @@ def get_llm_response(
     if system_prompt:
         messages.append({"role": "system", "content": system_prompt})
     structured_requested = json_schema is not None or force_json_object
+
+    if provider == "gemini":
+        attempts = 0
+        while attempts < _MAX_LLM_API_ATTEMPTS:
+            attempts += 1
+            try:
+                response = client.create(prompt, system_prompt, json_schema, force_json_object)
+                break
+            except Exception:
+                if attempts >= _MAX_LLM_API_ATTEMPTS:
+                    raise
+        candidates = response.get("candidates") or []
+        parts = ((candidates[0].get("content") or {}).get("parts") or []) if candidates else []
+        content = "".join(p.get("text", "") for p in parts if isinstance(p, dict) and not p.get("thought"))
+        usage = response.get("usageMetadata", {})
+        input_tokens = int(usage.get("promptTokenCount", 0) or 0)
+        reasoning_tokens = int(usage.get("thoughtsTokenCount", 0) or 0)
+        output_tokens = int(usage.get("candidatesTokenCount", 0) or 0) + reasoning_tokens
+        parsed_json = None
+        if structured_requested and content:
+            try:
+                parsed_json = json.loads(content)
+            except json.JSONDecodeError:
+                pass
+        return {
+            "content": content,
+            "parsed_json": parsed_json,
+            "usage": {
+                "input_tokens": input_tokens,
+                "output_tokens": output_tokens,
+                "reasoning_tokens": reasoning_tokens,
+                "total_cost_usd": _calculate_cost(model, input_tokens, output_tokens, provider),
+                "model_used": model,
+            },
+        }
 
     if provider == "bedrock":
         if json_schema is not None or force_json_object:
