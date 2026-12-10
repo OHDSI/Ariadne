@@ -14,10 +14,8 @@ from ariadne.utils.settings import DrugStructuringSettings
 def _make_settings(responses_folder):
     return DrugStructuringSettings(
         llm_mapper_responses_folder=responses_folder,
-        drug_device_system_prompt="classify prompt",
         ingredient_system_prompt="ingredient prompt",
         drug_system_prompt="drug prompt",
-        device_system_prompt="device prompt",
     )
 
 
@@ -35,13 +33,6 @@ def test_structure_drugs_extracts_full_product_name_and_box_size(tmp_path, monke
                 "records": records,
             }
         )
-        if stage == "classify":
-            return {
-                "results": [
-                    {"row_number": 0, "category": "drug"},
-                    {"row_number": 1, "category": "device"},
-                ]
-            }
         if stage == "ingredient":
             return {
                 "results": [
@@ -72,32 +63,18 @@ def test_structure_drugs_extracts_full_product_name_and_box_size(tmp_path, monke
                     }
                 ]
             }
-        if stage == "device":
-            return {
-                "results": [
-                    {
-                        "row_number": 1,
-                        "full_device_name": "Blood glucose strip",
-                    }
-                ]
-            }
         raise AssertionError(f"Unexpected stage {stage}")
 
     monkeypatch.setattr(structurer, "_call_llm_batch", fake_call_llm_batch)
 
     source_df = pd.DataFrame(
         {
-            "drug_code": ["D1", "D2"],
-            "name": ["Advil 200 mg tablet", "Blood glucose strip"],
+            "drug_code": ["D1"],
+            "name": ["Advil 200 mg tablet"],
         }
     )
 
     result = structurer.structure_drugs(source_df, "drug_code")
-
-    assert result.classification_df.to_dict("records") == [
-        {"drug_code": "D1", "category": "drug"},
-        {"drug_code": "D2", "category": "device"},
-    ]
 
     assert result.ingredient_df.to_dict("records") == [
         {
@@ -125,10 +102,6 @@ def test_structure_drugs_extracts_full_product_name_and_box_size(tmp_path, monke
         }
     ]
 
-    assert result.device_df.to_dict("records") == [
-        {"drug_code": "D2", "full_device_name": "Blood glucose strip"},
-    ]
-
     ingredient_call = next(call for call in call_args if call["stage"] == "ingredient")
     ingredient_required_keys = ingredient_call["schema"]["properties"]["results"]["items"]["required"]
     assert "amount_value" in ingredient_required_keys
@@ -144,15 +117,9 @@ def test_structure_drugs_extracts_full_product_name_and_box_size(tmp_path, monke
     assert "full_product_name" in drug_required_keys
     assert "box_size" in drug_required_keys
 
-    device_call = next(call for call in call_args if call["stage"] == "device")
-    assert device_call["system_prompt"] == structurer.drug_structuring_prompts.device_system_prompt
-    device_required_keys = device_call["schema"]["properties"]["results"]["items"]["required"]
-    assert "full_device_name" in device_required_keys
-
 
 def test_normalize_structured_drugs_builds_all_stages_with_fallback_codes():
     structured = DrugStructureResult(
-        classification_df=pd.DataFrame(columns=["drug_code", "category"]),
         ingredient_df=pd.DataFrame(
             [
                 {
@@ -201,14 +168,6 @@ def test_normalize_structured_drugs_builds_all_stages_with_fallback_codes():
                 },
             ]
         ),
-        device_df=pd.DataFrame(
-            [
-                {
-                    "drug_code": "DEV-1",
-                    "full_device_name": "Blood glucose strip",
-                }
-            ]
-        ),
     )
 
     normalized = normalize_structured_drugs(structured)
@@ -249,12 +208,6 @@ def test_normalize_structured_drugs_builds_all_stages_with_fallback_codes():
         "domain_id": "Unit",
         "concept_class_id": "Unit",
         "concept_code": "mg",
-    } in concept_records
-    assert {
-        "concept_name": "Blood glucose strip",
-        "domain_id": "Device",
-        "concept_class_id": "Device",
-        "concept_code": "DEV-1",
     } in concept_records
 
     relationship_records = normalized.internal_relationship_stage.to_dict("records")
@@ -314,7 +267,7 @@ def test_dictionary_context_is_added_only_for_target_stages_and_affects_cache_ke
             "usage": {"total_cost_usd": 0.0},
         }
 
-    monkeypatch.setattr("ariadne.llm_mapping.llm_drug_structurer.get_llm_response", fake_get_llm_response)
+    monkeypatch.setattr("ariadne.llm_mapping.llm_batch_runner.get_llm_response", fake_get_llm_response)
 
     records = [{"row_number": 0, "name": "sample"}]
     schema = {"type": "object", "properties": {"results": {"type": "array"}}, "required": ["results"]}
@@ -337,7 +290,7 @@ def test_structure_drugs_logs_interval_progress_and_summary(tmp_path, monkeypatc
     structurer = LlmDrugStructurer(settings=_make_settings(str(tmp_path)))
 
     def fake_call_llm_batch(stage, records, system_prompt, schema):
-        assert stage == "classify"
+        assert stage in {"ingredient", "drug"}
         return {"results": []}
 
     monkeypatch.setattr(structurer, "_call_llm_batch", fake_call_llm_batch)
@@ -378,7 +331,7 @@ def test_call_llm_batch_tracks_live_cost_api_calls_and_cache_hits(tmp_path, monk
             "usage": {"total_cost_usd": 0.123},
         }
 
-    monkeypatch.setattr("ariadne.llm_mapping.llm_drug_structurer.get_llm_response", fake_get_llm_response)
+    monkeypatch.setattr("ariadne.llm_mapping.llm_batch_runner.get_llm_response", fake_get_llm_response)
 
     records = [{"row_number": 0, "name": "sample"}]
     schema = {"type": "object", "properties": {"results": {"type": "array"}}, "required": ["results"]}
@@ -410,7 +363,7 @@ def test_call_llm_batch_logs_warning_on_content_filter(tmp_path, monkeypatch, ca
             "usage": {"total_cost_usd": 0.0},
         }
 
-    monkeypatch.setattr("ariadne.llm_mapping.llm_drug_structurer.get_llm_response", fake_get_llm_response)
+    monkeypatch.setattr("ariadne.llm_mapping.llm_batch_runner.get_llm_response", fake_get_llm_response)
 
     records = [{"row_number": 0, "name": "blocked"}]
     schema = {"type": "object", "properties": {"results": {"type": "array"}}, "required": ["results"]}

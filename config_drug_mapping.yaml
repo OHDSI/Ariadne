@@ -1,6 +1,7 @@
-drug_structuring:
+drug_device_classification:
   llm_mapper_responses_folder: data/llm_drug_mapper_responses
-  drug_device_system_prompt: |
+  batch_size: 25
+  system_prompt: |
     You are a senior medical terminology and product classification expert with deep knowledge of pharmaceuticals, medical devices, and healthcare products.
     
     # Objective
@@ -60,6 +61,8 @@ drug_structuring:
       ]
     }
  
+drug_structuring:
+  llm_mapper_responses_folder: data/llm_drug_mapper_responses
   ingredient_system_prompt: |
     You are a senior pharmaceutical data analyst and medical terminology expert with deep knowledge of drug nomenclature, INN/USAN standards, and real-world medication string variability.
     
@@ -166,7 +169,9 @@ drug_structuring:
       ]
     }
 
-  device_system_prompt: |
+device_structuring:
+  llm_mapper_responses_folder: data/llm_drug_mapper_responses
+  system_prompt: |
     You are a senior medical terminology and product classification expert with deep knowledge of medical devices, healthcare products, and pharmaceuticals.
 
     # Objective

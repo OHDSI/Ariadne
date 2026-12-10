@@ -20,7 +20,9 @@ from typing import Any, Dict
 import yaml
 
 from ariadne.utils.settings import (
+    DeviceStructuringSettings,
     DoseFormMapperSettings,
+    DrugDeviceClassificationSettings,
     DrugStructuringSettings,
     MappingPerConceptClassSettings,
     build_dataclass,
@@ -37,7 +39,9 @@ class ConfigDrugMapping:
     per-component settings dataclasses shared with :class:`Config`.
     """
 
+    drug_device_classification: DrugDeviceClassificationSettings
     drug_structuring: DrugStructuringSettings
+    device_structuring: DeviceStructuringSettings
     dose_form_mapping: DoseFormMapperSettings
     mapping_per_concept_class: Dict[str, MappingPerConceptClassSettings]
 
@@ -57,7 +61,11 @@ class ConfigDrugMapping:
         with path.open("r", encoding="utf-8") as fh:
             raw = yaml.safe_load(fh) or {}
 
+        self.drug_device_classification = build_dataclass(
+            DrugDeviceClassificationSettings, raw.get("drug_device_classification", {})
+        )
         self.drug_structuring = build_dataclass(DrugStructuringSettings, raw.get("drug_structuring", {}))
+        self.device_structuring = build_dataclass(DeviceStructuringSettings, raw.get("device_structuring", {}))
         self.dose_form_mapping = build_dataclass(DoseFormMapperSettings, raw.get("dose_form_mapping", {}))
         self.mapping_per_concept_class = {
             name: build_dataclass(MappingPerConceptClassSettings, cc_raw)
@@ -66,7 +74,9 @@ class ConfigDrugMapping:
 
     def to_dict(self) -> Dict[str, Any]:
         return {
+            "drug_device_classification": serialize_dataclass(self.drug_device_classification),
             "drug_structuring": serialize_dataclass(self.drug_structuring),
+            "device_structuring": serialize_dataclass(self.device_structuring),
             "dose_form_mapping": serialize_dataclass(self.dose_form_mapping),
             "mapping_per_concept_class": {
                 name: serialize_dataclass(cc)

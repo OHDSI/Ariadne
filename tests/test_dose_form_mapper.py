@@ -125,7 +125,7 @@ def test_map_terms_falls_back_to_llm_with_candidates_above_cutoff(tmp_path, monk
     assert result["map_method"].tolist() == ["llm"]
     assert result["probability"].isna().all()
     # Only dose forms above 5% are candidates, and probabilities are not shown to the LLM
-    assert llm_calls[0]["schema"]["properties"]["concept_id"]["enum"] == [TABLET, CAPSULE]
+    assert llm_calls[0]["schema"]["properties"]["concept_id"]["enum"] == [str(TABLET), str(CAPSULE)]
     assert "probab" not in llm_calls[0]["prompt"]
     assert mapper.get_total_cost() == pytest.approx(0.01 + 1000 * 0.042 / 1_000_000)
 

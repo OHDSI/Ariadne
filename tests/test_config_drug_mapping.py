@@ -10,12 +10,16 @@ def test_config_drug_mapping_parses_mapping_per_concept_class(tmp_path):
     config_path = tmp_path / "drug_config.yaml"
     config_path.write_text(
         (
+            "drug_device_classification:\n"
+            "  llm_mapper_responses_folder: data/responses\n"
+            "  system_prompt: classify\n"
             "drug_structuring:\n"
             "  llm_mapper_responses_folder: data/responses\n"
-            "  drug_device_system_prompt: classify\n"
             "  ingredient_system_prompt: ingredient\n"
             "  drug_system_prompt: drug\n"
-            "  device_system_prompt: device\n"
+            "device_structuring:\n"
+            "  llm_mapper_responses_folder: data/responses\n"
+            "  system_prompt: device\n"
             "mapping_per_concept_class:\n"
             "  ingredient:\n"
             "    verbatim_mapping:\n"
@@ -73,7 +77,7 @@ def test_config_drug_mapping_parses_mapping_per_concept_class(tmp_path):
     assert Path(cc.llm_mapping.llm_mapper_responses_folder) == get_project_root() / "data" / "responses" / "ingredient"
     assert cc.llm_mapping.context.include_target_parents is False
 
-    assert config.drug_structuring.drug_device_system_prompt == "classify"
+    assert config.drug_device_classification.system_prompt == "classify"
     assert not hasattr(config, "vector_search")
     assert not hasattr(config, "verbatim_mapping")
     assert not hasattr(config, "llm_mapping")
@@ -84,12 +88,16 @@ def test_concept_class_uses_defaults_when_fields_omitted(tmp_path):
     config_path = tmp_path / "drug_config.yaml"
     config_path.write_text(
         (
+            "drug_device_classification:\n"
+            "  llm_mapper_responses_folder: data/responses\n"
+            "  system_prompt: classify\n"
             "drug_structuring:\n"
             "  llm_mapper_responses_folder: data/responses\n"
-            "  drug_device_system_prompt: classify\n"
             "  ingredient_system_prompt: ingredient\n"
             "  drug_system_prompt: drug\n"
-            "  device_system_prompt: device\n"
+            "device_structuring:\n"
+            "  llm_mapper_responses_folder: data/responses\n"
+            "  system_prompt: device\n"
             "mapping_per_concept_class:\n"
             "  ingredient:\n"
             "    verbatim_mapping:\n"

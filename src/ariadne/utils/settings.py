@@ -245,10 +245,33 @@ class DrugStructuringSettings:
     """Everything :class:`LlmDrugStructurer` needs."""
 
     llm_mapper_responses_folder: str = "data/llm_drug_mapper_responses"
-    drug_device_system_prompt: str = ""
     ingredient_system_prompt: str = ""
     drug_system_prompt: str = ""
-    device_system_prompt: str = ""
+
+    def __post_init__(self) -> None:
+        self.llm_mapper_responses_folder = resolve_path(self.llm_mapper_responses_folder)
+
+
+@dataclass
+class DrugDeviceClassificationSettings:
+    """Everything :class:`DrugDeviceClassifier` needs."""
+
+    llm_mapper_responses_folder: str = "data/llm_drug_mapper_responses"
+    system_prompt: str = ""
+    batch_size: int = 25
+
+    def __post_init__(self) -> None:
+        if self.batch_size < 1:
+            raise ValueError("drug_device_classification.batch_size must be at least 1.")
+        self.llm_mapper_responses_folder = resolve_path(self.llm_mapper_responses_folder)
+
+
+@dataclass
+class DeviceStructuringSettings:
+    """Everything :class:`DeviceStructurer` needs."""
+
+    llm_mapper_responses_folder: str = "data/llm_drug_mapper_responses"
+    system_prompt: str = ""
 
     def __post_init__(self) -> None:
         self.llm_mapper_responses_folder = resolve_path(self.llm_mapper_responses_folder)
