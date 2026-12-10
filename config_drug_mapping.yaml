@@ -202,6 +202,8 @@ dose_form_mapping:
   instructions: |
     Which of the candidate OMOP dose forms best describes the drug product in the state?
     Choose the closest form even if it is not an exact match, considering physical form, release characteristics and route of administration.
+    Prefer a more specific candidate over a broader candidate when the additional specificity is supported by the source. A broader candidate is acceptable when no more specific compatible candidate is available.
+    
 
     The state contains columns from the source drug data. Column dictionary:
 
@@ -211,6 +213,7 @@ dose_form_mapping:
 
     Which of the candidate OMOP dose forms best describes the drug product in the input?
     Choose the closest form even if it is not an exact match, considering physical form, release characteristics and route of administration.
+    Prefer a more specific candidate over a broader candidate when the additional specificity is supported by the source. A broader candidate is acceptable when no more specific compatible candidate is available.
     You must choose exactly one of the candidates.
 
     The input state contains columns from the source drug data. Column dictionary:

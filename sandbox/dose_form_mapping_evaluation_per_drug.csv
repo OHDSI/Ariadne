@@ -152,7 +152,7 @@ APPID,map_method,n_predicted,n_gold,n_hits,correct,drug_name,gold_dose_form_conc
 29927811000001101,bucket,4,1,1,True,Mupirocin 2% ointment (Sigma Pharmaceuticals Plc) 15 gram,Topical Ointment,Topical Cream; Topical Ointment; Vaginal Cream; Vaginal Ointment
 4353511000001100,decision_model,1,1,1,True,Ethanolamine oleate 5% solution for injection 5ml ampoules (UCB Pharma Ltd) 10 ampoule,Injectable Solution,Injectable Solution
 30884811000001106,decision_model,1,1,1,True,Rivastigmine 6mg capsules (Mawdsley-Brooks &amp; Company Ltd) 28 capsule,Oral Capsule,Oral Capsule
-38877911000001102,llm,1,1,1,True,Duloxetine 30mg gastro-resistant capsules (Medihealth (Northern) Ltd) 28 capsule,Delayed Release Oral Capsule,Delayed Release Oral Capsule
+38877911000001102,decision_model,1,1,1,True,Duloxetine 30mg gastro-resistant capsules (Medihealth (Northern) Ltd) 28 capsule,Delayed Release Oral Capsule,Delayed Release Oral Capsule
 38290011000001100,llm,3,1,0,False,Entyvio 108mg/0.68ml solution for injection pre-filled pens (Takeda UK Ltd) 2 pre-filled disposable injection,Injectable Solution,Cartridge; Pen Injector; Prefilled Syringe
 20162011000001104,decision_model,1,1,1,True,Quetiapine 300mg tablets (Teva UK Ltd) 60 tablet 6 x 10 tablets,Oral Tablet,Oral Tablet
 32364611000001100,bucket,4,1,1,True,Umeclidinium bromide 65micrograms/dose / Vilanterol 22micrograms/dose dry powder inhaler (Ennogen Healthcare Ltd) 30 dose,Inhalation Powder,Dry Powder Inhaler; Inhalant; Inhalation Powder; Metered Dose Inhaler
@@ -173,7 +173,7 @@ APPID,map_method,n_predicted,n_gold,n_hits,correct,drug_name,gold_dose_form_conc
 19715111000001103,decision_model,1,1,1,True,Clarithromycin 250mg tablets (DE Pharmaceuticals) 14 tablet,Oral Tablet,Oral Tablet
 18674411000001106,decision_model,1,1,1,True,Diphencyprone 0.005% in acetone liquid (Special Order) 1 ml,Topical Solution,Topical Solution
 39215711000001105,decision_model,1,1,1,True,Ranitidine 300mg tablets (Medihealth (Northern) Ltd) 30 tablet,Oral Tablet,Oral Tablet
-40550311000001101,decision_model,1,1,1,True,Glucose 5% infusion 250ml Freeflex bags (Fresenius Kabi Ltd) 1 bag,Injectable Solution,Injectable Solution
+40550311000001101,llm,1,1,1,True,Glucose 5% infusion 250ml Freeflex bags (Fresenius Kabi Ltd) 1 bag,Injectable Solution,Injectable Solution
 5194711000001100,llm,1,1,1,True,Podophyllum resin powder (Alliance Healthcare (Distribution) Ltd) 25 gram,Topical Powder,Topical Powder
 28624511000001108,decision_model,1,1,1,True,Aripiprazole 5mg tablets (Teva UK Ltd) 28 tablet 2 x 14 tablets,Oral Tablet,Oral Tablet
 39893411000001108,decision_model,1,1,1,True,Risperidone 250microgram tablets (Medihealth (Northern) Ltd) 20 tablet,Oral Tablet,Oral Tablet
@@ -193,7 +193,7 @@ APPID,map_method,n_predicted,n_gold,n_hits,correct,drug_name,gold_dose_form_conc
 15081311000001106,decision_model,1,1,1,True,Clindamycin 150mg capsules (Sigma Pharmaceuticals Plc) 100 capsule,Oral Capsule,Oral Capsule
 3682011000001104,decision_model,1,1,1,True,Sodium Amytal 200mg capsules (Special Order) 100 capsule,Oral Capsule,Oral Capsule
 16242011000001104,bucket,4,1,1,True,Serevent 50micrograms/dose Accuhaler (Lexon (UK) Ltd) 60 dose,Inhalation Powder,Dry Powder Inhaler; Inhalant; Inhalation Powder; Metered Dose Inhaler
-10858611000001108,llm,1,1,0,False,Fluorets 1mg ophthalmic strips (Bausch &amp; Lomb UK Ltd) 100 strip,Drug Implant,Ophthalmic Solution
+10858611000001108,llm,3,1,0,False,Fluorets 1mg ophthalmic strips (Bausch &amp; Lomb UK Ltd) 100 strip,Drug Implant,Medicated Pad; Medicated Patch; Transdermal System
 34650511000001101,decision_model,1,1,1,True,Histamine phosphate 32mg/ml nebuliser liquid 5ml ampoules (Special Order) 10 ampoule,Inhalation Solution,Inhalation Solution
 5158811000001106,llm,1,1,0,False,Camphor water concentrated (Alliance Healthcare (Distribution) Ltd) 100 ml,Topical Solution,Oral Solution
 37875711000001102,decision_model,1,1,1,True,Nortriptyline 25mg tablets (Alliance Healthcare (Distribution) Ltd) 84 tablet,Oral Tablet,Oral Tablet
@@ -241,7 +241,7 @@ APPID,map_method,n_predicted,n_gold,n_hits,correct,drug_name,gold_dose_form_conc
 37548311000001107,decision_model,1,1,1,True,Zyprexa 5mg tablets (CST Pharma Ltd) 28 tablet,Oral Tablet,Oral Tablet
 40439011000001100,decision_model,1,1,1,True,Calcipotriol 0.005% / Betamethasone dipropionate 0.05% gel (A A H Pharmaceuticals Ltd) 60 gram,Topical Gel,Topical Gel
 40603311000001109,decision_model,1,1,1,True,Maviret 50mg/20mg granules sachets (AbbVie Ltd) 28 sachet,Oral Granules,Oral Granules
-18066511000001101,llm,1,1,1,True,Rhinolast 140micrograms/dose nasal spray (Lexon (UK) Ltd) 22 ml,Nasal Spray,Nasal Spray
+18066511000001101,llm,1,1,0,False,Rhinolast 140micrograms/dose nasal spray (Lexon (UK) Ltd) 22 ml,Nasal Spray,Metered Dose Nasal Spray
 10460411000001107,decision_model,1,1,1,True,Zyprexa 15mg tablets (Dowelhurst Ltd) 28 tablet,Oral Tablet,Oral Tablet
 14622411000001102,decision_model,1,1,1,True,Surmontil 50mg capsules (Sigma Pharmaceuticals Plc) 28 capsule,Oral Capsule,Oral Capsule
 29799111000001104,decision_model,1,1,1,True,"Colecalciferol 1,000unit capsules (Sigma Pharmaceuticals Plc) 30 capsule",Oral Capsule,Oral Capsule
@@ -267,7 +267,7 @@ APPID,map_method,n_predicted,n_gold,n_hits,correct,drug_name,gold_dose_form_conc
 37649911000001106,decision_model,1,1,1,True,Talzenna 0.25mg capsules (Pfizer Ltd) 30 capsule,Oral Capsule,Oral Capsule
 15059811000001108,decision_model,1,1,1,True,Aciclovir 200mg/5ml oral suspension sugar free (Sigma Pharmaceuticals Plc) 125 ml,Oral Suspension,Oral Suspension
 19623711000001104,decision_model,1,1,1,True,Olanzapine 5mg orodispersible tablets (Teva UK Ltd) 28 tablet 4 x 7 tablets,Disintegrating Oral Tablet,Disintegrating Oral Tablet
-7552011000001106,llm,1,1,1,True,Co-codaprin 8mg/400mg dispersible tablets sugar free (Actavis UK Ltd) 100 tablet,Disintegrating Oral Tablet,Disintegrating Oral Tablet
+7552011000001106,decision_model,1,1,1,True,Co-codaprin 8mg/400mg dispersible tablets sugar free (Actavis UK Ltd) 100 tablet,Disintegrating Oral Tablet,Disintegrating Oral Tablet
 12596611000001106,decision_model,1,1,1,True,Flecainide 6mg/5ml oral suspension (Special Order) 1 ml,Oral Suspension,Oral Suspension
 23484011000001106,decision_model,1,1,1,True,Enalapril 10mg tablets (Accord-UK Ltd) 28 tablet 2 x 14 tablets,Oral Tablet,Oral Tablet
 34621211000001106,decision_model,1,1,1,True,Olumiant 2mg tablets (Eli Lilly and Company Ltd) 28 tablet 2 x 14 tablets,Oral Tablet,Oral Tablet
@@ -304,7 +304,7 @@ APPID,map_method,n_predicted,n_gold,n_hits,correct,drug_name,gold_dose_form_conc
 28991511000001101,decision_model,1,1,1,True,Glycopyrronium bromide 200micrograms/1ml solution for injection ampoules (Accord-UK Ltd) 10 ampoule,Injectable Solution,Injectable Solution
 21842311000001106,decision_model,1,1,1,True,Paroxetine 30mg tablets (Waymade Healthcare Plc) 30 tablet,Oral Tablet,Oral Tablet
 4647611000001104,decision_model,1,1,1,True,Robitussin Dry Cough 7.5mg/5ml oral solution sugar free (Haleon UK Trading Ltd) 100 ml,Oral Solution,Oral Solution
-5180911000001107,llm,1,1,0,False,Magnesium carbonate light powder (Alliance Healthcare (Distribution) Ltd) 500 gram,Topical Powder,Oral Powder
+5180911000001107,decision_model,1,1,0,False,Magnesium carbonate light powder (Alliance Healthcare (Distribution) Ltd) 500 gram,Topical Powder,Oral Powder
 21039211000001106,decision_model,1,1,1,True,Phenobarbital 15mg tablets (Bristol Laboratories Ltd) 28 tablet,Oral Tablet,Oral Tablet
 11795111000001109,decision_model,1,1,1,True,Cyclophosphamide 75mg/5ml oral solution (Special Order) 1 ml,Oral Solution,Oral Solution
 24524811000001103,decision_model,1,1,1,True,Theophylline 5mg/5ml oral solution (Special Order) 1 ml,Oral Solution,Oral Solution
@@ -314,7 +314,7 @@ APPID,map_method,n_predicted,n_gold,n_hits,correct,drug_name,gold_dose_form_conc
 11599511000001101,decision_model,1,1,1,True,Metformin 500mg/5ml oral solution sugar free (Rosemont Pharmaceuticals Ltd) 150 ml,Oral Solution,Oral Solution
 12058911000001108,decision_model,1,1,1,True,Dosulepin 150mg/5ml oral solution (Special Order) 1 ml,Oral Solution,Oral Solution
 18189511000001100,decision_model,1,1,1,True,Hydrea 500mg capsules (Mawdsley-Brooks &amp; Company Ltd) 100 capsule,Oral Capsule,Oral Capsule
-4763911000001104,llm,1,1,0,False,Diprivan 2% emulsion for infusion 50ml pre-filled syringes (Aspen Pharma Trading Ltd) 1 pre-filled disposable injection,Injectable Suspension,Injection
+4763911000001104,llm,3,1,0,False,Diprivan 2% emulsion for infusion 50ml pre-filled syringes (Aspen Pharma Trading Ltd) 1 pre-filled disposable injection,Injectable Suspension,Cartridge; Pen Injector; Prefilled Syringe
 2287711000001105,bucket,4,1,1,True,Calmurid HC cream (Galderma (UK) Ltd) 30 gram,Topical Cream,Topical Cream; Topical Ointment; Vaginal Cream; Vaginal Ointment
 38798811000001100,decision_model,1,1,1,True,Atomoxetine 10mg capsules (Medihealth (Northern) Ltd) 28 capsule,Oral Capsule,Oral Capsule
 10983411000001100,bucket,4,1,1,True,Symbicort 100/6 Turbohaler (Waymade Healthcare Plc) 120 dose,Inhalation Powder,Dry Powder Inhaler; Inhalant; Inhalation Powder; Metered Dose Inhaler
