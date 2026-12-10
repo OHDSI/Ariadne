@@ -1,463 +1,463 @@
-drug_code,drug_name,ingredient_concept_id,ingredient_name,amount_value,amount_unit_concept_id,amount_unit,numerator_value,numerator_unit_concept_id,numerator_unit,denominator_value,denominator_unit_concept_id,denominator_unit
-44001411000001108,Acetic acid 4% gel (Special Order) 1 gram,929549,acetic acid,NA,NA,NA,40,8576,milligram,1000,8576,milligram
-42988411000001102,Brinzolamide 10mg/ml / Brimonidine 2mg/ml eye drops (Blumont Pharma Ltd) 5 ml,938044,brinzolamide,NA,NA,NA,50,8576,milligram,5,8587,milliliter
-42988411000001102,Brinzolamide 10mg/ml / Brimonidine 2mg/ml eye drops (Blumont Pharma Ltd) 5 ml,915542,brimonidine,NA,NA,NA,10,8576,milligram,5,8587,milliliter
-45154011000001105,Ciprofloxacin 500mg tablets (Quattro Pharma Ltd) 10 tablet,1797513,ciprofloxacin,500,8576,milligram,NA,NA,NA,NA,NA,NA
-42869011000001109,Clotrimazole 500mg pessaries (RX Farma) 1 pessary,1000632,clotrimazole,500,8576,milligram,NA,NA,NA,NA,NA,NA
-43800611000001102,Codeine 15mg/5ml linctus (Relonchem Ltd) 200 ml,1201620,codeine,NA,NA,NA,600,8576,milligram,200,8587,milliliter
-42406211000001104,CyanocoMinn 1mg tablets (Essential-Healthcare Ltd) 50 tablet 5 x 10 tablets,1308738,vitamin B12,1,8576,milligram,NA,NA,NA,NA,NA,NA
-44374611000001102,Eribulin 880micrograms/2ml solution for injection vials (Kent Pharma (UK) Ltd) 1 vial,40230712,eribulin,NA,NA,NA,0.88,8576,milligram,2,8587,milliliter
-44982311000001101,Fluoxetine 20mg capsules (Manx Healthcare Ltd) 30 capsule,755695,fluoxetine,20,8576,milligram,NA,NA,NA,NA,NA,NA
-42875011000001101,Fluoxetine 30mg capsules (Brown &amp; Burk UK Ltd) 30 capsule 3 x 10 capsules,755695,fluoxetine,30,8576,milligram,NA,NA,NA,NA,NA,NA
-42287311000001107,Gepretix 100mg capsules (Exeltis UK Ltd) 30 capsule 2 x 15 capsules,1552310,progesterone,100,8576,milligram,NA,NA,NA,NA,NA,NA
-44159411000001108,Gliclazide 80mg tablets (Flamingo Pharma (UK) Ltd) 28 tablet,19059796,gliclazide,80,8576,milligram,NA,NA,NA,NA,NA,NA
-43094611000001107,Ipratropium bromide 500micrograms/2ml nebuliser liquid unit dose vials (Imported) 1 unit dose,1112921,ipratropium,NA,NA,NA,0.5,8576,milligram,2,8587,milliliter
-43200911000001103,Lacosamide 10mg/ml oral solution sugar free (Flynn Pharma Ltd) 200 ml,19087394,lacosamide,NA,NA,NA,2000,8576,milligram,200,8587,milliliter
-43798911000001105,Lenalidomide 25mg capsules (Grindeks Kalceks UK Ltd) 21 capsule 3 x 7 capsules,19026972,lenalidomide,25,8576,milligram,NA,NA,NA,NA,NA,NA
-42582011000001101,Metoprolol 100mg tablets (Phoenix Healthcare Distribution Ltd) 56 tablet,1307046,metoprolol,100,8576,milligram,NA,NA,NA,NA,NA,NA
-44024411000001100,Oxaliplatin 200mg/40ml concentrate for solution for infusion vials (AS Kalceks) 1 vial,1318011,oxaliplatin,NA,NA,NA,200,8576,milligram,40,8587,milliliter
-41938711000001104,Oxycodone 10mg/1ml solution for injection ampoules (Alliance Healthcare (Distribution) Ltd) 5 ampoule,1124957,oxycodone,NA,NA,NA,10,8576,milligram,1,8587,milliliter
-42868411000001108,Phenytoin sodium 300mg capsules (Necessity Supplies Ltd) 28 capsule,740910,phenytoin,300,8576,milligram,NA,NA,NA,NA,NA,NA
-43770511000001108,Primidone 50mg tablets (Drugsrus Ltd) 100 tablet 10 x 10 tablets,751347,primidone,50,8576,milligram,NA,NA,NA,NA,NA,NA
-42573511000001106,Purosure Ferrous fumarate 305mg capsules (Biovantic Pharma Ltd) 100 capsule 10 x 10 capsules,1595799,ferrous fumarate,305,8576,milligram,NA,NA,NA,NA,NA,NA
-42866611000001105,Rivaroxaban 20mg tablets (Teva UK Ltd) 28 tablet 2 x 14 tablets,40241331,rivaroxaban,20,8576,milligram,NA,NA,NA,NA,NA,NA
-43167811000001105,Rybelsus 3mg tablets (Pharmaram Ltd) 30 tablet,793143,semaglutide,3,8576,milligram,NA,NA,NA,NA,NA,NA
-42791411000001100,SOS Rehydrate oral powder sachets watermelon (SOS Hydration Ltd) 8 sachet,19136247,sucrose,2500,8576,milligram,NA,NA,NA,NA,NA,NA
-42791411000001100,SOS Rehydrate oral powder sachets watermelon (SOS Hydration Ltd) 8 sachet,967861,magnesium citrate,200,8576,milligram,NA,NA,NA,NA,NA,NA
-42791411000001100,SOS Rehydrate oral powder sachets watermelon (SOS Hydration Ltd) 8 sachet,977968,sodium citrate,500,8576,milligram,NA,NA,NA,NA,NA,NA
-42791411000001100,SOS Rehydrate oral powder sachets watermelon (SOS Hydration Ltd) 8 sachet,19049105,potassium chloride,350,8576,milligram,NA,NA,NA,NA,NA,NA
-42791411000001100,SOS Rehydrate oral powder sachets watermelon (SOS Hydration Ltd) 8 sachet,967823,sodium chloride,500,8576,milligram,NA,NA,NA,NA,NA,NA
-44093411000001109,SunVit-Pro Vitamin B12 1000microgram modified-release tablets (SunVit-D3 Ltd) 50 tablet,1308738,vitamin B12,1,8576,milligram,NA,NA,NA,NA,NA,NA
-44437211000001101,Thiotepa 15mg powder for concentrate for solution for infusion vials (Seacross Pharmaceuticals Ltd) 1 vial,19137385,thiotepa,15,8576,milligram,NA,NA,NA,NA,NA,NA
-42467511000001103,Trout 2mg/ml solution for skin prick test (Inmunotek) 2.5 ml,36959676,Trout allergen extract,NA,NA,NA,5,8576,milligram,2.5,8587,milliliter
-42485111000001100,Valaciclovir 500mg tablets (Accord-UK Ltd) 42 tablet 2 x 21 tablets,1717704,valacyclovir,500,8576,milligram,NA,NA,NA,NA,NA,NA
-43114511000001100,Wezenla 45mg/0.5ml solution for injection pre-filled syringes (Amgen Ltd) 1 pre-filled disposable injection,40161532,ustekinumab,NA,NA,NA,45,8576,milligram,0.5,8587,milliliter
-1385211000001101,Propranolol 80mg tablets (Viatris UK Healthcare Ltd) 28 tablet 2 x 14 tablets,1353766,propranolol,80,8576,milligram,NA,NA,NA,NA,NA,NA
-1421511000001104,Cipramil 20mg tablets (Lundbeck Ltd) 28 tablet 2 x 14 tablets,797617,citalopram,20,8576,milligram,NA,NA,NA,NA,NA,NA
-1913711000001102,Rheumox 600mg tablets (Mercury Pharma Group Ltd) 100 tablet,19136654,apazone,600,8576,milligram,NA,NA,NA,NA,NA,NA
-3939011000001101,Carnitor oral single dose 1g solution (Logixx Pharma Solutions Ltd) 1 unit dose,19050104,carnitine,NA,NA,NA,1000,8576,milligram,10,8587,milliliter
-5158811000001106,Camphor water concentrated (Alliance Healthcare (Distribution) Ltd) 100 ml,955372,ethanol,NA,NA,NA,49000,8576,milligram,100,8587,milliliter
-5158811000001106,Camphor water concentrated (Alliance Healthcare (Distribution) Ltd) 100 ml,938205,camphor,NA,NA,NA,4000,8576,milligram,100,8587,milliliter
-5550311000001106,Gabitril 15mg tablets (Dowelhurst Ltd) 50 tablet,715458,tiagabine,15,8576,milligram,NA,NA,NA,NA,NA,NA
-5629711000001105,Ramipril 10mg capsules (Genus Pharmaceuticals Ltd) 28 capsule 2 x 14 capsules,1334456,ramipril,10,8576,milligram,NA,NA,NA,NA,NA,NA
-8748611000001107,Cortisone 5mg capsules (Special Order) 1 capsule,1507705,cortisone,5,8576,milligram,NA,NA,NA,NA,NA,NA
-8991811000001100,Kivexa 600mg/300mg tablets (ViiV Healthcare UK Ltd) 30 tablet 3 x 10 tablets,1736971,abacavir,600,8576,milligram,NA,NA,NA,NA,NA,NA
-8991811000001100,Kivexa 600mg/300mg tablets (ViiV Healthcare UK Ltd) 30 tablet 3 x 10 tablets,1704183,lamivudine,300,8576,milligram,NA,NA,NA,NA,NA,NA
-11795111000001109,Cyclophosphamide 75mg/5ml oral solution (Special Order) 1 ml,1310317,cyclophosphamide,NA,NA,NA,15,8576,milligram,1,8587,milliliter
-12596611000001106,Flecainide 6mg/5ml oral suspension (Special Order) 1 ml,1354860,flecainide,NA,NA,NA,1.2,8576,milligram,1,8587,milliliter
-12955911000001106,Metoprolol 3.33mg/5ml oral solution (Special Order) 1 ml,1307046,metoprolol,NA,NA,NA,0.666,8576,milligram,1,8587,milliliter
-13234811000001108,Pyrazinamide 450mg/5ml oral suspension (Special Order) 1 ml,1759455,pyrazinamide,NA,NA,NA,90,8576,milligram,1,8587,milliliter
-13740611000001109,Atenolol 100mg tablets (Tillomed Laboratories Ltd) 28 tablet,1314002,atenolol,100,8576,milligram,NA,NA,NA,NA,NA,NA
-17438211000001105,Rozex 0.75% cream (Mawdsley-Brooks &amp; Company Ltd) 30 gram,1707164,metronidazole,NA,NA,NA,225,8576,milligram,30000,8576,milligram
-17826611000001102,Cefaclor 250mg capsules (Phoenix Healthcare Distribution Ltd) 21 capsule,1768849,cefaclor,250,8576,milligram,NA,NA,NA,NA,NA,NA
-17939711000001109,Meloxicam 7.5mg tablets (Phoenix Healthcare Distribution Ltd) 30 tablet,1150345,meloxicam,7.5,8576,milligram,NA,NA,NA,NA,NA,NA
-18663111000001109,Palexia 75mg tablets (Grunenthal Ltd) 28 tablet 4 x 7 tablets,19026459,tapentadol,75,8576,milligram,NA,NA,NA,NA,NA,NA
-18674411000001106,Diphencyprone 0.005% in acetone liquid (Special Order) 1 ml,36879137,Diphencyprone,NA,NA,NA,0.05,8576,milligram,1,8587,milliliter
-19513211000001106,Seven Seas Pure Evening Primrose Oil 1000mg capsules (Seven Seas Ltd) 60 capsule,19056802,alpha tocopherol,10,8510,unit,NA,NA,NA,NA,NA,NA
-19513211000001106,Seven Seas Pure Evening Primrose Oil 1000mg capsules (Seven Seas Ltd) 60 capsule,19086939,gamma-linolenate,74,8576,milligram,NA,NA,NA,NA,NA,NA
-19634311000001104,Letrozole 2.5mg tablets (Dexcel-Pharma Ltd) 14 tablet,1315946,letrozole,2.5,8576,milligram,NA,NA,NA,NA,NA,NA
-19997511000001106,Latanoprost 50micrograms/ml / Timolol 5mg/ml eye drops (Accord-UK Ltd) 2.5 ml,954688,latanoprost,NA,NA,NA,0.125,8576,milligram,2.5,8587,milliliter
-19997511000001106,Latanoprost 50micrograms/ml / Timolol 5mg/ml eye drops (Accord-UK Ltd) 2.5 ml,902427,timolol,NA,NA,NA,12.5,8576,milligram,2.5,8587,milliliter
-20175311000001100,Desloratadine 5mg tablets (Accord-UK Ltd) 30 tablet 3 x 10 tablets,1103006,desloratadine,5,8576,milligram,NA,NA,NA,NA,NA,NA
-20402511000001105,Coal tar 20% in Emulsifying ointment (Special Order) 1 gram,1000995,coal tar,NA,NA,NA,200,8576,milligram,1000,8576,milligram
-21788911000001101,Losartan 100mg / Hydrochlorothiazide 25mg tablets (Waymade Healthcare Plc) 28 tablet,974166,hydrochlorothiazide,25,8576,milligram,NA,NA,NA,NA,NA,NA
-21788911000001101,Losartan 100mg / Hydrochlorothiazide 25mg tablets (Waymade Healthcare Plc) 28 tablet,1367500,losartan,100,8576,milligram,NA,NA,NA,NA,NA,NA
-23949011000001103,Indometacin 100mg suppositories (DE Pharmaceuticals) 10 suppository,1178663,indomethacin,100,8576,milligram,NA,NA,NA,NA,NA,NA
-30859011000001109,Prednisolone 1mg tablets (Mawdsley-Brooks &amp; Company Ltd) 28 tablet,1550557,prednisolone,1,8576,milligram,NA,NA,NA,NA,NA,NA
-1363011000001107,Bendroflumethiazide 2.5mg tablets (IVAX Pharmaceuticals UK Ltd) 28 tablet 2 x 14 tablets,1316354,bendroflumethiazide,2.5,8576,milligram,NA,NA,NA,NA,NA,NA
-1551411000001109,Metronidazole 200mg tablets (Sun Pharma UK Ltd) 21 tablet,1707164,metronidazole,200,8576,milligram,NA,NA,NA,NA,NA,NA
-1808711000001104,Tildiem 60mg modified-release tablets (Sanofi) 90 tablet 6 x 15 tablets,1328165,diltiazem,60,8576,milligram,NA,NA,NA,NA,NA,NA
-1936011000001104,Calcium and Ergocalciferol tablets (A A H Pharmaceuticals Ltd) 100 tablet,19037401,calcium phosphate,150,8576,milligram,NA,NA,NA,NA,NA,NA
-1936011000001104,Calcium and Ergocalciferol tablets (A A H Pharmaceuticals Ltd) 100 tablet,19058896,calcium lactate,300,8576,milligram,NA,NA,NA,NA,NA,NA
-1936011000001104,Calcium and Ergocalciferol tablets (A A H Pharmaceuticals Ltd) 100 tablet,19045045,ergocalciferol,0.01,8576,milligram,NA,NA,NA,NA,NA,NA
-2229611000001101,Ibuprofen 5% gel (Alliance Healthcare (Distribution) Ltd) 100 gram,1177480,ibuprofen,NA,NA,NA,5000,8576,milligram,100000,8576,milligram
-2475311000001107,Cyclogest 400mg pessaries (L.D. Collins &amp; Co. Ltd) 15 pessary,1552310,progesterone,400,8576,milligram,NA,NA,NA,NA,NA,NA
-2637311000001100,Mianserin 20mg tablets (Alliance Healthcare (Distribution) Ltd) 28 tablet 2 x 14 tablets,19007737,mianserin,20,8576,milligram,NA,NA,NA,NA,NA,NA
-3225411000001105,Ipratropium bromide 250micrograms/1ml nebuliser liquid unit dose vials (A A H Pharmaceuticals Ltd) 20 unit dose 2 x 10 unit dose vials,1112921,ipratropium,NA,NA,NA,0.25,8576,milligram,1,8587,milliliter
-3291811000001102,Dexamethasone 2mg tablets (Aspen Pharma Trading Ltd) 100 tablet,1518254,dexamethasone,2,8576,milligram,NA,NA,NA,NA,NA,NA
-4353511000001100,Ethanolamine oleate 5% solution for injection 5ml ampoules (UCB Pharma Ltd) 10 ampoule,19095285,ethanolamine oleate,NA,NA,NA,250,8576,milligram,5,8587,milliliter
-4610911000001100,Entrocalm tablets (Galpharm International Ltd) 24 tablet,19035704,calcium carbonate,75,8576,milligram,NA,NA,NA,NA,NA,NA
-4610911000001100,Entrocalm tablets (Galpharm International Ltd) 24 tablet,984801,kaolin,400,8576,milligram,NA,NA,NA,NA,NA,NA
-8496911000001102,Gliclazide 80mg/5ml oral suspension (Drug Tariff Special Order) 1 ml,19059796,gliclazide,NA,NA,NA,16,8576,milligram,1,8587,milliliter
-8648211000001103,Phenoxybenzamine 25mg/5ml oral suspension (Special Order) 1 ml,1335301,phenoxybenzamine,NA,NA,NA,5,8576,milligram,1,8587,milliliter
-8824311000001106,Numark Muscle Rub ointment (Numark Ltd) 40 gram,909440,methyl salicylate,NA,NA,NA,2800,8576,milligram,40000,8576,milligram
-8824311000001106,Numark Muscle Rub ointment (Numark Ltd) 40 gram,1180412,Eucalyptus oil,NA,NA,NA,320,8576,milligram,40000,8576,milligram
-8824311000001106,Numark Muscle Rub ointment (Numark Ltd) 40 gram,901656,menthol,NA,NA,NA,200,8576,milligram,40000,8576,milligram
-8824311000001106,Numark Muscle Rub ointment (Numark Ltd) 40 gram,35741966,Sweet birch oil,NA,NA,NA,38.4,8576,milligram,40000,8576,milligram
-8824311000001106,Numark Muscle Rub ointment (Numark Ltd) 40 gram,42900351,cajuput oil,NA,NA,NA,38.4,8576,milligram,40000,8576,milligram
-11127511000001108,Fluorescein 88.3mg/2ml solution for injection ampoules (Special Order) 10 ampoule,996625,fluorescein,NA,NA,NA,88.4,8576,milligram,2,8587,milliliter
-11981611000001109,Aspirin 62.5mg/5ml oral solution (Special Order) 1 ml,1112807,aspirin,NA,NA,NA,12.5,8576,milligram,1,8587,milliliter
-13622811000001102,Haloperidol 10mg/5ml oral solution sugar free (Pinewood Healthcare) 100 ml,766529,haloperidol,NA,NA,NA,200,8576,milligram,100,8587,milliliter
-15053111000001104,Betamethasone valerate 0.1% cream (Sigma Pharmaceuticals Plc) 30 gram,920458,betamethasone,NA,NA,NA,30,8576,milligram,30000,8576,milligram
-15083711000001106,Ethambutol 400mg tablets (Sigma Pharmaceuticals Plc) 56 tablet,1749301,ethambutol,400,8576,milligram,NA,NA,NA,NA,NA,NA
-16061611000001101,Metformin 500mg tablets (Bristol Laboratories Ltd) 84 tablet 7 x 12 tablets,1503297,metformin,500,8576,milligram,NA,NA,NA,NA,NA,NA
-17252111000001102,Glucosamine sulfate 1g capsules (Power Health Products Ltd) 90 capsule,1360332,glucosamine,1000,8576,milligram,NA,NA,NA,NA,NA,NA
-17842011000001107,Simvastatin 20mg/5ml oral suspension sugar free (Alliance Healthcare (Distribution) Ltd) 150 ml,1539403,simvastatin,NA,NA,NA,600,8576,milligram,150,8587,milliliter
-17946811000001108,Nitrofurantoin 50mg tablets (Phoenix Healthcare Distribution Ltd) 100 tablet,920293,nitrofurantoin,50,8576,milligram,NA,NA,NA,NA,NA,NA
-18066511000001101,Rhinolast 140micrograms/dose nasal spray (Lexon (UK) Ltd) 22 ml,934075,azelastine,NA,NA,NA,0.137,8576,milligram,NA,45744809,Actuation
-19678911000001108,Salicylic acid 70% in White soft paraffin (Special Order) 1 gram,964407,salicylic acid,NA,NA,NA,670,8576,milligram,1000,8576,milligram
-19715111000001103,Clarithromycin 250mg tablets (DE Pharmaceuticals) 14 tablet,1750500,clarithromycin,250,8576,milligram,NA,NA,NA,NA,NA,NA
-20092411000001100,Hydrocortisone 5mg/5ml oral suspension sugar free (Special Order) 1 ml,975125,hydrocortisone,NA,NA,NA,1,8576,milligram,1,8587,milliliter
-20309711000001104,Levetiracetam 1g tablets (Sandoz Ltd) 60 tablet,711584,levetiracetam,1000,8576,milligram,NA,NA,NA,NA,NA,NA
-20323611000001101,Bisacodyl 5mg gastro-resistant tablets (Genesis Pharmaceuticals Ltd) 500 tablet,924939,bisacodyl,5,8576,milligram,NA,NA,NA,NA,NA,NA
-21412611000001102,Trometamol 7.2% solution for infusion 5ml ampoules (Special Order) 1 ampoule,19006047,tromethamine,NA,NA,NA,360,8576,milligram,5,8587,milliliter
-21875811000001108,Miconazole 1% eye drops preservative free (Special Order) 10 ml,907879,miconazole,NA,NA,NA,100,8576,milligram,10,8587,milliliter
-21964311000001103,Invodol SR 100mg tablets (Ennogen Healthcare Ltd) 60 tablet 6 x 10 tablets,1103314,tramadol,100,8576,milligram,NA,NA,NA,NA,NA,NA
-22408411000001101,Ciclosporin 25mg capsules (DE Pharmaceuticals) 30 capsule,19010482,cyclosporine,25,8576,milligram,NA,NA,NA,NA,NA,NA
-28411111000001106,Lidocaine 5% medicated plasters (Ennogen Healthcare Ltd) 30 plaster 6 x 5 plasters,989878,lidocaine,NA,NA,NA,50,8576,milligram,1000,8576,milligram
-28928711000001107,Isosorbide dinitrate 25mg/50ml solution for infusion vials (Special Order) 10 vial,1383925,isosorbide dinitrate,NA,NA,NA,25,8576,milligram,50,8587,milliliter
-29738311000001102,Transiderm-Nitro 10 transdermal patches (Waymade Healthcare Plc) 30 patch,740035,glyceryl,NA,NA,NA,10,8576,milligram,24,8505,hour
-1505111000001106,Erythromycin ethyl succinate 250mg/5ml oral suspension (Actavis UK Ltd) 100 ml,1746940,erythromycin,NA,NA,NA,5000,8576,milligram,100,8587,milliliter
-1565811000001100,Domperidone 10mg tablets (Sandoz Ltd) 100 tablet,19037833,domperidone,10,8576,milligram,NA,NA,NA,NA,NA,NA
-2287711000001105,Calmurid HC cream (Galderma (UK) Ltd) 30 gram,975125,hydrocortisone,NA,NA,NA,300,8576,milligram,30000,8576,milligram
-2287711000001105,Calmurid HC cream (Galderma (UK) Ltd) 30 gram,19011035,lactate,NA,NA,NA,1500,8576,milligram,30000,8576,milligram
-2287711000001105,Calmurid HC cream (Galderma (UK) Ltd) 30 gram,906914,urea,NA,NA,NA,3000,8576,milligram,30000,8576,milligram
-2352511000001103,Detrunorm 15mg tablets (Consilient Health Ltd) 56 tablet 8 x 7 tablets,19077093,propiverine,15,8576,milligram,NA,NA,NA,NA,NA,NA
-3694611000001102,Cyclophosphamide 50mg tablets (Alliance Healthcare (Distribution) Ltd) 100 tablet 10 x 10 tablets,1310317,cyclophosphamide,50,8576,milligram,NA,NA,NA,NA,NA,NA
-3866511000001102,Hioxyl 1.5% cream (Ferndale Pharmaceuticals Ltd) 100 gram,1776430,hydrogen peroxide,NA,NA,NA,1500,8576,milligram,100000,8576,milligram
-4249511000001107,Metformin 500mg tablets (Alliance Healthcare (Distribution) Ltd) 84 tablet 6 x 14 tablets,1503297,metformin,500,8576,milligram,NA,NA,NA,NA,NA,NA
-4313311000001103,Potassium permanganate powder (Alliance Healthcare (Distribution) Ltd) 25 gram,19135788,potassium permanganate,25000,8576,milligram,NA,NA,NA,NA,NA,NA
-4634411000001108,Gonal-f 75unit powder and solvent for solution for injection vials (Merck Serono Ltd) 1 vial,1542948,follitropin alfa,75,8510,unit,NA,NA,NA,NA,NA,NA
-5196511000001104,Ex-Lax Senna 15mg tablets (Novartis Consumer Health UK Ltd) 12 tablet,19115055,sennoside B,15,8576,milligram,NA,NA,NA,NA,NA,NA
-5505711000001106,Quinapril 5mg tablets (Dowelhurst Ltd) 28 tablet,1331235,quinapril,5,8576,milligram,NA,NA,NA,NA,NA,NA
-5507011000001102,Enalapril 20mg tablets (Dowelhurst Ltd) 30 tablet,1341927,enalapril,20,8576,milligram,NA,NA,NA,NA,NA,NA
-5578411000001103,Reminyl 12mg tablets (Dowelhurst Ltd) 56 tablet,757627,galantamine,12,8576,milligram,NA,NA,NA,NA,NA,NA
-8433411000001109,Dexamethasone 500micrograms/5ml oral solution (Special Order) 1 ml,1518254,dexamethasone,NA,NA,NA,0.1,8576,milligram,1,8587,milliliter
-8934211000001106,Loratadine 5mg/5ml oral solution (A A H Pharmaceuticals Ltd) 120 ml,1107830,loratadine,NA,NA,NA,120,8576,milligram,120,8587,milliliter
-10274411000001105,Glimepiride 3mg tablets (A A H Pharmaceuticals Ltd) 30 tablet,1597756,glimepiride,3,8576,milligram,NA,NA,NA,NA,NA,NA
-10928511000001100,"ChloraPrep solution 3ml applicators (Becton, Dickinson UK Ltd) 1 applicator",19028106,isopropyl alcohol,NA,NA,NA,1620,8576,milligram,3,8587,milliliter
-10928511000001100,"ChloraPrep solution 3ml applicators (Becton, Dickinson UK Ltd) 1 applicator",1790812,chlorhexidine,NA,NA,NA,60,8576,milligram,3,8587,milliliter
-12204011000001103,Phenobarbital 125mg/5ml oral suspension (Special Order) 1 ml,734275,phenobarbital,NA,NA,NA,25,8576,milligram,1,8587,milliliter
-12804311000001108,Loperamide 1mg/5ml oral suspension (Special Order) 1 ml,991876,loperamide,NA,NA,NA,0.2,8576,milligram,1,8587,milliliter
-13196311000001104,Captopril 12.5mg tablets (Dowelhurst Ltd) 56 tablet,1340128,captopril,12.5,8576,milligram,NA,NA,NA,NA,NA,NA
-13566611000001101,Alphacard MR 400microgram capsules (Ratiopharm UK Ltd) 30 capsule 3 x 10 capsules,924566,tamsulosin,0.4,8576,milligram,NA,NA,NA,NA,NA,NA
-13964111000001108,Senokot 7.5mg tablets (DE Pharmaceuticals) 60 tablet,19115055,sennoside B,7.5,8576,milligram,NA,NA,NA,NA,NA,NA
-17782211000001107,Amoxicillin 250mg/5ml oral suspension sugar free (Phoenix Healthcare Distribution Ltd) 100 ml,1713332,amoxicillin,NA,NA,NA,5000,8576,milligram,100,8587,milliliter
-19623711000001104,Olanzapine 5mg orodispersible tablets (Teva UK Ltd) 28 tablet 4 x 7 tablets,785788,olanzapine,5,8576,milligram,NA,NA,NA,NA,NA,NA
-20029811000001104,Ursofalk 250mg capsules (Lexon (UK) Ltd) 60 capsule,988095,ursodeoxycholate,250,8576,milligram,NA,NA,NA,NA,NA,NA
-21018611000001107,Magstar 160mg capsules (Ennogen Healthcare International Ltd) 30 capsule,993631,magnesium oxide,165,8576,milligram,NA,NA,NA,NA,NA,NA
-22387311000001100,Nicorandil 10mg tablets (Waymade Healthcare Plc) 60 tablet 6 x 10 tablets,19014977,nicorandil,10,8576,milligram,NA,NA,NA,NA,NA,NA
-22405211000001107,Eosin 2% solution (Drug Tariff Special Order) 100 ml,42899052,eosine yellowish,NA,NA,NA,2000,8576,milligram,100,8587,milliliter
-24095511000001109,Pericyazine 2.5mg tablets (Mawdsley-Brooks &amp; Company Ltd) 84 tablet,19053565,periciazine,2.5,8576,milligram,NA,NA,NA,NA,NA,NA
-24524811000001103,Theophylline 5mg/5ml oral solution (Special Order) 1 ml,1237049,theophylline,NA,NA,NA,1,8576,milligram,1,8587,milliliter
-28798111000001108,Midazolam 50mg/50ml solution for infusion vials (hameln pharma Ltd) 1 vial,708298,midazolam,NA,NA,NA,50,8576,milligram,50,8587,milliliter
-28991511000001101,Glycopyrronium bromide 200micrograms/1ml solution for injection ampoules (Accord-UK Ltd) 10 ampoule,963353,glycopyrrolate,NA,NA,NA,0.2,8576,milligram,1,8587,milliliter
-29853711000001105,Canagliflozin 100mg tablets (Niche Pharma Ltd) 30 tablet,43526465,canagliflozin,100,8576,milligram,NA,NA,NA,NA,NA,NA
-1358511000001100,Indapamide 2.5mg tablets (A A H Pharmaceuticals Ltd) 28 tablet,978555,indapamide,2.5,8576,milligram,NA,NA,NA,NA,NA,NA
-1408811000001100,Cibral 20 tablets (Sun Pharma UK Ltd) 56 tablet 4 x 14 tablets,1383815,isosorbide,20,8576,milligram,NA,NA,NA,NA,NA,NA
-2365111000001105,Flurbiprofen 50mg tablets (A A H Pharmaceuticals Ltd) 100 tablet,1156378,flurbiprofen,50,8576,milligram,NA,NA,NA,NA,NA,NA
-4198811000001108,Clexane Forte 120mg/0.8ml solution for injection pre-filled syringes (Sanofi) 10 pre-filled disposable injection,1301025,enoxaparin,NA,NA,NA,120,8576,milligram,0.8,8587,milliliter
-4260011000001100,Super Betavit 15mg capsules (Health+Plus Ltd) 30 capsule,19037223,beta carotene,15,8576,milligram,NA,NA,NA,NA,NA,NA
-4286811000001106,Magnesium malate 250mg capsules (BioCare Ltd) 90 capsule,19004283,magnesium malate,250,8576,milligram,NA,NA,NA,NA,NA,NA
-4763911000001104,Diprivan 2% emulsion for infusion 50ml pre-filled syringes (Aspen Pharma Trading Ltd) 1 pre-filled disposable injection,753626,propofol,NA,NA,NA,1000,8576,milligram,50,8587,milliliter
-4803111000001100,Herceptin 150mg powder for concentrate for solution for infusion vials (Roche Products Ltd) 1 vial,1387104,trastuzumab,150,8576,milligram,NA,NA,NA,NA,NA,NA
-7267611000001101,Mitoxana 2g powder for solution for injection vials (Baxter Healthcare Ltd) 1 vial,19078187,ifosfamide,2000,8576,milligram,NA,NA,NA,NA,NA,NA
-7950511000001107,Solgar Natural Vitamin E 400unit capsules (Solgar Vitamin and Herb) 250 capsule,19056802,alpha tocopherol,400,8510,unit,NA,NA,NA,NA,NA,NA
-8145311000001101,Karvol Decongestant capsules (Reckitt Benckiser Healthcare (UK) Ltd) 20 capsule,19056157,levomenthol,35.6,8576,milligram,NA,NA,NA,NA,NA,NA
-8145311000001101,Karvol Decongestant capsules (Reckitt Benckiser Healthcare (UK) Ltd) 20 capsule,19092412,chlorobutanol,2.25,8576,milligram,NA,NA,NA,NA,NA,NA
-8145311000001101,Karvol Decongestant capsules (Reckitt Benckiser Healthcare (UK) Ltd) 20 capsule,19000726,thymol,3.15,8576,milligram,NA,NA,NA,NA,NA,NA
-8145311000001101,Karvol Decongestant capsules (Reckitt Benckiser Healthcare (UK) Ltd) 20 capsule,43013824,terpineol,66.6,8576,milligram,NA,NA,NA,NA,NA,NA
-8145311000001101,Karvol Decongestant capsules (Reckitt Benckiser Healthcare (UK) Ltd) 20 capsule,43012157,pine needle oil (pinus mugo),103,8576,milligram,NA,NA,NA,NA,NA,NA
-8145311000001101,Karvol Decongestant capsules (Reckitt Benckiser Healthcare (UK) Ltd) 20 capsule,42900458,pine needle oil (pinus sylvestris),9,8576,milligram,NA,NA,NA,NA,NA,NA
-8329311000001109,Carbimazole 2mg/5ml oral solution (Special Order) 1 ml,19040606,carbimazole,NA,NA,NA,0.4,8576,milligram,1,8587,milliliter
-8715311000001104,Tranexamic acid 500mg/5ml oral suspension (Drug Tariff Special Order) 1 ml,1303425,tranexamic acid,NA,NA,NA,100,8576,milligram,1,8587,milliliter
-9109411000001104,Pharmalgen Wasp Venom 120nanogram powder and solvent for solution for injection vials (ALK-Abello Ltd) 1 vial,19011001,wasp venoms,1.2e-4,8576,milligram,NA,NA,NA,NA,NA,NA
-9399811000001107,Prednisolone sodium phosphate 0.005% eye drops (Special Order) 1 ml,1550557,prednisolone,NA,NA,NA,0.05,8576,milligram,1,8587,milliliter
-11014611000001103,Chlordiazepoxide 5mg tablets (Dr Reddy's Laboratories (UK) Ltd) 100 tablet,990678,chlordiazepoxide,5,8576,milligram,NA,NA,NA,NA,NA,NA
-11136711000001103,Polytar liquid (Waymade Healthcare Plc) 250 ml,1000995,coal tar,NA,NA,NA,1000,8576,milligram,250,8587,milliliter
-11136711000001103,Polytar liquid (Waymade Healthcare Plc) 250 ml,19084696,juniper tar,NA,NA,NA,750,8576,milligram,250,8587,milliliter
-11136711000001103,Polytar liquid (Waymade Healthcare Plc) 250 ml,945913,pine tar,NA,NA,NA,750,8576,milligram,250,8587,milliliter
-11794811000001103,Cyclophosphamide 75mg/5ml oral suspension (Special Order) 1 ml,1310317,cyclophosphamide,NA,NA,NA,15,8576,milligram,1,8587,milliliter
-13747111000001100,Co-zidocapt 12.5mg/25mg tablets (Tillomed Laboratories Ltd) 28 tablet,974166,hydrochlorothiazide,12.5,8576,milligram,NA,NA,NA,NA,NA,NA
-13747111000001100,Co-zidocapt 12.5mg/25mg tablets (Tillomed Laboratories Ltd) 28 tablet,1340128,captopril,25,8576,milligram,NA,NA,NA,NA,NA,NA
-14622411000001102,Surmontil 50mg capsules (Sigma Pharmaceuticals Plc) 28 capsule,705755,trimipramine,50,8576,milligram,NA,NA,NA,NA,NA,NA
-15081311000001106,Clindamycin 150mg capsules (Sigma Pharmaceuticals Plc) 100 capsule,997881,clindamycin,150,8576,milligram,NA,NA,NA,NA,NA,NA
-16063511000001101,Prochlorperazine 5mg tablets (Bristol Laboratories Ltd) 84 tablet 7 x 12 tablets,752061,prochlorperazine,5,8576,milligram,NA,NA,NA,NA,NA,NA
-16242011000001104,Serevent 50micrograms/dose Accuhaler (Lexon (UK) Ltd) 60 dose,1137529,salmeterol,NA,NA,NA,3,8576,milligram,60,45744809,Actuation
-17786011000001103,Aspirin 75mg dispersible tablets (Phoenix Healthcare Distribution Ltd) 1000 tablet,1112807,aspirin,75,8576,milligram,NA,NA,NA,NA,NA,NA
-18160211000001107,Glyceryl trinitrate 0.4% in White soft paraffin (Special Order) 1 gram,740035,glyceryl,NA,NA,NA,4,8576,milligram,1000,8576,milligram
-18466311000001100,Risperidone 500microgram tablets (Accord-UK Ltd) 20 tablet,735979,risperidone,0.5,8576,milligram,NA,NA,NA,NA,NA,NA
-18642311000001107,Anastrozole 1mg tablets (A A H Pharmaceuticals Ltd) 28 tablet,1348265,anastrozole,1,8576,milligram,NA,NA,NA,NA,NA,NA
-20162011000001104,Quetiapine 300mg tablets (Teva UK Ltd) 60 tablet 6 x 10 tablets,766814,quetiapine,300,8576,milligram,NA,NA,NA,NA,NA,NA
-21039211000001106,Phenobarbital 15mg tablets (Bristol Laboratories Ltd) 28 tablet,734275,phenobarbital,15,8576,milligram,NA,NA,NA,NA,NA,NA
-21111311000001102,Irbesartan 75mg tablets (Teva UK Ltd) 28 tablet 4 x 7 tablets,1347384,irbesartan,75,8576,milligram,NA,NA,NA,NA,NA,NA
-21544311000001100,Acetic acid (glacial) 0.9% gel (Special Order) 30 gram,929549,acetic acid,NA,NA,NA,276,8576,milligram,30000,8576,milligram
-22225611000001102,Memantine 20mg tablets (Teva UK Ltd) 28 tablet 2 x 14 tablets,701322,memantine,20,8576,milligram,NA,NA,NA,NA,NA,NA
-28796611000001101,Temozolomide 140mg capsules (Actavis UK Ltd) 5 capsule,1341149,temozolomide,140,8576,milligram,NA,NA,NA,NA,NA,NA
-30214311000001106,Ursofalk 250mg capsules (Waymade Healthcare Plc) 100 capsule,988095,ursodeoxycholate,250,8576,milligram,NA,NA,NA,NA,NA,NA
-30927011000001105,Diclofenac 2.32% gel (DE Pharmaceuticals) 30 gram,1124300,diclofenac,NA,NA,NA,696,8576,milligram,30000,8576,milligram
-31326611000001100,Glycopyrronium bromide 2mg tablets (Drugsrus Ltd) 30 tablet 3 x 10 tablets,45775571,glycopyrronium,2,8576,milligram,NA,NA,NA,NA,NA,NA
-32364611000001100,Umeclidinium bromide 65micrograms/dose / Vilanterol 22micrograms/dose dry powder inhaler (Ennogen Healthcare Ltd) 30 dose,44785907,umeclidinium,NA,NA,NA,1.88,8576,milligram,30,45744809,Actuation
-32364611000001100,Umeclidinium bromide 65micrograms/dose / Vilanterol 22micrograms/dose dry powder inhaler (Ennogen Healthcare Ltd) 30 dose,43532539,vilanterol,NA,NA,NA,0.66,8576,milligram,30,45744809,Actuation
-1516711000001101,Ferrous sulfate 200mg tablets (Kent Pharma (UK) Ltd) 1000 tablet,1396131,ferrous sulfate,200,8576,milligram,NA,NA,NA,NA,NA,NA
-1567211000001109,Dermacort hydrocortisone 0.1% cream (Marlborough Pharmaceuticals Ltd) 15 gram,975125,hydrocortisone,NA,NA,NA,15,8576,milligram,15000,8576,milligram
-3039211000001103,Topfit Vitamin B Complex Forte tablets (Topfit Health Products Ltd) 1000 tablet,19137312,thiamine,5,8576,milligram,NA,NA,NA,NA,NA,NA
-3039211000001103,Topfit Vitamin B Complex Forte tablets (Topfit Health Products Ltd) 1000 tablet,19062817,riboflavin,2,8576,milligram,NA,NA,NA,NA,NA,NA
-3039211000001103,Topfit Vitamin B Complex Forte tablets (Topfit Health Products Ltd) 1000 tablet,19018419,niacinamide,20,8576,milligram,NA,NA,NA,NA,NA,NA
-3039211000001103,Topfit Vitamin B Complex Forte tablets (Topfit Health Products Ltd) 1000 tablet,19005046,pyridoxine,2,8576,milligram,NA,NA,NA,NA,NA,NA
-3753311000001109,Cafergot tablets (Alliance Pharmaceuticals Ltd) 30 tablet 3 x 10 tablets,1145379,ergotamine,1,8576,milligram,NA,NA,NA,NA,NA,NA
-3753311000001109,Cafergot tablets (Alliance Pharmaceuticals Ltd) 30 tablet 3 x 10 tablets,1134439,caffeine,100,8576,milligram,NA,NA,NA,NA,NA,NA
-3788111000001105,Betadine 200mg vaginal pessaries (Molnlycke Health Care Ltd) 28 pessary,1750087,povidone-iodine,200,8576,milligram,NA,NA,NA,NA,NA,NA
-4041211000001103,Zoton FasTab 15mg (Pfizer Ltd) 28 tablet 4 x 7 tablets,929887,lansoprazole,15,8576,milligram,NA,NA,NA,NA,NA,NA
-4556511000001105,Neostigmine 2.5mg/1ml solution for injection ampoules (A A H Pharmaceuticals Ltd) 10 ampoule 2 x 5 x 1ml ampoules,717136,neostigmine,NA,NA,NA,2.5,8576,milligram,1,8587,milliliter
-5180911000001107,Magnesium carbonate light powder (Alliance Healthcare (Distribution) Ltd) 500 gram,908464,magnesium carbonate,500000,8576,milligram,NA,NA,NA,NA,NA,NA
-5281311000001103,Augmentin-Duo 400/57 oral suspension (Dowelhurst Ltd) 70 ml,1713332,amoxicillin,NA,NA,NA,5600,8576,milligram,70,8587,milliliter
-5281311000001103,Augmentin-Duo 400/57 oral suspension (Dowelhurst Ltd) 70 ml,1759842,clavulanate,NA,NA,NA,798,8576,milligram,70,8587,milliliter
-6391911000001109,Ibuprofen 400mg tablets sugar coated (Kent Pharma (UK) Ltd) 48 tablet 4 x 12 tablets,1177480,ibuprofen,400,8576,milligram,NA,NA,NA,NA,NA,NA
-10058611000001109,Arthrotec 50 gastro-resistant tablets (Pfizer Ltd) 140 tablet 14 x 10 tablets,1150871,misoprostol,0.2,8576,milligram,NA,NA,NA,NA,NA,NA
-10058611000001109,Arthrotec 50 gastro-resistant tablets (Pfizer Ltd) 140 tablet 14 x 10 tablets,1124300,diclofenac,50,8576,milligram,NA,NA,NA,NA,NA,NA
-10093111000001100,Naglazyme 5mg/5ml solution for infusion vials (BioMarin (U.K.) Ltd) 1 vial,19078649,galsulfase,NA,NA,NA,5,8576,milligram,5,8587,milliliter
-10983411000001100,Symbicort 100/6 Turbohaler (Waymade Healthcare Plc) 120 dose,1196677,formoterol,NA,NA,NA,0.72,8576,milligram,120,45744809,Actuation
-10983411000001100,Symbicort 100/6 Turbohaler (Waymade Healthcare Plc) 120 dose,939259,budesonide,NA,NA,NA,12,8576,milligram,120,45744809,Actuation
-11260811000001102,Viridal Duo Starter Pack 20microgram powder and solvent for solution for injection cartridges with device (Advanz Pharma) 2 cartridge,1381504,alprostadil,0.02,8576,milligram,NA,NA,NA,NA,NA,NA
-12058911000001108,Dosulepin 150mg/5ml oral solution (Special Order) 1 ml,19037989,dothiepin,NA,NA,NA,30,8576,milligram,1,8587,milliliter
-12633711000001105,Levothyroxine sodium 1mg/5ml oral solution (Special Order) 1 ml,1501700,levothyroxine,NA,NA,NA,0.2,8576,milligram,1,8587,milliliter
-12800411000001107,Lofepramine 70mg/5ml oral solution (Special Order) 1 ml,19091830,lofepramine,NA,NA,NA,14,8576,milligram,1,8587,milliliter
-13214011000001109,Cefradine 250mg capsules (Dowelhurst Ltd) 100 capsule,1786842,cephradine,250,8576,milligram,NA,NA,NA,NA,NA,NA
-14722611000001105,Pramipexole 180microgram tablets (Sigma Pharmaceuticals Plc) 100 tablet,720810,pramipexole,0.18,8576,milligram,NA,NA,NA,NA,NA,NA
-16541611000001106,Madopar 100mg/25mg dispersible tablets (Mawdsley-Brooks &amp; Company Ltd) 30 tablet,19016463,benserazide,25,8576,milligram,NA,NA,NA,NA,NA,NA
-16541611000001106,Madopar 100mg/25mg dispersible tablets (Mawdsley-Brooks &amp; Company Ltd) 30 tablet,789578,levodopa,100,8576,milligram,NA,NA,NA,NA,NA,NA
-17073311000001103,Nature's Best Glucosamine 500mg/5ml liquid (Nature's Best Health Products Ltd) 1000 ml,1360332,glucosamine,NA,NA,NA,100000,8576,milligram,1000,8587,milliliter
-17574911000001102,Lyrica 200mg capsules (Necessity Supplies Ltd) 84 capsule,734354,pregabalin,200,8576,milligram,NA,NA,NA,NA,NA,NA
-18189511000001100,Hydrea 500mg capsules (Mawdsley-Brooks &amp; Company Ltd) 100 capsule,1377141,hydroxyurea,500,8576,milligram,NA,NA,NA,NA,NA,NA
-19353611000001104,Carboplatin 450mg/45ml concentrate for solution for infusion vials (Sun Pharmaceutical Industries Europe B.V.) 1 vial,1344905,carboplatin,NA,NA,NA,450,8576,milligram,45,8587,milliliter
-19534311000001109,Letrozole 2.5mg tablets (Zentiva Pharma UK Ltd) 14 tablet 2 x 7 tablets,1315946,letrozole,2.5,8576,milligram,NA,NA,NA,NA,NA,NA
-21545711000001102,Adrenaline (base) 0.1% eye drops preservative free (Special Order) 10 ml,1343916,epinephrine,NA,NA,NA,10,8576,milligram,10,8587,milliliter
-21842311000001106,Paroxetine 30mg tablets (Waymade Healthcare Plc) 30 tablet,722031,paroxetine,30,8576,milligram,NA,NA,NA,NA,NA,NA
-24438911000001108,Naltrexone 5mg/5ml oral suspension (Drug Tariff Special Order) 100 ml,1714319,naltrexone,NA,NA,NA,100,8576,milligram,100,8587,milliliter
-27126611000001107,Flucloxacillin 250mg/5ml oral solution sugar free (Alliance Healthcare (Distribution) Ltd) 100 ml,19054936,floxacillin,NA,NA,NA,5000,8576,milligram,100,8587,milliliter
-28006011000001109,Sastravi 175mg/43.75mg/200mg tablets (Actavis UK Ltd) 100 tablet,782211,entacapone,200,8576,milligram,NA,NA,NA,NA,NA,NA
-28006011000001109,Sastravi 175mg/43.75mg/200mg tablets (Actavis UK Ltd) 100 tablet,789578,levodopa,175,8576,milligram,NA,NA,NA,NA,NA,NA
-28006011000001109,Sastravi 175mg/43.75mg/200mg tablets (Actavis UK Ltd) 100 tablet,740560,carbidopa,43.8,8576,milligram,NA,NA,NA,NA,NA,NA
-28624511000001108,Aripiprazole 5mg tablets (Teva UK Ltd) 28 tablet 2 x 14 tablets,757688,aripiprazole,5,8576,milligram,NA,NA,NA,NA,NA,NA
-28984911000001107,Ibuprofen 400mg tablets (Crescent Pharma Ltd) 84 tablet 6 x 14 tablets,1177480,ibuprofen,400,8576,milligram,NA,NA,NA,NA,NA,NA
-29927811000001101,Mupirocin 2% ointment (Sigma Pharmaceuticals Plc) 15 gram,951511,mupirocin,NA,NA,NA,300,8576,milligram,15000,8576,milligram
-30884811000001106,Rivastigmine 6mg capsules (Mawdsley-Brooks &amp; Company Ltd) 28 capsule,733523,rivastigmine,6,8576,milligram,NA,NA,NA,NA,NA,NA
-4319411000001107,Coal tar solution (Alliance Healthcare (Distribution) Ltd) 500 ml,1000995,coal tar,NA,NA,NA,100000,8576,milligram,500,8587,milliliter
-4417311000001103,Atracurium besilate 250mg/25ml solution for injection vials (A A H Pharmaceuticals Ltd) 1 vial,19014341,atracurium,NA,NA,NA,250,8576,milligram,25,8587,milliliter
-4767611000001102,Protirelin 200micrograms/2ml solution for injection ampoules (Alliance Healthcare (Distribution) Ltd) 10 ampoule,19001701,thyrotropin-releasing hormone,NA,NA,NA,0.2,8576,milligram,2,8587,milliliter
-8434011000001103,Diazoxide 25mg/5ml oral solution (Special Order) 1 ml,1523280,diazoxide,NA,NA,NA,5,8576,milligram,1,8587,milliliter
-8555811000001101,Ketamine 5mg/5ml oral solution (Special Order) 1 ml,785649,ketamine,NA,NA,NA,1,8576,milligram,1,8587,milliliter
-11357911000001105,Valupak Glucosamine 400mg / Chondroitin 100mg tablets (BR Pharmaceuticals Ltd) 90 tablet,1395573,chondroitin sulfates,500,8576,milligram,NA,NA,NA,NA,NA,NA
-11357911000001105,Valupak Glucosamine 400mg / Chondroitin 100mg tablets (BR Pharmaceuticals Ltd) 90 tablet,1360332,glucosamine,500,8576,milligram,NA,NA,NA,NA,NA,NA
-12212511000001104,Azathioprine 45mg/5ml oral suspension (Special Order) 1 ml,19014878,azathioprine,NA,NA,NA,9,8576,milligram,1,8587,milliliter
-12248611000001107,Calcium carbonate 100mg/5ml oral suspension (Special Order) 1 ml,19035704,calcium carbonate,NA,NA,NA,20,8576,milligram,1,8587,milliliter
-12880911000001103,Salbutamol 5mg/2.5ml nebuliser liquid unit dose vials (Kent Pharma (UK) Ltd) 20 unit dose,1154343,albuterol,NA,NA,NA,5,8576,milligram,2.5,8587,milliliter
-12980311000001105,Mirtazapine 750micrograms/5ml oral suspension (Special Order) 1 ml,725131,mirtazapine,NA,NA,NA,0.15,8576,milligram,1,8587,milliliter
-13103011000001107,Cardicor 1.25mg tablets (Dowelhurst Ltd) 28 tablet,1338005,bisoprolol,1.25,8576,milligram,NA,NA,NA,NA,NA,NA
-13869011000001103,Ebixa 10mg tablets (DE Pharmaceuticals) 28 tablet,701322,memantine,10,8576,milligram,NA,NA,NA,NA,NA,NA
-13928411000001103,Lyrica 50mg capsules (DE Pharmaceuticals) 84 capsule,734354,pregabalin,50,8576,milligram,NA,NA,NA,NA,NA,NA
-15059811000001108,Aciclovir 200mg/5ml oral suspension sugar free (Sigma Pharmaceuticals Plc) 125 ml,1703687,acyclovir,NA,NA,NA,5000,8576,milligram,125,8587,milliliter
-15254511000001102,Famciclovir 250mg tablets (Alliance Healthcare (Distribution) Ltd) 56 tablet 8 x 7 tablets,1703603,famciclovir,250,8576,milligram,NA,NA,NA,NA,NA,NA
-16230111000001101,Pulmicort 100 Turbohaler (Lexon (UK) Ltd) 200 dose,939259,budesonide,NA,NA,NA,20,8576,milligram,200,45744809,Actuation
-16457711000001102,Casodex 50mg tablets (Mawdsley-Brooks &amp; Company Ltd) 30 tablet,1344381,bicalutamide,50,8576,milligram,NA,NA,NA,NA,NA,NA
-16534811000001108,Lamictal 50mg tablets (Mawdsley-Brooks &amp; Company Ltd) 56 tablet,705103,lamotrigine,50,8576,milligram,NA,NA,NA,NA,NA,NA
-17066611000001109,Multaq 400mg tablets (Sanofi) 60 tablet 3 x 20 tablets,40163615,dronedarone,400,8576,milligram,NA,NA,NA,NA,NA,NA
-17624511000001102,Priadel 400mg modified-release tablets (Necessity Supplies Ltd) 100 tablet,751246,lithium carbonate,400,8576,milligram,NA,NA,NA,NA,NA,NA
-19998411000001106,Sodium thiosulfate 5g/10ml solution for injection ampoules (Special Order) 5 ampoule,45775550,thiosulfate,NA,NA,NA,5000,8576,milligram,10,8587,milliliter
-20134511000001107,Naratriptan 2.5mg tablets (Teva UK Ltd) 12 tablet 2 x 6 tablets,1118117,naratriptan,2.5,8576,milligram,NA,NA,NA,NA,NA,NA
-21560011000001103,Morphine hydrochloride 5mg/5ml solution for injection ampoules (Special Order) 1 ampoule,1110410,morphine,NA,NA,NA,5,8576,milligram,5,8587,milliliter
-21929011000001106,Nicorette Freshmint 2mg medicated chewing gum (McNeil Products Ltd) 25 piece,718583,nicotine,2,8576,milligram,NA,NA,NA,NA,NA,NA
-22067811000001107,Temazepam 10mg tablets (Norchem Ltd) 28 tablet,836715,temazepam,10,8576,milligram,NA,NA,NA,NA,NA,NA
-23484011000001106,Enalapril 10mg tablets (Accord-UK Ltd) 28 tablet 2 x 14 tablets,1341927,enalapril,10,8576,milligram,NA,NA,NA,NA,NA,NA
-28023911000001109,Anatera 500mg/5ml solution for injection vials (Alcon Eye Care UK Ltd) 12 vial,996625,fluorescein,NA,NA,NA,500,8576,milligram,5,8587,milliliter
-29926411000001100,Mometasone 0.1% ointment (Sigma Pharmaceuticals Plc) 100 gram,905233,mometasone,NA,NA,NA,100,8576,milligram,100000,8576,milligram
-30212811000001108,Ibuprofen 200mg tablets (Mawdsley-Brooks &amp; Company Ltd) 84 tablet,1177480,ibuprofen,200,8576,milligram,NA,NA,NA,NA,NA,NA
-30802211000001100,Lithium carbonate 250mg tablets (Alliance Healthcare (Distribution) Ltd) 100 tablet,751246,lithium carbonate,250,8576,milligram,NA,NA,NA,NA,NA,NA
-1415411000001105,Zopiclone 3.75mg tablets (Viatris UK Healthcare Ltd) 28 tablet 2 x 14 tablets,19044883,zopiclone,3.75,8576,milligram,NA,NA,NA,NA,NA,NA
-1453911000001108,Flamrase 25 EC tablets (Teva UK Ltd) 28 tablet 2 x 14 tablets,1124300,diclofenac,25,8576,milligram,NA,NA,NA,NA,NA,NA
-1461611000001106,Ibuprofen 400mg tablets (Alliance Healthcare (Distribution) Ltd) 250 tablet,1177480,ibuprofen,400,8576,milligram,NA,NA,NA,NA,NA,NA
-2010811000001106,Trihexyphenidyl 5mg tablets (Genus Pharmaceuticals Holdings Ltd) 84 tablet,705178,trihexyphenidyl,5,8576,milligram,NA,NA,NA,NA,NA,NA
-2933011000001108,Hydrocortisone 2.5% ointment (Kent Pharma (UK) Ltd) 15 gram,975125,hydrocortisone,NA,NA,NA,375,8576,milligram,15000,8576,milligram
-4550211000001105,Testoderm 6mg/24hours patches (Ferring Pharmaceuticals Ltd) 30 patch,1636780,testosterone,NA,NA,NA,6,8576,milligram,24,8505,hour
-4627811000001103,Flolan 1.5mg powder and solvent (pH10.5) for solution for infusion vials (GlaxoSmithKline UK Ltd) 1 vial,1354118,epoprostenol,1.5,8576,milligram,NA,NA,NA,NA,NA,NA
-5356811000001102,Detrusitol 2mg tablets (Waymade Healthcare Plc) 56 tablet,913782,tolterodine,2,8576,milligram,NA,NA,NA,NA,NA,NA
-5358111000001108,Didronel 200mg tablets (Waymade Healthcare Plc) 60 tablet,1552929,etidronate,200,8576,milligram,NA,NA,NA,NA,NA,NA
-5992811000001100,Cimetidine 200mg/5ml oral solution sugar free (A A H Pharmaceuticals Ltd) 300 ml,997276,cimetidine,NA,NA,NA,12000,8576,milligram,300,8587,milliliter
-7552011000001106,Co-codaprin 8mg/400mg dispersible tablets sugar free (Actavis UK Ltd) 100 tablet,1112807,aspirin,400,8576,milligram,NA,NA,NA,NA,NA,NA
-7552011000001106,Co-codaprin 8mg/400mg dispersible tablets sugar free (Actavis UK Ltd) 100 tablet,1201620,codeine,8,8576,milligram,NA,NA,NA,NA,NA,NA
-7986111000001109,Mirtazapine 30mg tablets (Accord-UK Ltd) 28 tablet 2 x 14 tablets,725131,mirtazapine,30,8576,milligram,NA,NA,NA,NA,NA,NA
-8573611000001102,Levothyroxine sodium 200micrograms/5ml oral solution (Special Order) 1 ml,1501700,levothyroxine,NA,NA,NA,0.04,8576,milligram,1,8587,milliliter
-8966611000001109,Folic acid 400microgram tablets (Sovereign Medical Ltd) 90 tablet,19111620,folic acid,0.4,8576,milligram,NA,NA,NA,NA,NA,NA
-9329611000001102,Lamotrigine 50mg tablets (Kent Pharma (UK) Ltd) 56 tablet 4 x 14 tablets,705103,lamotrigine,50,8576,milligram,NA,NA,NA,NA,NA,NA
-10205311000001105,Lamotrigine 50mg dispersible tablets sugar free (Dexcel-Pharma Ltd) 56 tablet 4 x 14 tablets,705103,lamotrigine,50,8576,milligram,NA,NA,NA,NA,NA,NA
-10460411000001107,Zyprexa 15mg tablets (Dowelhurst Ltd) 28 tablet,785788,olanzapine,15,8576,milligram,NA,NA,NA,NA,NA,NA
-10982011000001100,Largactil 50mg tablets (Waymade Healthcare Plc) 56 tablet,794852,chlorpromazine,50,8576,milligram,NA,NA,NA,NA,NA,NA
-11599511000001101,Metformin 500mg/5ml oral solution sugar free (Rosemont Pharmaceuticals Ltd) 150 ml,1503297,metformin,NA,NA,NA,15000,8576,milligram,150,8587,milliliter
-11639611000001103,Alfacalcidol 1micrograms/5ml oral solution (Special Order) 1 ml,19014202,alfacalcidol,NA,NA,NA,2e-4,8576,milligram,1,8587,milliliter
-12150211000001108,Phenobarbital sodium 100mg/5ml oral solution (Special Order) 1 ml,734275,phenobarbital,NA,NA,NA,20,8576,milligram,1,8587,milliliter
-12965911000001100,Zinc sulfate 200mg/5ml oral solution (Special Order) 1 ml,19044522,zinc sulfate,NA,NA,NA,40,8576,milligram,1,8587,milliliter
-13221011000001102,Zonegran 25mg capsules (Dowelhurst Ltd) 14 capsule,744798,zonisamide,25,8576,milligram,NA,NA,NA,NA,NA,NA
-13858411000001109,Crestor 20mg tablets (DE Pharmaceuticals) 28 tablet,1510813,rosuvastatin,20,8576,milligram,NA,NA,NA,NA,NA,NA
-13885611000001109,Simvastatin 20mg/5ml oral solution (Special Order) 1 ml,1539403,simvastatin,NA,NA,NA,4,8576,milligram,1,8587,milliliter
-14761211000001108,Voltarol Retard 100mg tablets (Sigma Pharmaceuticals Plc) 30 tablet,1124300,diclofenac,100,8576,milligram,NA,NA,NA,NA,NA,NA
-15629311000001105,Dexamethasone 2mg tablets (Teva UK Ltd) 500 tablet,1518254,dexamethasone,2,8576,milligram,NA,NA,NA,NA,NA,NA
-17023511000001108,"Epsom Salts (Bell,Sons &amp; Co (Druggists) Ltd) 200 gram",19093848,magnesium sulfate,200000,8576,milligram,NA,NA,NA,NA,NA,NA
-17199211000001109,Flutamide 250mg tablets (Sovereign Medical Ltd) 84 tablet 4 x 21 tablets,1356461,flutamide,250,8576,milligram,NA,NA,NA,NA,NA,NA
-17518511000001109,Neurontin 100mg capsules (Mawdsley-Brooks &amp; Company Ltd) 100 capsule,797399,gabapentin,100,8576,milligram,NA,NA,NA,NA,NA,NA
-17991411000001105,Levothyroxine sodium 114microgram / Liothyronine 27microgram tablets (Special Order) 1 tablet,1505346,liothyronine,0.027,8576,milligram,NA,NA,NA,NA,NA,NA
-17991411000001105,Levothyroxine sodium 114microgram / Liothyronine 27microgram tablets (Special Order) 1 tablet,1501700,levothyroxine,0.114,8576,milligram,NA,NA,NA,NA,NA,NA
-19180311000001100,Remifentanil 1mg powder for concentrate for solution for injection vials (Teva UK Ltd) 5 vial,19016749,remifentanil,1,8576,milligram,NA,NA,NA,NA,NA,NA
-21387511000001105,Levothyroxine sodium 50micrograms/5ml oral suspension (Special Order) 100 ml,1501700,levothyroxine,NA,NA,NA,1,8576,milligram,100,8587,milliliter
-21841711000001103,Chlorpromazine 25mg tablets (Waymade Healthcare Plc) 28 tablet,794852,chlorpromazine,25,8576,milligram,NA,NA,NA,NA,NA,NA
-22680811000001101,Paracetamol 120mg/5ml oral suspension paediatric (A A H Pharmaceuticals Ltd) 100 ml,1125315,acetaminophen,NA,NA,NA,2400,8576,milligram,100,8587,milliliter
-23261411000001100,Paracetamol 500mg caplets (AM Distributions (Yorkshire) Ltd) 100 tablet 10 x 10 tablets,1125315,acetaminophen,500,8576,milligram,NA,NA,NA,NA,NA,NA
-24433511000001105,Dantrolene 100mg/5ml oral suspension (Drug Tariff Special Order) 100 ml,711714,dantrolene,NA,NA,NA,2000,8576,milligram,100,8587,milliliter
-26854511000001109,Nifedipine 20mg modified-release tablets (Ennogen Healthcare Ltd) 56 tablet,1318853,nifedipine,20,8576,milligram,NA,NA,NA,NA,NA,NA
-1331411000001105,Atenolol 50mg tablets (Sandoz Ltd) 28 tablet 2 x 14 tablets,1314002,atenolol,50,8576,milligram,NA,NA,NA,NA,NA,NA
-1333311000001102,Verapamil 120mg tablets (Teva UK Ltd) 28 tablet 2 x 14 tablets,1307863,verapamil,120,8576,milligram,NA,NA,NA,NA,NA,NA
-1341011000001100,Bisoprolol 5mg tablets (Sterwin Medicines) 28 tablet 2 x 14 tablets,1338005,bisoprolol,5,8576,milligram,NA,NA,NA,NA,NA,NA
-1399711000001109,Chloramphenicol 1% eye ointment (Kent Pharma (UK) Ltd) 4 gram,990069,chloramphenicol,NA,NA,NA,40,8576,milligram,4000,8576,milligram
-2461211000001105,Calamine lotion (Thornton &amp; Ross Ltd) 100 ml,961145,glycerin,NA,NA,NA,5000,8576,milligram,100,8587,milliliter
-2461211000001105,Calamine lotion (Thornton &amp; Ross Ltd) 100 ml,977968,sodium citrate,NA,NA,NA,500,8576,milligram,100,8587,milliliter
-2461211000001105,Calamine lotion (Thornton &amp; Ross Ltd) 100 ml,923540,phenol,NA,NA,NA,500,8576,milligram,100,8587,milliliter
-2461211000001105,Calamine lotion (Thornton &amp; Ross Ltd) 100 ml,911064,zinc oxide,NA,NA,NA,5000,8576,milligram,100,8587,milliliter
-2461211000001105,Calamine lotion (Thornton &amp; Ross Ltd) 100 ml,902616,calamine,NA,NA,NA,14500,8576,milligram,100,8587,milliliter
-2461211000001105,Calamine lotion (Thornton &amp; Ross Ltd) 100 ml,19016467,bentonite,NA,NA,NA,3000,8576,milligram,100,8587,milliliter
-3682011000001104,Sodium Amytal 200mg capsules (Special Order) 100 capsule,712757,amobarbital,200,8576,milligram,NA,NA,NA,NA,NA,NA
-4647611000001104,Robitussin Dry Cough 7.5mg/5ml oral solution sugar free (Haleon UK Trading Ltd) 100 ml,1119510,dextromethorphan,NA,NA,NA,150,8576,milligram,100,8587,milliliter
-4874611000001104,Glucose 50% solution for infusion 20ml ampoules (Martindale Pharmaceuticals Ltd) 10 ampoule,1560524,glucose,NA,NA,NA,10000,8576,milligram,20,8587,milliliter
-4955011000001102,Fluorouracil 1g/20ml solution for injection vials (medac UK) 1 vial,955632,fluorouracil,NA,NA,NA,1000,8576,milligram,20,8587,milliliter
-5024311000001102,Steriflex No.27 glucose 5% / lidocaine 2g/500ml (0.4%) infusion 500ml bags (Fresenius Kabi Ltd) 1 bag,1560524,glucose,NA,NA,NA,25000,8576,milligram,500,8587,milliliter
-5024311000001102,Steriflex No.27 glucose 5% / lidocaine 2g/500ml (0.4%) infusion 500ml bags (Fresenius Kabi Ltd) 1 bag,989878,lidocaine,NA,NA,NA,2000,8576,milligram,500,8587,milliliter
-5194711000001100,Podophyllum resin powder (Alliance Healthcare (Distribution) Ltd) 25 gram,947651,podophyllin,25000,8576,milligram,NA,NA,NA,NA,NA,NA
-5448811000001109,Glimepiride 1mg tablets (Dowelhurst Ltd) 30 tablet,1597756,glimepiride,1,8576,milligram,NA,NA,NA,NA,NA,NA
-5455311000001107,Celiprolol 200mg tablets (Dowelhurst Ltd) 60 tablet,19049145,celiprolol,200,8576,milligram,NA,NA,NA,NA,NA,NA
-8007511000001101,Jackson's Vapour Rub (Herbal Concepts Ltd) 50 gram,909440,methyl salicylate,NA,NA,NA,2500,8576,milligram,50000,8576,milligram
-8007511000001101,Jackson's Vapour Rub (Herbal Concepts Ltd) 50 gram,43013824,terpineol,NA,NA,NA,1250,8576,milligram,50000,8576,milligram
-8007511000001101,Jackson's Vapour Rub (Herbal Concepts Ltd) 50 gram,901656,menthol,NA,NA,NA,1300,8576,milligram,50000,8576,milligram
-8007511000001101,Jackson's Vapour Rub (Herbal Concepts Ltd) 50 gram,938205,camphor,NA,NA,NA,1250,8576,milligram,50000,8576,milligram
-8007511000001101,Jackson's Vapour Rub (Herbal Concepts Ltd) 50 gram,1180412,Eucalyptus oil,NA,NA,NA,2500,8576,milligram,50000,8576,milligram
-8239011000001101,Amisulpride 25mg/5ml oral suspension (Special Order) 1 ml,19057607,amisulpride,NA,NA,NA,5,8576,milligram,1,8587,milliliter
-8328511000001109,Carbimazole 10mg/5ml oral solution (Special Order) 1 ml,19040606,carbimazole,NA,NA,NA,2,8576,milligram,1,8587,milliliter
-8617911000001100,Metformin 850mg/5ml oral solution (Special Order) 1 ml,1503297,metformin,NA,NA,NA,170,8576,milligram,1,8587,milliliter
-10437811000001101,Indapamide 2.5mg tablets (Niche Generics Ltd) 28 tablet 2 x 14 tablets,978555,indapamide,2.5,8576,milligram,NA,NA,NA,NA,NA,NA
-10858611000001108,Fluorets 1mg ophthalmic strips (Bausch &amp; Lomb UK Ltd) 100 strip,996625,fluorescein,1,8576,milligram,NA,NA,NA,NA,NA,NA
-10908811000001109,Botulinum antitoxin 700mg powder for solution for injection vials (Special Order) 1 vial,35605976,botulinum neurotoxin G immune FAB2,481,8510,unit,NA,NA,NA,NA,NA,NA
-10908811000001109,Botulinum antitoxin 700mg powder for solution for injection vials (Special Order) 1 vial,35605974,botulinum neurotoxin F immune FAB2,1560,8510,unit,NA,NA,NA,NA,NA,NA
-10908811000001109,Botulinum antitoxin 700mg powder for solution for injection vials (Special Order) 1 vial,35605972,botulinum neurotoxin E immune FAB2,1640,8510,unit,NA,NA,NA,NA,NA,NA
-10908811000001109,Botulinum antitoxin 700mg powder for solution for injection vials (Special Order) 1 vial,35605970,botulinum neurotoxin D immune FAB2,495,8510,unit,NA,NA,NA,NA,NA,NA
-10908811000001109,Botulinum antitoxin 700mg powder for solution for injection vials (Special Order) 1 vial,35605968,botulinum neurotoxin C immune FAB2,1550,8510,unit,NA,NA,NA,NA,NA,NA
-10908811000001109,Botulinum antitoxin 700mg powder for solution for injection vials (Special Order) 1 vial,35605966,botulinum neurotoxin A immune FAB2,897,8510,unit,NA,NA,NA,NA,NA,NA
-10908811000001109,Botulinum antitoxin 700mg powder for solution for injection vials (Special Order) 1 vial,35605957,botulinum neurotoxin B immune FAB2,3530,8510,unit,NA,NA,NA,NA,NA,NA
-12793111000001109,Metformin 5mg/5ml oral solution (Special Order) 1 ml,1503297,metformin,NA,NA,NA,1,8576,milligram,1,8587,milliliter
-13166111000001104,Propranolol 20mg/5ml oral suspension (Special Order) 1 ml,1353766,propranolol,NA,NA,NA,4,8576,milligram,1,8587,milliliter
-13292911000001100,Thiamine 20mg/5ml oral solution (Special Order) 1 ml,19137312,thiamine,NA,NA,NA,4,8576,milligram,1,8587,milliliter
-14007111000001108,Topamax 25mg tablets (DE Pharmaceuticals) 60 tablet,742267,topiramate,25,8576,milligram,NA,NA,NA,NA,NA,NA
-14014111000001101,Trospium chloride 20mg tablets (DE Pharmaceuticals) 60 tablet,991825,trospium,20,8576,milligram,NA,NA,NA,NA,NA,NA
-14043111000001109,Adalat LA 20mg tablets (Sigma Pharmaceuticals Plc) 14 tablet,1318853,nifedipine,20,8576,milligram,NA,NA,NA,NA,NA,NA
-14233111000001101,Estradiol 2mg tablets (Sigma Pharmaceuticals Plc) 42 tablet,1548195,estradiol,2,8576,milligram,NA,NA,NA,NA,NA,NA
-14314311000001100,Didronel 200mg tablets (Sigma Pharmaceuticals Plc) 60 tablet,1552929,etidronate,200,8576,milligram,NA,NA,NA,NA,NA,NA
-14781511000001108,Minocycline 100mg modified-release capsules (Sandoz Ltd) 56 capsule 8 x 7 capsules,1708880,minocycline,100,8576,milligram,NA,NA,NA,NA,NA,NA
-15048711000001107,Vancomycin 1g powder for solution for infusion vials (Wockhardt UK Ltd) 1 vial,1707687,vancomycin,1000,8576,milligram,NA,NA,NA,NA,NA,NA
-15359811000001107,Spasmonal 60mg capsules (Waymade Healthcare Plc) 100 capsule,19030751,alverine,60,8576,milligram,NA,NA,NA,NA,NA,NA
-15422311000001104,Diamorphine 5mg powder for solution for injection ampoules (Accord-UK Ltd) 5 ampoule 5 ampoules,19022417,heroin,5,8576,milligram,NA,NA,NA,NA,NA,NA
-15446411000001105,Skinsan 1% skin cleanser (Ecolab Healthcare Division) 500 ml,1704758,triclosan,NA,NA,NA,5000,8576,milligram,500,8587,milliliter
-16086011000001104,Topiramate 100mg tablets (Actavis UK Ltd) 60 tablet,742267,topiramate,100,8576,milligram,NA,NA,NA,NA,NA,NA
-16253611000001104,Abilify 15mg tablets (Mawdsley-Brooks &amp; Company Ltd) 28 tablet,757688,aripiprazole,15,8576,milligram,NA,NA,NA,NA,NA,NA
-16457311000001101,Carteolol 1% eye drops (Mawdsley-Brooks &amp; Company Ltd) 5 ml,950370,carteolol,NA,NA,NA,50,8576,milligram,5,8587,milliliter
-17923511000001104,Hydrocortisone 1% ointment (Phoenix Healthcare Distribution Ltd) 15 gram,975125,hydrocortisone,NA,NA,NA,150,8576,milligram,15000,8576,milligram
-18268911000001104,Intrinsa 300micrograms/24hours transdermal patches (Necessity Supplies Ltd) 8 patch,1636780,testosterone,NA,NA,NA,0.3,8576,milligram,24,8505,hour
-19240411000001101,Piperacillin 4g / Tazobactam 500mg powder for solution for injection vials (A A H Pharmaceuticals Ltd) 10 vial,1741122,tazobactam,500,8576,milligram,NA,NA,NA,NA,NA,NA
-19240411000001101,Piperacillin 4g / Tazobactam 500mg powder for solution for injection vials (A A H Pharmaceuticals Ltd) 10 vial,1746114,piperacillin,4000,8576,milligram,NA,NA,NA,NA,NA,NA
-19426411000001103,Iscador M c Hg 100nanograms/1ml solution for injection ampoules (Weleda (UK) Ltd) 7 ampoule,1330974,Viscum album preparation,NA,NA,NA,1e-4,8576,milligram,1,8587,milliliter
-21381011000001107,Glycopyrronium bromide 0.05% solution (Special Order) 600 ml,45775571,glycopyrronium,NA,NA,NA,300,8576,milligram,600,8587,milliliter
-21932711000001104,Dorzolamide 20mg/ml / Timolol 5mg/ml eye drops (Waymade Healthcare Plc) 5 ml,981709,dorzolamide,NA,NA,NA,100,8576,milligram,5,8587,milliliter
-21932711000001104,Dorzolamide 20mg/ml / Timolol 5mg/ml eye drops (Waymade Healthcare Plc) 5 ml,902427,timolol,NA,NA,NA,25,8576,milligram,5,8587,milliliter
-24656511000001100,Zoledronic acid 5mg/100ml solution for infusion vials (Dr Reddy's Laboratories (UK) Ltd) 1 vial,1524674,zoledronic acid,NA,NA,NA,5,8576,milligram,100,8587,milliliter
-29799111000001104,"Colecalciferol 1,000unit capsules (Sigma Pharmaceuticals Plc) 30 capsule",19095164,cholecalciferol,1000,8510,unit,NA,NA,NA,NA,NA,NA
-30836511000001107,Dipeptiven 10g/50ml concentrate for solution for infusion bottles (Fresenius Kabi Ltd) 10 bottle,42904285,alanylglutamine,NA,NA,NA,10000,8576,milligram,50,8587,milliliter
-30844411000001101,Paracetamol 500mg capsules (Mawdsley-Brooks &amp; Company Ltd) 32 capsule,1125315,acetaminophen,500,8576,milligram,NA,NA,NA,NA,NA,NA
-38798811000001100,Atomoxetine 10mg capsules (Medihealth (Northern) Ltd) 28 capsule,742185,atomoxetine,10,8576,milligram,NA,NA,NA,NA,NA,NA
-38876811000001105,Doxepin 25mg capsules (Medihealth (Northern) Ltd) 28 capsule,738156,doxepin,25,8576,milligram,NA,NA,NA,NA,NA,NA
-38877911000001102,Duloxetine 30mg gastro-resistant capsules (Medihealth (Northern) Ltd) 28 capsule,715259,duloxetine,30,8576,milligram,NA,NA,NA,NA,NA,NA
-39073011000001106,Oxycodone 20mg/2ml solution for injection ampoules (Medihealth (Northern) Ltd) 5 ampoule,1124957,oxycodone,NA,NA,NA,20,8576,milligram,2,8587,milliliter
-39081711000001103,Sumatriptan 3mg/0.5ml solution for injection pre-filled pens (Alliance Healthcare (Distribution) Ltd) 2 pre-filled disposable injection,1140643,sumatriptan,NA,NA,NA,3,8576,milligram,0.5,8587,milliliter
-39319811000001105,Melatonin 3mg capsules (A A H Pharmaceuticals Ltd) 30 capsule 3 x 10 capsules,1301152,melatonin,3,8576,milligram,NA,NA,NA,NA,NA,NA
-39250211000001100,Pregabalin 25mg capsules (Bristol Laboratories Ltd) 56 capsule 4 x 14 capsules,734354,pregabalin,25,8576,milligram,NA,NA,NA,NA,NA,NA
-39153911000001103,Quetiapine 150mg tablets (Aristo Pharma Ltd) 60 tablet 6 x 10 tablets,766814,quetiapine,150,8576,milligram,NA,NA,NA,NA,NA,NA
-39215711000001105,Ranitidine 300mg tablets (Medihealth (Northern) Ltd) 30 tablet,961047,ranitidine,300,8576,milligram,NA,NA,NA,NA,NA,NA
-38290011000001100,Entyvio 108mg/0.68ml solution for injection pre-filled pens (Takeda UK Ltd) 2 pre-filled disposable injection,45774639,vedolizumab,NA,NA,NA,108,8576,milligram,0.68,8587,milliliter
-37061311000001105,Dorzolamide 20mg/ml / Timolol 5mg/ml eye drops 0.2ml unit dose preservative free (Mawdsley-Brooks &amp; Company Ltd) 60 unit dose 12 x 5 x 0.2ml unit doses,902427,timolol,NA,NA,NA,1,8576,milligram,0.2,8587,milliliter
-37061311000001105,Dorzolamide 20mg/ml / Timolol 5mg/ml eye drops 0.2ml unit dose preservative free (Mawdsley-Brooks &amp; Company Ltd) 60 unit dose 12 x 5 x 0.2ml unit doses,981709,dorzolamide,NA,NA,NA,4,8576,milligram,0.2,8587,milliliter
-38608411000001107,Aripiprazole 5mg tablets (Crescent Pharma Ltd) 28 tablet 2 x 14 tablets,757688,aripiprazole,5,8576,milligram,NA,NA,NA,NA,NA,NA
-38077711000001100,Atenolol 50mg tablets (Accord-UK Ltd) 28 tablet 2 x 14 tablets,1314002,atenolol,50,8576,milligram,NA,NA,NA,NA,NA,NA
-37255311000001109,Atomoxetine 80mg capsules (Zentiva Pharma UK Ltd) 28 capsule 4 x 7 capsules,742185,atomoxetine,80,8576,milligram,NA,NA,NA,NA,NA,NA
-37741211000001109,Dermovate 0.05% cream (CST Pharma Ltd) 100 gram,998415,clobetasol,NA,NA,NA,50,8576,milligram,100000,8576,milligram
-37742411000001103,Dexafree 1mg/1ml eye drops 0.4ml unit dose (CST Pharma Ltd) 30 unit dose,1518254,dexamethasone,NA,NA,NA,0.8,8576,milligram,0.4,8587,milliliter
-37067511000001105,Fenofibrate micronised 200mg capsules (Mawdsley-Brooks &amp; Company Ltd) 28 capsule,1551803,fenofibrate,200,8576,milligram,NA,NA,NA,NA,NA,NA
-36802411000001107,Fycompa 4mg tablets (Abacus Medicine Ltd) 28 tablet,42904177,perampanel,4,8576,milligram,NA,NA,NA,NA,NA,NA
-37525311000001101,Januvia 25mg tablets (Mawdsley-Brooks &amp; Company Ltd) 28 tablet,1580747,sitagliptin,25,8576,milligram,NA,NA,NA,NA,NA,NA
-37515911000001106,Latuda 18.5mg tablets (CST Pharma Ltd) 28 tablet,40230761,lurasidone,18.5,8576,milligram,NA,NA,NA,NA,NA,NA
-37741811000001105,Lercanidipine 10mg tablets (CST Pharma Ltd) 28 tablet,19015802,lercanidipine,10,8576,milligram,NA,NA,NA,NA,NA,NA
-37117611000001100,Levothyroxine sodium 100micrograms/5ml oral solution sugar free (Mawdsley-Brooks &amp; Company Ltd) 100 ml,1501700,levothyroxine,NA,NA,NA,2,8576,milligram,100,8587,milliliter
-38147911000001107,Lyrinel XL 10mg tablets (DE Pharmaceuticals) 30 tablet,918906,oxybutynin,10,8576,milligram,NA,NA,NA,NA,NA,NA
-37803311000001106,Melatonin 5mg/5ml oral suspension alcohol free (Drug Tariff Special Order) 100 ml,1301152,melatonin,NA,NA,NA,100,8576,milligram,100,8587,milliliter
-38416611000001109,Noradrenaline (base) 10mg/10ml solution for infusion ampoules (Special Order) 1 ampoule,1321341,norepinephrine,NA,NA,NA,10,8576,milligram,10,8587,milliliter
-37875711000001102,Nortriptyline 25mg tablets (Alliance Healthcare (Distribution) Ltd) 84 tablet,721724,nortriptyline,25,8576,milligram,NA,NA,NA,NA,NA,NA
-37694911000001103,NovoMix 30 FlexPen 100units/ml suspension for injection 3ml pre-filled pens (Ethigen Ltd) 5 pre-filled disposable injection,1567198,"insulin aspart, human",NA,NA,NA,90,8510,unit,3,8587,milliliter
-37694911000001103,NovoMix 30 FlexPen 100units/ml suspension for injection 3ml pre-filled pens (Ethigen Ltd) 5 pre-filled disposable injection,1531601,"insulin aspart protamine, human",NA,NA,NA,210,8510,unit,3,8587,milliliter
-37214411000001105,Oftaox 0.25% eye drops (Kestrel Ophthalmics Ltd) 8 ml,787787,hyaluronate,NA,NA,NA,19.2,8576,milligram,8,8587,milliliter
-37601411000001107,Ozalin 2mg/ml oral solution 5ml unit dose ampoules (Primex Pharmaceuticals Oy) 10 ampoule,708298,midazolam,NA,NA,NA,10,8576,milligram,5,8587,milliliter
-37848411000001104,"Retinol 4,500unit / Colecalciferol 450unit capsules (Tor Generics Ltd) 84 capsule",19009540,vitamin E,4500,8510,unit,NA,NA,NA,NA,NA,NA
-37848411000001104,"Retinol 4,500unit / Colecalciferol 450unit capsules (Tor Generics Ltd) 84 capsule",19095164,cholecalciferol,450,8510,unit,NA,NA,NA,NA,NA,NA
-38011011000001104,Solifenacin 5mg tablets (Sun Pharma UK Ltd) 30 tablet 3 x 10 tablets,916005,solifenacin,5,8576,milligram,NA,NA,NA,NA,NA,NA
-37982311000001109,Syonell 500mg gastro-resistant tablets (Lupin Healthcare (UK) Ltd) 30 tablet 5 x 6 tablets,745466,valproate,500,8576,milligram,NA,NA,NA,NA,NA,NA
-37649911000001106,Talzenna 0.25mg capsules (Pfizer Ltd) 30 capsule,35201068,talazoparib,0.25,8576,milligram,NA,NA,NA,NA,NA,NA
-37827911000001109,Tramadol 37.5mg / Paracetamol 325mg tablets (DE Pharmaceuticals) 60 tablet,1125315,acetaminophen,325,8576,milligram,NA,NA,NA,NA,NA,NA
-37827911000001109,Tramadol 37.5mg / Paracetamol 325mg tablets (DE Pharmaceuticals) 60 tablet,1103314,tramadol,37.5,8576,milligram,NA,NA,NA,NA,NA,NA
-38172111000001106,Unguentum M cream (DE Pharmaceuticals) 500 gram,929128,propylene glycol,NA,NA,NA,150000,8576,milligram,500000,8576,milligram
-38336511000001107,Vancomycin 2g/540ml infusion bags (Special Order) 1 bag,1707687,vancomycin,NA,NA,NA,2000,8576,milligram,540,8587,milliliter
-37242011000001103,Vardenafil 5mg tablets (Zentiva Pharma UK Ltd) 8 tablet,1311276,vardenafil,5,8576,milligram,NA,NA,NA,NA,NA,NA
-36902611000001102,Versatis 700mg medicated plasters (Originalis B.V.) 30 plaster,989878,lidocaine,NA,NA,NA,50,8576,milligram,1000,8576,milligram
-37548311000001107,Zyprexa 5mg tablets (CST Pharma Ltd) 28 tablet,785788,olanzapine,5,8576,milligram,NA,NA,NA,NA,NA,NA
-35777311000001107,Fluticasone 0.05% cream (Alliance Healthcare (Distribution) Ltd) 30 gram,1149380,fluticasone,NA,NA,NA,15,8576,milligram,30000,8576,milligram
-35835911000001103,Liothyronine 50microgram tablets (Special Order) 1 tablet,1505346,liothyronine,0.05,8576,milligram,NA,NA,NA,NA,NA,NA
-36582311000001100,Perampanel 5mg/5ml oral suspension (Special Order) 1 ml,42904177,perampanel,NA,NA,NA,1,8576,milligram,1,8587,milliliter
-36440111000001104,Rabeprazole 20mg gastro-resistant tablets (Crescent Pharma Ltd) 28 tablet 2 x 14 tablets,911735,rabeprazole,20,8576,milligram,NA,NA,NA,NA,NA,NA
-35728511000001101,Tiger Balm White ointment (Omega Pharma Ltd) 30 gram,901656,menthol,NA,NA,NA,2400,8576,milligram,30000,8576,milligram
-35728511000001101,Tiger Balm White ointment (Omega Pharma Ltd) 30 gram,938205,camphor,NA,NA,NA,3300,8576,milligram,30000,8576,milligram
-35728511000001101,Tiger Balm White ointment (Omega Pharma Ltd) 30 gram,42900351,cajuput oil,NA,NA,NA,3900,8576,milligram,30000,8576,milligram
-35728511000001101,Tiger Balm White ointment (Omega Pharma Ltd) 30 gram,19023184,clove oil,NA,NA,NA,450,8576,milligram,30000,8576,milligram
-40932311000001108,Lenalidomide 25mg capsules (Accord-UK Ltd) 21 capsule 3 x 7 capsules,19026972,lenalidomide,25,8576,milligram,NA,NA,NA,NA,NA,NA
-41132011000001101,Atomoxetine 10mg capsules (Milpharm Ltd) 28 capsule 4 x 7 capsules,742185,atomoxetine,10,8576,milligram,NA,NA,NA,NA,NA,NA
-40131411000001109,Trastuzumab (Herceptin) 63mg/250ml in Sodium chloride 0.9% infusion bags (Special Order) 1 bag,1387104,trastuzumab,NA,NA,NA,63,8576,milligram,250,8587,milliliter
-40540911000001102,Pergoveris 450units/225units/0.72ml solution for injection pre-filled pens (Merck Serono Ltd) 1 pre-filled disposable injection,1543112,lutropin alfa,NA,NA,NA,225,8510,unit,0.72,8587,milliliter
-40540911000001102,Pergoveris 450units/225units/0.72ml solution for injection pre-filled pens (Merck Serono Ltd) 1 pre-filled disposable injection,1542948,follitropin alfa,NA,NA,NA,432,8510,unit,0.72,8587,milliliter
-40439011000001100,Calcipotriol 0.005% / Betamethasone dipropionate 0.05% gel (A A H Pharmaceuticals Ltd) 60 gram,920458,betamethasone,NA,NA,NA,30,8576,milligram,60000,8576,milligram
-40439011000001100,Calcipotriol 0.005% / Betamethasone dipropionate 0.05% gel (A A H Pharmaceuticals Ltd) 60 gram,908921,calcipotriene,NA,NA,NA,3,8576,milligram,60000,8576,milligram
-40603311000001109,Maviret 50mg/20mg granules sachets (AbbVie Ltd) 28 sachet,793844,pibrentasvir,20,8576,milligram,NA,NA,NA,NA,NA,NA
-40603311000001109,Maviret 50mg/20mg granules sachets (AbbVie Ltd) 28 sachet,793843,glecaprevir,50,8576,milligram,NA,NA,NA,NA,NA,NA
-40550311000001101,Glucose 5% infusion 250ml Freeflex bags (Fresenius Kabi Ltd) 1 bag,1560524,glucose,NA,NA,NA,12500,8576,milligram,250,8587,milliliter
-39893411000001108,Risperidone 250microgram tablets (Medihealth (Northern) Ltd) 20 tablet,735979,risperidone,0.25,8576,milligram,NA,NA,NA,NA,NA,NA
-40514211000001105,Keppra 100mg/ml oral solution (Pharmaram Ltd) 150 ml,711584,levetiracetam,NA,NA,NA,15000,8576,milligram,150,8587,milliliter
-41171611000001104,Ondansetron 4mg/2ml solution for injection ampoules (Milpharm Ltd) 5 ampoule,1000560,ondansetron,NA,NA,NA,4,8576,milligram,2,8587,milliliter
-34535011000001109,Zytram SR 150mg tablets (Qdem Pharmaceuticals Ltd) 60 tablet,1103314,tramadol,150,8576,milligram,NA,NA,NA,NA,NA,NA
-34741011000001107,Venlasov XL 75mg capsules (Sovereign Medical Ltd) 28 capsule 2 x 14 capsules,743670,venlafaxine,75,8576,milligram,NA,NA,NA,NA,NA,NA
-34807611000001102,Sulfinpyrazone 200mg tablets (Special Order) 1 tablet,1236493,sulfinpyrazone,200,8576,milligram,NA,NA,NA,NA,NA,NA
-34025911000001108,Shortec 20mg/2ml solution for injection ampoules (Qdem Pharmaceuticals Ltd) 5 ampoule,1124957,oxycodone,NA,NA,NA,20,8576,milligram,2,8587,milliliter
-35547811000001103,Sertraline 75mg/5ml oral suspension (Special Order) 1 ml,739138,sertraline,NA,NA,NA,15,8576,milligram,1,8587,milliliter
-35279411000001103,Sildenafil 50mg tablets (Bristol Laboratories Ltd) 8 tablet 2 x 4 tablets,1316262,sildenafil,50,8576,milligram,NA,NA,NA,NA,NA,NA
-34031511000001101,Ropilynz XL 2mg tablets (Lupin Healthcare (UK) Ltd) 28 tablet 2 x 14 tablets,713823,ropinirole,2,8576,milligram,NA,NA,NA,NA,NA,NA
-32895111000001106,Rasagiline 1mg tablets (Flynn Pharma Ltd) 28 tablet 2 x 14 tablets,715710,rasagiline,1,8576,milligram,NA,NA,NA,NA,NA,NA
-34621211000001106,Olumiant 2mg tablets (Eli Lilly and Company Ltd) 28 tablet 2 x 14 tablets,1510627,baricitinib,2,8576,milligram,NA,NA,NA,NA,NA,NA
-34196411000001107,Nortriptyline 50mg tablets (Alliance Healthcare (Distribution) Ltd) 30 tablet 3 x 10 tablets,721724,nortriptyline,50,8576,milligram,NA,NA,NA,NA,NA,NA
-35598011000001101,MagnEss Gly 97.2mg (4mmol) chewable tablets (Essential-Healthcare Ltd) 50 tablet,36879003,Magnesium glycerophosphate,97.2,8576,milligram,NA,NA,NA,NA,NA,NA
-33667911000001102,Magnesium citrate 150mg tablets (Special Order) 1 tablet,967861,magnesium citrate,150,8576,milligram,NA,NA,NA,NA,NA,NA
-35166111000001107,Losartan 50mg tablets (Milpharm Ltd) 28 tablet,1367500,losartan,50,8576,milligram,NA,NA,NA,NA,NA,NA
-32628911000001103,Liquid paraffin light 63.4% bath additive (J M McGill Ltd) 300 ml,978577,"mineral oil, light",NA,NA,NA,190000,8576,milligram,300,8587,milliliter
-35165111000001101,Linezolid 600mg tablets (Milpharm Ltd) 10 tablet,1736887,linezolid,600,8576,milligram,NA,NA,NA,NA,NA,NA
-33630311000001108,Leveraxo 80mg modified-release tablets (Viatris UK Healthcare Ltd) 56 tablet 4 x 14 tablets,1124957,oxycodone,80,8576,milligram,NA,NA,NA,NA,NA,NA
-34240511000001101,"InVita D3 5,600unit capsules (Consilient Health Ltd) 4 capsule",19095164,cholecalciferol,5750,8510,unit,NA,NA,NA,NA,NA,NA
-34650511000001101,Histamine phosphate 32mg/ml nebuliser liquid 5ml ampoules (Special Order) 10 ampoule,19069019,histamine,NA,NA,NA,160,8576,milligram,5,8587,milliliter
-32826211000001100,HealthAid Vitamin C 1500mg modified-release tablets (HealthAid Ltd) 60 tablet,19011773,ascorbic acid,1500,8576,milligram,NA,NA,NA,NA,NA,NA
-35721911000001104,Gabapentin 400mg capsules (Tillomed Laboratories Ltd) 100 capsule,797399,gabapentin,400,8576,milligram,NA,NA,NA,NA,NA,NA
-32745911000001101,Fluoxetine 10mg capsules (Medreich Plc) 30 capsule 3 x 10 capsules,755695,fluoxetine,10,8576,milligram,NA,NA,NA,NA,NA,NA
-34698311000001102,Dutasteride 500microgram capsules (Teva UK Ltd) 30 capsule 3 x 10 capsules,989482,dutasteride,0.5,8576,milligram,NA,NA,NA,NA,NA,NA
-34698711000001103,Emtricitabine 200mg / Tenofovir disoproxil 245mg tablets (A A H Pharmaceuticals Ltd) 30 tablet,1710281,tenofovir disoproxil,250,8576,milligram,NA,NA,NA,NA,NA,NA
-34698711000001103,Emtricitabine 200mg / Tenofovir disoproxil 245mg tablets (A A H Pharmaceuticals Ltd) 30 tablet,1703069,emtricitabine,200,8576,milligram,NA,NA,NA,NA,NA,NA
-33634111000001102,Clindamycin 150mg capsules (Accord-UK Ltd) 24 capsule,997881,clindamycin,150,8576,milligram,NA,NA,NA,NA,NA,NA
-35021611000001107,Boric acid 300mg vaginal capsules (Special Order) 56 capsule,929698,boric acid,300,8576,milligram,NA,NA,NA,NA,NA,NA
-33623211000001107,Cabometyx 40mg tablets (Ipsen Ltd) 30 tablet,43012292,cabozantinib,40,8576,milligram,NA,NA,NA,NA,NA,NA
-35479011000001106,Ascorb 100mg tablets (Essential-Healthcare Ltd) 28 tablet 2 x 14 tablets,19011773,ascorbic acid,100,8576,milligram,NA,NA,NA,NA,NA,NA
-34503011000001102,A-CYS 600mg effervescent tablets (Ennogen Healthcare International Ltd) 20 tablet,1139042,acetylcysteine,600,8576,milligram,NA,NA,NA,NA,NA,NA
+drug_code,drug_name,ingredient_concept_id,ingredient_name,amount_value,amount_unit_concept_id,amount_unit,numerator_value,numerator_unit_concept_id,numerator_unit,denominator_value,denominator_unit_concept_id,denominator_unit,box_size
+44001411000001108,Acetic acid 4% gel (Special Order) 1 gram,929549,acetic acid,NA,NA,NA,40,8576,milligram,1000,8576,milligram,NA
+42988411000001102,Brinzolamide 10mg/ml / Brimonidine 2mg/ml eye drops (Blumont Pharma Ltd) 5 ml,938044,brinzolamide,NA,NA,NA,50,8576,milligram,5,8587,milliliter,NA
+42988411000001102,Brinzolamide 10mg/ml / Brimonidine 2mg/ml eye drops (Blumont Pharma Ltd) 5 ml,915542,brimonidine,NA,NA,NA,10,8576,milligram,5,8587,milliliter,NA
+45154011000001105,Ciprofloxacin 500mg tablets (Quattro Pharma Ltd) 10 tablet,1797513,ciprofloxacin,500,8576,milligram,NA,NA,NA,NA,NA,NA,10
+42869011000001109,Clotrimazole 500mg pessaries (RX Farma) 1 pessary,1000632,clotrimazole,500,8576,milligram,NA,NA,NA,NA,NA,NA,1
+43800611000001102,Codeine 15mg/5ml linctus (Relonchem Ltd) 200 ml,1201620,codeine,NA,NA,NA,600,8576,milligram,200,8587,milliliter,NA
+42406211000001104,CyanocoMinn 1mg tablets (Essential-Healthcare Ltd) 50 tablet 5 x 10 tablets,1308738,vitamin B12,1,8576,milligram,NA,NA,NA,NA,NA,NA,50
+44374611000001102,Eribulin 880micrograms/2ml solution for injection vials (Kent Pharma (UK) Ltd) 1 vial,40230712,eribulin,NA,NA,NA,0.88,8576,milligram,2,8587,milliliter,1
+44982311000001101,Fluoxetine 20mg capsules (Manx Healthcare Ltd) 30 capsule,755695,fluoxetine,20,8576,milligram,NA,NA,NA,NA,NA,NA,30
+42875011000001101,Fluoxetine 30mg capsules (Brown &amp; Burk UK Ltd) 30 capsule 3 x 10 capsules,755695,fluoxetine,30,8576,milligram,NA,NA,NA,NA,NA,NA,30
+42287311000001107,Gepretix 100mg capsules (Exeltis UK Ltd) 30 capsule 2 x 15 capsules,1552310,progesterone,100,8576,milligram,NA,NA,NA,NA,NA,NA,30
+44159411000001108,Gliclazide 80mg tablets (Flamingo Pharma (UK) Ltd) 28 tablet,19059796,gliclazide,80,8576,milligram,NA,NA,NA,NA,NA,NA,28
+43094611000001107,Ipratropium bromide 500micrograms/2ml nebuliser liquid unit dose vials (Imported) 1 unit dose,1112921,ipratropium,NA,NA,NA,0.5,8576,milligram,2,8587,milliliter,1
+43200911000001103,Lacosamide 10mg/ml oral solution sugar free (Flynn Pharma Ltd) 200 ml,19087394,lacosamide,NA,NA,NA,2000,8576,milligram,200,8587,milliliter,NA
+43798911000001105,Lenalidomide 25mg capsules (Grindeks Kalceks UK Ltd) 21 capsule 3 x 7 capsules,19026972,lenalidomide,25,8576,milligram,NA,NA,NA,NA,NA,NA,21
+42582011000001101,Metoprolol 100mg tablets (Phoenix Healthcare Distribution Ltd) 56 tablet,1307046,metoprolol,100,8576,milligram,NA,NA,NA,NA,NA,NA,56
+44024411000001100,Oxaliplatin 200mg/40ml concentrate for solution for infusion vials (AS Kalceks) 1 vial,1318011,oxaliplatin,NA,NA,NA,200,8576,milligram,40,8587,milliliter,1
+41938711000001104,Oxycodone 10mg/1ml solution for injection ampoules (Alliance Healthcare (Distribution) Ltd) 5 ampoule,1124957,oxycodone,NA,NA,NA,10,8576,milligram,1,8587,milliliter,5
+42868411000001108,Phenytoin sodium 300mg capsules (Necessity Supplies Ltd) 28 capsule,740910,phenytoin,300,8576,milligram,NA,NA,NA,NA,NA,NA,28
+43770511000001108,Primidone 50mg tablets (Drugsrus Ltd) 100 tablet 10 x 10 tablets,751347,primidone,50,8576,milligram,NA,NA,NA,NA,NA,NA,100
+42573511000001106,Purosure Ferrous fumarate 305mg capsules (Biovantic Pharma Ltd) 100 capsule 10 x 10 capsules,1595799,ferrous fumarate,305,8576,milligram,NA,NA,NA,NA,NA,NA,100
+42866611000001105,Rivaroxaban 20mg tablets (Teva UK Ltd) 28 tablet 2 x 14 tablets,40241331,rivaroxaban,20,8576,milligram,NA,NA,NA,NA,NA,NA,28
+43167811000001105,Rybelsus 3mg tablets (Pharmaram Ltd) 30 tablet,793143,semaglutide,3,8576,milligram,NA,NA,NA,NA,NA,NA,30
+42791411000001100,SOS Rehydrate oral powder sachets watermelon (SOS Hydration Ltd) 8 sachet,19136247,sucrose,2500,8576,milligram,NA,NA,NA,NA,NA,NA,8
+42791411000001100,SOS Rehydrate oral powder sachets watermelon (SOS Hydration Ltd) 8 sachet,967861,magnesium citrate,200,8576,milligram,NA,NA,NA,NA,NA,NA,8
+42791411000001100,SOS Rehydrate oral powder sachets watermelon (SOS Hydration Ltd) 8 sachet,977968,sodium citrate,500,8576,milligram,NA,NA,NA,NA,NA,NA,8
+42791411000001100,SOS Rehydrate oral powder sachets watermelon (SOS Hydration Ltd) 8 sachet,19049105,potassium chloride,350,8576,milligram,NA,NA,NA,NA,NA,NA,8
+42791411000001100,SOS Rehydrate oral powder sachets watermelon (SOS Hydration Ltd) 8 sachet,967823,sodium chloride,500,8576,milligram,NA,NA,NA,NA,NA,NA,8
+44093411000001109,SunVit-Pro Vitamin B12 1000microgram modified-release tablets (SunVit-D3 Ltd) 50 tablet,1308738,vitamin B12,1,8576,milligram,NA,NA,NA,NA,NA,NA,50
+44437211000001101,Thiotepa 15mg powder for concentrate for solution for infusion vials (Seacross Pharmaceuticals Ltd) 1 vial,19137385,thiotepa,15,8576,milligram,NA,NA,NA,NA,NA,NA,1
+42467511000001103,Trout 2mg/ml solution for skin prick test (Inmunotek) 2.5 ml,36959676,Trout allergen extract,NA,NA,NA,5,8576,milligram,2.5,8587,milliliter,NA
+42485111000001100,Valaciclovir 500mg tablets (Accord-UK Ltd) 42 tablet 2 x 21 tablets,1717704,valacyclovir,500,8576,milligram,NA,NA,NA,NA,NA,NA,42
+43114511000001100,Wezenla 45mg/0.5ml solution for injection pre-filled syringes (Amgen Ltd) 1 pre-filled disposable injection,40161532,ustekinumab,NA,NA,NA,45,8576,milligram,0.5,8587,milliliter,1
+1385211000001101,Propranolol 80mg tablets (Viatris UK Healthcare Ltd) 28 tablet 2 x 14 tablets,1353766,propranolol,80,8576,milligram,NA,NA,NA,NA,NA,NA,28
+1421511000001104,Cipramil 20mg tablets (Lundbeck Ltd) 28 tablet 2 x 14 tablets,797617,citalopram,20,8576,milligram,NA,NA,NA,NA,NA,NA,28
+1913711000001102,Rheumox 600mg tablets (Mercury Pharma Group Ltd) 100 tablet,19136654,apazone,600,8576,milligram,NA,NA,NA,NA,NA,NA,100
+3939011000001101,Carnitor oral single dose 1g solution (Logixx Pharma Solutions Ltd) 1 unit dose,19050104,carnitine,NA,NA,NA,1000,8576,milligram,10,8587,milliliter,1
+5158811000001106,Camphor water concentrated (Alliance Healthcare (Distribution) Ltd) 100 ml,955372,ethanol,NA,NA,NA,49000,8576,milligram,100,8587,milliliter,NA
+5158811000001106,Camphor water concentrated (Alliance Healthcare (Distribution) Ltd) 100 ml,938205,camphor,NA,NA,NA,4000,8576,milligram,100,8587,milliliter,NA
+5550311000001106,Gabitril 15mg tablets (Dowelhurst Ltd) 50 tablet,715458,tiagabine,15,8576,milligram,NA,NA,NA,NA,NA,NA,50
+5629711000001105,Ramipril 10mg capsules (Genus Pharmaceuticals Ltd) 28 capsule 2 x 14 capsules,1334456,ramipril,10,8576,milligram,NA,NA,NA,NA,NA,NA,28
+8748611000001107,Cortisone 5mg capsules (Special Order) 1 capsule,1507705,cortisone,5,8576,milligram,NA,NA,NA,NA,NA,NA,1
+8991811000001100,Kivexa 600mg/300mg tablets (ViiV Healthcare UK Ltd) 30 tablet 3 x 10 tablets,1736971,abacavir,600,8576,milligram,NA,NA,NA,NA,NA,NA,30
+8991811000001100,Kivexa 600mg/300mg tablets (ViiV Healthcare UK Ltd) 30 tablet 3 x 10 tablets,1704183,lamivudine,300,8576,milligram,NA,NA,NA,NA,NA,NA,30
+11795111000001109,Cyclophosphamide 75mg/5ml oral solution (Special Order) 1 ml,1310317,cyclophosphamide,NA,NA,NA,15,8576,milligram,1,8587,milliliter,NA
+12596611000001106,Flecainide 6mg/5ml oral suspension (Special Order) 1 ml,1354860,flecainide,NA,NA,NA,1.2,8576,milligram,1,8587,milliliter,NA
+12955911000001106,Metoprolol 3.33mg/5ml oral solution (Special Order) 1 ml,1307046,metoprolol,NA,NA,NA,0.666,8576,milligram,1,8587,milliliter,NA
+13234811000001108,Pyrazinamide 450mg/5ml oral suspension (Special Order) 1 ml,1759455,pyrazinamide,NA,NA,NA,90,8576,milligram,1,8587,milliliter,NA
+13740611000001109,Atenolol 100mg tablets (Tillomed Laboratories Ltd) 28 tablet,1314002,atenolol,100,8576,milligram,NA,NA,NA,NA,NA,NA,28
+17438211000001105,Rozex 0.75% cream (Mawdsley-Brooks &amp; Company Ltd) 30 gram,1707164,metronidazole,NA,NA,NA,225,8576,milligram,30000,8576,milligram,NA
+17826611000001102,Cefaclor 250mg capsules (Phoenix Healthcare Distribution Ltd) 21 capsule,1768849,cefaclor,250,8576,milligram,NA,NA,NA,NA,NA,NA,21
+17939711000001109,Meloxicam 7.5mg tablets (Phoenix Healthcare Distribution Ltd) 30 tablet,1150345,meloxicam,7.5,8576,milligram,NA,NA,NA,NA,NA,NA,30
+18663111000001109,Palexia 75mg tablets (Grunenthal Ltd) 28 tablet 4 x 7 tablets,19026459,tapentadol,75,8576,milligram,NA,NA,NA,NA,NA,NA,28
+18674411000001106,Diphencyprone 0.005% in acetone liquid (Special Order) 1 ml,36879137,Diphencyprone,NA,NA,NA,0.05,8576,milligram,1,8587,milliliter,NA
+19513211000001106,Seven Seas Pure Evening Primrose Oil 1000mg capsules (Seven Seas Ltd) 60 capsule,19056802,alpha tocopherol,10,8510,unit,NA,NA,NA,NA,NA,NA,60
+19513211000001106,Seven Seas Pure Evening Primrose Oil 1000mg capsules (Seven Seas Ltd) 60 capsule,19086939,gamma-linolenate,74,8576,milligram,NA,NA,NA,NA,NA,NA,60
+19634311000001104,Letrozole 2.5mg tablets (Dexcel-Pharma Ltd) 14 tablet,1315946,letrozole,2.5,8576,milligram,NA,NA,NA,NA,NA,NA,14
+19997511000001106,Latanoprost 50micrograms/ml / Timolol 5mg/ml eye drops (Accord-UK Ltd) 2.5 ml,954688,latanoprost,NA,NA,NA,0.125,8576,milligram,2.5,8587,milliliter,NA
+19997511000001106,Latanoprost 50micrograms/ml / Timolol 5mg/ml eye drops (Accord-UK Ltd) 2.5 ml,902427,timolol,NA,NA,NA,12.5,8576,milligram,2.5,8587,milliliter,NA
+20175311000001100,Desloratadine 5mg tablets (Accord-UK Ltd) 30 tablet 3 x 10 tablets,1103006,desloratadine,5,8576,milligram,NA,NA,NA,NA,NA,NA,30
+20402511000001105,Coal tar 20% in Emulsifying ointment (Special Order) 1 gram,1000995,coal tar,NA,NA,NA,200,8576,milligram,1000,8576,milligram,NA
+21788911000001101,Losartan 100mg / Hydrochlorothiazide 25mg tablets (Waymade Healthcare Plc) 28 tablet,974166,hydrochlorothiazide,25,8576,milligram,NA,NA,NA,NA,NA,NA,28
+21788911000001101,Losartan 100mg / Hydrochlorothiazide 25mg tablets (Waymade Healthcare Plc) 28 tablet,1367500,losartan,100,8576,milligram,NA,NA,NA,NA,NA,NA,28
+23949011000001103,Indometacin 100mg suppositories (DE Pharmaceuticals) 10 suppository,1178663,indomethacin,100,8576,milligram,NA,NA,NA,NA,NA,NA,10
+30859011000001109,Prednisolone 1mg tablets (Mawdsley-Brooks &amp; Company Ltd) 28 tablet,1550557,prednisolone,1,8576,milligram,NA,NA,NA,NA,NA,NA,28
+1363011000001107,Bendroflumethiazide 2.5mg tablets (IVAX Pharmaceuticals UK Ltd) 28 tablet 2 x 14 tablets,1316354,bendroflumethiazide,2.5,8576,milligram,NA,NA,NA,NA,NA,NA,28
+1551411000001109,Metronidazole 200mg tablets (Sun Pharma UK Ltd) 21 tablet,1707164,metronidazole,200,8576,milligram,NA,NA,NA,NA,NA,NA,21
+1808711000001104,Tildiem 60mg modified-release tablets (Sanofi) 90 tablet 6 x 15 tablets,1328165,diltiazem,60,8576,milligram,NA,NA,NA,NA,NA,NA,90
+1936011000001104,Calcium and Ergocalciferol tablets (A A H Pharmaceuticals Ltd) 100 tablet,19037401,calcium phosphate,150,8576,milligram,NA,NA,NA,NA,NA,NA,100
+1936011000001104,Calcium and Ergocalciferol tablets (A A H Pharmaceuticals Ltd) 100 tablet,19058896,calcium lactate,300,8576,milligram,NA,NA,NA,NA,NA,NA,100
+1936011000001104,Calcium and Ergocalciferol tablets (A A H Pharmaceuticals Ltd) 100 tablet,19045045,ergocalciferol,0.01,8576,milligram,NA,NA,NA,NA,NA,NA,100
+2229611000001101,Ibuprofen 5% gel (Alliance Healthcare (Distribution) Ltd) 100 gram,1177480,ibuprofen,NA,NA,NA,5000,8576,milligram,100000,8576,milligram,NA
+2475311000001107,Cyclogest 400mg pessaries (L.D. Collins &amp; Co. Ltd) 15 pessary,1552310,progesterone,400,8576,milligram,NA,NA,NA,NA,NA,NA,15
+2637311000001100,Mianserin 20mg tablets (Alliance Healthcare (Distribution) Ltd) 28 tablet 2 x 14 tablets,19007737,mianserin,20,8576,milligram,NA,NA,NA,NA,NA,NA,28
+3225411000001105,Ipratropium bromide 250micrograms/1ml nebuliser liquid unit dose vials (A A H Pharmaceuticals Ltd) 20 unit dose 2 x 10 unit dose vials,1112921,ipratropium,NA,NA,NA,0.25,8576,milligram,1,8587,milliliter,20
+3291811000001102,Dexamethasone 2mg tablets (Aspen Pharma Trading Ltd) 100 tablet,1518254,dexamethasone,2,8576,milligram,NA,NA,NA,NA,NA,NA,100
+4353511000001100,Ethanolamine oleate 5% solution for injection 5ml ampoules (UCB Pharma Ltd) 10 ampoule,19095285,ethanolamine oleate,NA,NA,NA,250,8576,milligram,5,8587,milliliter,10
+4610911000001100,Entrocalm tablets (Galpharm International Ltd) 24 tablet,19035704,calcium carbonate,75,8576,milligram,NA,NA,NA,NA,NA,NA,24
+4610911000001100,Entrocalm tablets (Galpharm International Ltd) 24 tablet,984801,kaolin,400,8576,milligram,NA,NA,NA,NA,NA,NA,24
+8496911000001102,Gliclazide 80mg/5ml oral suspension (Drug Tariff Special Order) 1 ml,19059796,gliclazide,NA,NA,NA,16,8576,milligram,1,8587,milliliter,NA
+8648211000001103,Phenoxybenzamine 25mg/5ml oral suspension (Special Order) 1 ml,1335301,phenoxybenzamine,NA,NA,NA,5,8576,milligram,1,8587,milliliter,NA
+8824311000001106,Numark Muscle Rub ointment (Numark Ltd) 40 gram,909440,methyl salicylate,NA,NA,NA,2800,8576,milligram,40000,8576,milligram,NA
+8824311000001106,Numark Muscle Rub ointment (Numark Ltd) 40 gram,1180412,Eucalyptus oil,NA,NA,NA,320,8576,milligram,40000,8576,milligram,NA
+8824311000001106,Numark Muscle Rub ointment (Numark Ltd) 40 gram,901656,menthol,NA,NA,NA,200,8576,milligram,40000,8576,milligram,NA
+8824311000001106,Numark Muscle Rub ointment (Numark Ltd) 40 gram,35741966,Sweet birch oil,NA,NA,NA,38.4,8576,milligram,40000,8576,milligram,NA
+8824311000001106,Numark Muscle Rub ointment (Numark Ltd) 40 gram,42900351,cajuput oil,NA,NA,NA,38.4,8576,milligram,40000,8576,milligram,NA
+11127511000001108,Fluorescein 88.3mg/2ml solution for injection ampoules (Special Order) 10 ampoule,996625,fluorescein,NA,NA,NA,88.4,8576,milligram,2,8587,milliliter,10
+11981611000001109,Aspirin 62.5mg/5ml oral solution (Special Order) 1 ml,1112807,aspirin,NA,NA,NA,12.5,8576,milligram,1,8587,milliliter,NA
+13622811000001102,Haloperidol 10mg/5ml oral solution sugar free (Pinewood Healthcare) 100 ml,766529,haloperidol,NA,NA,NA,200,8576,milligram,100,8587,milliliter,NA
+15053111000001104,Betamethasone valerate 0.1% cream (Sigma Pharmaceuticals Plc) 30 gram,920458,betamethasone,NA,NA,NA,30,8576,milligram,30000,8576,milligram,NA
+15083711000001106,Ethambutol 400mg tablets (Sigma Pharmaceuticals Plc) 56 tablet,1749301,ethambutol,400,8576,milligram,NA,NA,NA,NA,NA,NA,56
+16061611000001101,Metformin 500mg tablets (Bristol Laboratories Ltd) 84 tablet 7 x 12 tablets,1503297,metformin,500,8576,milligram,NA,NA,NA,NA,NA,NA,84
+17252111000001102,Glucosamine sulfate 1g capsules (Power Health Products Ltd) 90 capsule,1360332,glucosamine,1000,8576,milligram,NA,NA,NA,NA,NA,NA,90
+17842011000001107,Simvastatin 20mg/5ml oral suspension sugar free (Alliance Healthcare (Distribution) Ltd) 150 ml,1539403,simvastatin,NA,NA,NA,600,8576,milligram,150,8587,milliliter,NA
+17946811000001108,Nitrofurantoin 50mg tablets (Phoenix Healthcare Distribution Ltd) 100 tablet,920293,nitrofurantoin,50,8576,milligram,NA,NA,NA,NA,NA,NA,100
+18066511000001101,Rhinolast 140micrograms/dose nasal spray (Lexon (UK) Ltd) 22 ml,934075,azelastine,NA,NA,NA,0.137,8576,milligram,NA,45744809,Actuation,NA
+19678911000001108,Salicylic acid 70% in White soft paraffin (Special Order) 1 gram,964407,salicylic acid,NA,NA,NA,670,8576,milligram,1000,8576,milligram,NA
+19715111000001103,Clarithromycin 250mg tablets (DE Pharmaceuticals) 14 tablet,1750500,clarithromycin,250,8576,milligram,NA,NA,NA,NA,NA,NA,14
+20092411000001100,Hydrocortisone 5mg/5ml oral suspension sugar free (Special Order) 1 ml,975125,hydrocortisone,NA,NA,NA,1,8576,milligram,1,8587,milliliter,NA
+20309711000001104,Levetiracetam 1g tablets (Sandoz Ltd) 60 tablet,711584,levetiracetam,1000,8576,milligram,NA,NA,NA,NA,NA,NA,60
+20323611000001101,Bisacodyl 5mg gastro-resistant tablets (Genesis Pharmaceuticals Ltd) 500 tablet,924939,bisacodyl,5,8576,milligram,NA,NA,NA,NA,NA,NA,500
+21412611000001102,Trometamol 7.2% solution for infusion 5ml ampoules (Special Order) 1 ampoule,19006047,tromethamine,NA,NA,NA,360,8576,milligram,5,8587,milliliter,1
+21875811000001108,Miconazole 1% eye drops preservative free (Special Order) 10 ml,907879,miconazole,NA,NA,NA,100,8576,milligram,10,8587,milliliter,NA
+21964311000001103,Invodol SR 100mg tablets (Ennogen Healthcare Ltd) 60 tablet 6 x 10 tablets,1103314,tramadol,100,8576,milligram,NA,NA,NA,NA,NA,NA,60
+22408411000001101,Ciclosporin 25mg capsules (DE Pharmaceuticals) 30 capsule,19010482,cyclosporine,25,8576,milligram,NA,NA,NA,NA,NA,NA,30
+28411111000001106,Lidocaine 5% medicated plasters (Ennogen Healthcare Ltd) 30 plaster 6 x 5 plasters,989878,lidocaine,NA,NA,NA,50,8576,milligram,1000,8576,milligram,30
+28928711000001107,Isosorbide dinitrate 25mg/50ml solution for infusion vials (Special Order) 10 vial,1383925,isosorbide dinitrate,NA,NA,NA,25,8576,milligram,50,8587,milliliter,10
+29738311000001102,Transiderm-Nitro 10 transdermal patches (Waymade Healthcare Plc) 30 patch,740035,glyceryl,NA,NA,NA,10,8576,milligram,24,8505,hour,30
+1505111000001106,Erythromycin ethyl succinate 250mg/5ml oral suspension (Actavis UK Ltd) 100 ml,1746940,erythromycin,NA,NA,NA,5000,8576,milligram,100,8587,milliliter,NA
+1565811000001100,Domperidone 10mg tablets (Sandoz Ltd) 100 tablet,19037833,domperidone,10,8576,milligram,NA,NA,NA,NA,NA,NA,100
+2287711000001105,Calmurid HC cream (Galderma (UK) Ltd) 30 gram,975125,hydrocortisone,NA,NA,NA,300,8576,milligram,30000,8576,milligram,NA
+2287711000001105,Calmurid HC cream (Galderma (UK) Ltd) 30 gram,19011035,lactate,NA,NA,NA,1500,8576,milligram,30000,8576,milligram,NA
+2287711000001105,Calmurid HC cream (Galderma (UK) Ltd) 30 gram,906914,urea,NA,NA,NA,3000,8576,milligram,30000,8576,milligram,NA
+2352511000001103,Detrunorm 15mg tablets (Consilient Health Ltd) 56 tablet 8 x 7 tablets,19077093,propiverine,15,8576,milligram,NA,NA,NA,NA,NA,NA,56
+3694611000001102,Cyclophosphamide 50mg tablets (Alliance Healthcare (Distribution) Ltd) 100 tablet 10 x 10 tablets,1310317,cyclophosphamide,50,8576,milligram,NA,NA,NA,NA,NA,NA,100
+3866511000001102,Hioxyl 1.5% cream (Ferndale Pharmaceuticals Ltd) 100 gram,1776430,hydrogen peroxide,NA,NA,NA,1500,8576,milligram,100000,8576,milligram,NA
+4249511000001107,Metformin 500mg tablets (Alliance Healthcare (Distribution) Ltd) 84 tablet 6 x 14 tablets,1503297,metformin,500,8576,milligram,NA,NA,NA,NA,NA,NA,84
+4313311000001103,Potassium permanganate powder (Alliance Healthcare (Distribution) Ltd) 25 gram,19135788,potassium permanganate,25000,8576,milligram,NA,NA,NA,NA,NA,NA,NA
+4634411000001108,Gonal-f 75unit powder and solvent for solution for injection vials (Merck Serono Ltd) 1 vial,1542948,follitropin alfa,75,8510,unit,NA,NA,NA,NA,NA,NA,1
+5196511000001104,Ex-Lax Senna 15mg tablets (Novartis Consumer Health UK Ltd) 12 tablet,19115055,sennoside B,15,8576,milligram,NA,NA,NA,NA,NA,NA,12
+5505711000001106,Quinapril 5mg tablets (Dowelhurst Ltd) 28 tablet,1331235,quinapril,5,8576,milligram,NA,NA,NA,NA,NA,NA,28
+5507011000001102,Enalapril 20mg tablets (Dowelhurst Ltd) 30 tablet,1341927,enalapril,20,8576,milligram,NA,NA,NA,NA,NA,NA,30
+5578411000001103,Reminyl 12mg tablets (Dowelhurst Ltd) 56 tablet,757627,galantamine,12,8576,milligram,NA,NA,NA,NA,NA,NA,56
+8433411000001109,Dexamethasone 500micrograms/5ml oral solution (Special Order) 1 ml,1518254,dexamethasone,NA,NA,NA,0.1,8576,milligram,1,8587,milliliter,NA
+8934211000001106,Loratadine 5mg/5ml oral solution (A A H Pharmaceuticals Ltd) 120 ml,1107830,loratadine,NA,NA,NA,120,8576,milligram,120,8587,milliliter,NA
+10274411000001105,Glimepiride 3mg tablets (A A H Pharmaceuticals Ltd) 30 tablet,1597756,glimepiride,3,8576,milligram,NA,NA,NA,NA,NA,NA,30
+10928511000001100,"ChloraPrep solution 3ml applicators (Becton, Dickinson UK Ltd) 1 applicator",19028106,isopropyl alcohol,NA,NA,NA,1620,8576,milligram,3,8587,milliliter,1
+10928511000001100,"ChloraPrep solution 3ml applicators (Becton, Dickinson UK Ltd) 1 applicator",1790812,chlorhexidine,NA,NA,NA,60,8576,milligram,3,8587,milliliter,1
+12204011000001103,Phenobarbital 125mg/5ml oral suspension (Special Order) 1 ml,734275,phenobarbital,NA,NA,NA,25,8576,milligram,1,8587,milliliter,NA
+12804311000001108,Loperamide 1mg/5ml oral suspension (Special Order) 1 ml,991876,loperamide,NA,NA,NA,0.2,8576,milligram,1,8587,milliliter,NA
+13196311000001104,Captopril 12.5mg tablets (Dowelhurst Ltd) 56 tablet,1340128,captopril,12.5,8576,milligram,NA,NA,NA,NA,NA,NA,56
+13566611000001101,Alphacard MR 400microgram capsules (Ratiopharm UK Ltd) 30 capsule 3 x 10 capsules,924566,tamsulosin,0.4,8576,milligram,NA,NA,NA,NA,NA,NA,30
+13964111000001108,Senokot 7.5mg tablets (DE Pharmaceuticals) 60 tablet,19115055,sennoside B,7.5,8576,milligram,NA,NA,NA,NA,NA,NA,60
+17782211000001107,Amoxicillin 250mg/5ml oral suspension sugar free (Phoenix Healthcare Distribution Ltd) 100 ml,1713332,amoxicillin,NA,NA,NA,5000,8576,milligram,100,8587,milliliter,NA
+19623711000001104,Olanzapine 5mg orodispersible tablets (Teva UK Ltd) 28 tablet 4 x 7 tablets,785788,olanzapine,5,8576,milligram,NA,NA,NA,NA,NA,NA,28
+20029811000001104,Ursofalk 250mg capsules (Lexon (UK) Ltd) 60 capsule,988095,ursodeoxycholate,250,8576,milligram,NA,NA,NA,NA,NA,NA,60
+21018611000001107,Magstar 160mg capsules (Ennogen Healthcare International Ltd) 30 capsule,993631,magnesium oxide,165,8576,milligram,NA,NA,NA,NA,NA,NA,30
+22387311000001100,Nicorandil 10mg tablets (Waymade Healthcare Plc) 60 tablet 6 x 10 tablets,19014977,nicorandil,10,8576,milligram,NA,NA,NA,NA,NA,NA,60
+22405211000001107,Eosin 2% solution (Drug Tariff Special Order) 100 ml,42899052,eosine yellowish,NA,NA,NA,2000,8576,milligram,100,8587,milliliter,NA
+24095511000001109,Pericyazine 2.5mg tablets (Mawdsley-Brooks &amp; Company Ltd) 84 tablet,19053565,periciazine,2.5,8576,milligram,NA,NA,NA,NA,NA,NA,84
+24524811000001103,Theophylline 5mg/5ml oral solution (Special Order) 1 ml,1237049,theophylline,NA,NA,NA,1,8576,milligram,1,8587,milliliter,NA
+28798111000001108,Midazolam 50mg/50ml solution for infusion vials (hameln pharma Ltd) 1 vial,708298,midazolam,NA,NA,NA,50,8576,milligram,50,8587,milliliter,1
+28991511000001101,Glycopyrronium bromide 200micrograms/1ml solution for injection ampoules (Accord-UK Ltd) 10 ampoule,963353,glycopyrrolate,NA,NA,NA,0.2,8576,milligram,1,8587,milliliter,10
+29853711000001105,Canagliflozin 100mg tablets (Niche Pharma Ltd) 30 tablet,43526465,canagliflozin,100,8576,milligram,NA,NA,NA,NA,NA,NA,30
+1358511000001100,Indapamide 2.5mg tablets (A A H Pharmaceuticals Ltd) 28 tablet,978555,indapamide,2.5,8576,milligram,NA,NA,NA,NA,NA,NA,28
+1408811000001100,Cibral 20 tablets (Sun Pharma UK Ltd) 56 tablet 4 x 14 tablets,1383815,isosorbide,20,8576,milligram,NA,NA,NA,NA,NA,NA,56
+2365111000001105,Flurbiprofen 50mg tablets (A A H Pharmaceuticals Ltd) 100 tablet,1156378,flurbiprofen,50,8576,milligram,NA,NA,NA,NA,NA,NA,100
+4198811000001108,Clexane Forte 120mg/0.8ml solution for injection pre-filled syringes (Sanofi) 10 pre-filled disposable injection,1301025,enoxaparin,NA,NA,NA,120,8576,milligram,0.8,8587,milliliter,10
+4260011000001100,Super Betavit 15mg capsules (Health+Plus Ltd) 30 capsule,19037223,beta carotene,15,8576,milligram,NA,NA,NA,NA,NA,NA,30
+4286811000001106,Magnesium malate 250mg capsules (BioCare Ltd) 90 capsule,19004283,magnesium malate,250,8576,milligram,NA,NA,NA,NA,NA,NA,90
+4763911000001104,Diprivan 2% emulsion for infusion 50ml pre-filled syringes (Aspen Pharma Trading Ltd) 1 pre-filled disposable injection,753626,propofol,NA,NA,NA,1000,8576,milligram,50,8587,milliliter,1
+4803111000001100,Herceptin 150mg powder for concentrate for solution for infusion vials (Roche Products Ltd) 1 vial,1387104,trastuzumab,150,8576,milligram,NA,NA,NA,NA,NA,NA,1
+7267611000001101,Mitoxana 2g powder for solution for injection vials (Baxter Healthcare Ltd) 1 vial,19078187,ifosfamide,2000,8576,milligram,NA,NA,NA,NA,NA,NA,1
+7950511000001107,Solgar Natural Vitamin E 400unit capsules (Solgar Vitamin and Herb) 250 capsule,19056802,alpha tocopherol,400,8510,unit,NA,NA,NA,NA,NA,NA,250
+8145311000001101,Karvol Decongestant capsules (Reckitt Benckiser Healthcare (UK) Ltd) 20 capsule,19056157,levomenthol,35.6,8576,milligram,NA,NA,NA,NA,NA,NA,20
+8145311000001101,Karvol Decongestant capsules (Reckitt Benckiser Healthcare (UK) Ltd) 20 capsule,19092412,chlorobutanol,2.25,8576,milligram,NA,NA,NA,NA,NA,NA,20
+8145311000001101,Karvol Decongestant capsules (Reckitt Benckiser Healthcare (UK) Ltd) 20 capsule,19000726,thymol,3.15,8576,milligram,NA,NA,NA,NA,NA,NA,20
+8145311000001101,Karvol Decongestant capsules (Reckitt Benckiser Healthcare (UK) Ltd) 20 capsule,43013824,terpineol,66.6,8576,milligram,NA,NA,NA,NA,NA,NA,20
+8145311000001101,Karvol Decongestant capsules (Reckitt Benckiser Healthcare (UK) Ltd) 20 capsule,43012157,pine needle oil (pinus mugo),103,8576,milligram,NA,NA,NA,NA,NA,NA,20
+8145311000001101,Karvol Decongestant capsules (Reckitt Benckiser Healthcare (UK) Ltd) 20 capsule,42900458,pine needle oil (pinus sylvestris),9,8576,milligram,NA,NA,NA,NA,NA,NA,20
+8329311000001109,Carbimazole 2mg/5ml oral solution (Special Order) 1 ml,19040606,carbimazole,NA,NA,NA,0.4,8576,milligram,1,8587,milliliter,NA
+8715311000001104,Tranexamic acid 500mg/5ml oral suspension (Drug Tariff Special Order) 1 ml,1303425,tranexamic acid,NA,NA,NA,100,8576,milligram,1,8587,milliliter,NA
+9109411000001104,Pharmalgen Wasp Venom 120nanogram powder and solvent for solution for injection vials (ALK-Abello Ltd) 1 vial,19011001,wasp venoms,1.2e-4,8576,milligram,NA,NA,NA,NA,NA,NA,1
+9399811000001107,Prednisolone sodium phosphate 0.005% eye drops (Special Order) 1 ml,1550557,prednisolone,NA,NA,NA,0.05,8576,milligram,1,8587,milliliter,NA
+11014611000001103,Chlordiazepoxide 5mg tablets (Dr Reddy's Laboratories (UK) Ltd) 100 tablet,990678,chlordiazepoxide,5,8576,milligram,NA,NA,NA,NA,NA,NA,100
+11136711000001103,Polytar liquid (Waymade Healthcare Plc) 250 ml,1000995,coal tar,NA,NA,NA,1000,8576,milligram,250,8587,milliliter,NA
+11136711000001103,Polytar liquid (Waymade Healthcare Plc) 250 ml,19084696,juniper tar,NA,NA,NA,750,8576,milligram,250,8587,milliliter,NA
+11136711000001103,Polytar liquid (Waymade Healthcare Plc) 250 ml,945913,pine tar,NA,NA,NA,750,8576,milligram,250,8587,milliliter,NA
+11794811000001103,Cyclophosphamide 75mg/5ml oral suspension (Special Order) 1 ml,1310317,cyclophosphamide,NA,NA,NA,15,8576,milligram,1,8587,milliliter,NA
+13747111000001100,Co-zidocapt 12.5mg/25mg tablets (Tillomed Laboratories Ltd) 28 tablet,974166,hydrochlorothiazide,12.5,8576,milligram,NA,NA,NA,NA,NA,NA,28
+13747111000001100,Co-zidocapt 12.5mg/25mg tablets (Tillomed Laboratories Ltd) 28 tablet,1340128,captopril,25,8576,milligram,NA,NA,NA,NA,NA,NA,28
+14622411000001102,Surmontil 50mg capsules (Sigma Pharmaceuticals Plc) 28 capsule,705755,trimipramine,50,8576,milligram,NA,NA,NA,NA,NA,NA,28
+15081311000001106,Clindamycin 150mg capsules (Sigma Pharmaceuticals Plc) 100 capsule,997881,clindamycin,150,8576,milligram,NA,NA,NA,NA,NA,NA,100
+16063511000001101,Prochlorperazine 5mg tablets (Bristol Laboratories Ltd) 84 tablet 7 x 12 tablets,752061,prochlorperazine,5,8576,milligram,NA,NA,NA,NA,NA,NA,84
+16242011000001104,Serevent 50micrograms/dose Accuhaler (Lexon (UK) Ltd) 60 dose,1137529,salmeterol,NA,NA,NA,3,8576,milligram,60,45744809,Actuation,NA
+17786011000001103,Aspirin 75mg dispersible tablets (Phoenix Healthcare Distribution Ltd) 1000 tablet,1112807,aspirin,75,8576,milligram,NA,NA,NA,NA,NA,NA,1000
+18160211000001107,Glyceryl trinitrate 0.4% in White soft paraffin (Special Order) 1 gram,740035,glyceryl,NA,NA,NA,4,8576,milligram,1000,8576,milligram,NA
+18466311000001100,Risperidone 500microgram tablets (Accord-UK Ltd) 20 tablet,735979,risperidone,0.5,8576,milligram,NA,NA,NA,NA,NA,NA,20
+18642311000001107,Anastrozole 1mg tablets (A A H Pharmaceuticals Ltd) 28 tablet,1348265,anastrozole,1,8576,milligram,NA,NA,NA,NA,NA,NA,28
+20162011000001104,Quetiapine 300mg tablets (Teva UK Ltd) 60 tablet 6 x 10 tablets,766814,quetiapine,300,8576,milligram,NA,NA,NA,NA,NA,NA,60
+21039211000001106,Phenobarbital 15mg tablets (Bristol Laboratories Ltd) 28 tablet,734275,phenobarbital,15,8576,milligram,NA,NA,NA,NA,NA,NA,28
+21111311000001102,Irbesartan 75mg tablets (Teva UK Ltd) 28 tablet 4 x 7 tablets,1347384,irbesartan,75,8576,milligram,NA,NA,NA,NA,NA,NA,28
+21544311000001100,Acetic acid (glacial) 0.9% gel (Special Order) 30 gram,929549,acetic acid,NA,NA,NA,276,8576,milligram,30000,8576,milligram,NA
+22225611000001102,Memantine 20mg tablets (Teva UK Ltd) 28 tablet 2 x 14 tablets,701322,memantine,20,8576,milligram,NA,NA,NA,NA,NA,NA,28
+28796611000001101,Temozolomide 140mg capsules (Actavis UK Ltd) 5 capsule,1341149,temozolomide,140,8576,milligram,NA,NA,NA,NA,NA,NA,5
+30214311000001106,Ursofalk 250mg capsules (Waymade Healthcare Plc) 100 capsule,988095,ursodeoxycholate,250,8576,milligram,NA,NA,NA,NA,NA,NA,100
+30927011000001105,Diclofenac 2.32% gel (DE Pharmaceuticals) 30 gram,1124300,diclofenac,NA,NA,NA,696,8576,milligram,30000,8576,milligram,NA
+31326611000001100,Glycopyrronium bromide 2mg tablets (Drugsrus Ltd) 30 tablet 3 x 10 tablets,45775571,glycopyrronium,2,8576,milligram,NA,NA,NA,NA,NA,NA,30
+32364611000001100,Umeclidinium bromide 65micrograms/dose / Vilanterol 22micrograms/dose dry powder inhaler (Ennogen Healthcare Ltd) 30 dose,44785907,umeclidinium,NA,NA,NA,1.88,8576,milligram,30,45744809,Actuation,NA
+32364611000001100,Umeclidinium bromide 65micrograms/dose / Vilanterol 22micrograms/dose dry powder inhaler (Ennogen Healthcare Ltd) 30 dose,43532539,vilanterol,NA,NA,NA,0.66,8576,milligram,30,45744809,Actuation,NA
+1516711000001101,Ferrous sulfate 200mg tablets (Kent Pharma (UK) Ltd) 1000 tablet,1396131,ferrous sulfate,200,8576,milligram,NA,NA,NA,NA,NA,NA,1000
+1567211000001109,Dermacort hydrocortisone 0.1% cream (Marlborough Pharmaceuticals Ltd) 15 gram,975125,hydrocortisone,NA,NA,NA,15,8576,milligram,15000,8576,milligram,NA
+3039211000001103,Topfit Vitamin B Complex Forte tablets (Topfit Health Products Ltd) 1000 tablet,19137312,thiamine,5,8576,milligram,NA,NA,NA,NA,NA,NA,1000
+3039211000001103,Topfit Vitamin B Complex Forte tablets (Topfit Health Products Ltd) 1000 tablet,19062817,riboflavin,2,8576,milligram,NA,NA,NA,NA,NA,NA,1000
+3039211000001103,Topfit Vitamin B Complex Forte tablets (Topfit Health Products Ltd) 1000 tablet,19018419,niacinamide,20,8576,milligram,NA,NA,NA,NA,NA,NA,1000
+3039211000001103,Topfit Vitamin B Complex Forte tablets (Topfit Health Products Ltd) 1000 tablet,19005046,pyridoxine,2,8576,milligram,NA,NA,NA,NA,NA,NA,1000
+3753311000001109,Cafergot tablets (Alliance Pharmaceuticals Ltd) 30 tablet 3 x 10 tablets,1145379,ergotamine,1,8576,milligram,NA,NA,NA,NA,NA,NA,30
+3753311000001109,Cafergot tablets (Alliance Pharmaceuticals Ltd) 30 tablet 3 x 10 tablets,1134439,caffeine,100,8576,milligram,NA,NA,NA,NA,NA,NA,30
+3788111000001105,Betadine 200mg vaginal pessaries (Molnlycke Health Care Ltd) 28 pessary,1750087,povidone-iodine,200,8576,milligram,NA,NA,NA,NA,NA,NA,28
+4041211000001103,Zoton FasTab 15mg (Pfizer Ltd) 28 tablet 4 x 7 tablets,929887,lansoprazole,15,8576,milligram,NA,NA,NA,NA,NA,NA,28
+4556511000001105,Neostigmine 2.5mg/1ml solution for injection ampoules (A A H Pharmaceuticals Ltd) 10 ampoule 2 x 5 x 1ml ampoules,717136,neostigmine,NA,NA,NA,2.5,8576,milligram,1,8587,milliliter,10
+5180911000001107,Magnesium carbonate light powder (Alliance Healthcare (Distribution) Ltd) 500 gram,908464,magnesium carbonate,500000,8576,milligram,NA,NA,NA,NA,NA,NA,NA
+5281311000001103,Augmentin-Duo 400/57 oral suspension (Dowelhurst Ltd) 70 ml,1713332,amoxicillin,NA,NA,NA,5600,8576,milligram,70,8587,milliliter,NA
+5281311000001103,Augmentin-Duo 400/57 oral suspension (Dowelhurst Ltd) 70 ml,1759842,clavulanate,NA,NA,NA,798,8576,milligram,70,8587,milliliter,NA
+6391911000001109,Ibuprofen 400mg tablets sugar coated (Kent Pharma (UK) Ltd) 48 tablet 4 x 12 tablets,1177480,ibuprofen,400,8576,milligram,NA,NA,NA,NA,NA,NA,48
+10058611000001109,Arthrotec 50 gastro-resistant tablets (Pfizer Ltd) 140 tablet 14 x 10 tablets,1150871,misoprostol,0.2,8576,milligram,NA,NA,NA,NA,NA,NA,140
+10058611000001109,Arthrotec 50 gastro-resistant tablets (Pfizer Ltd) 140 tablet 14 x 10 tablets,1124300,diclofenac,50,8576,milligram,NA,NA,NA,NA,NA,NA,140
+10093111000001100,Naglazyme 5mg/5ml solution for infusion vials (BioMarin (U.K.) Ltd) 1 vial,19078649,galsulfase,NA,NA,NA,5,8576,milligram,5,8587,milliliter,1
+10983411000001100,Symbicort 100/6 Turbohaler (Waymade Healthcare Plc) 120 dose,1196677,formoterol,NA,NA,NA,0.72,8576,milligram,120,45744809,Actuation,NA
+10983411000001100,Symbicort 100/6 Turbohaler (Waymade Healthcare Plc) 120 dose,939259,budesonide,NA,NA,NA,12,8576,milligram,120,45744809,Actuation,NA
+11260811000001102,Viridal Duo Starter Pack 20microgram powder and solvent for solution for injection cartridges with device (Advanz Pharma) 2 cartridge,1381504,alprostadil,0.02,8576,milligram,NA,NA,NA,NA,NA,NA,2
+12058911000001108,Dosulepin 150mg/5ml oral solution (Special Order) 1 ml,19037989,dothiepin,NA,NA,NA,30,8576,milligram,1,8587,milliliter,NA
+12633711000001105,Levothyroxine sodium 1mg/5ml oral solution (Special Order) 1 ml,1501700,levothyroxine,NA,NA,NA,0.2,8576,milligram,1,8587,milliliter,NA
+12800411000001107,Lofepramine 70mg/5ml oral solution (Special Order) 1 ml,19091830,lofepramine,NA,NA,NA,14,8576,milligram,1,8587,milliliter,NA
+13214011000001109,Cefradine 250mg capsules (Dowelhurst Ltd) 100 capsule,1786842,cephradine,250,8576,milligram,NA,NA,NA,NA,NA,NA,100
+14722611000001105,Pramipexole 180microgram tablets (Sigma Pharmaceuticals Plc) 100 tablet,720810,pramipexole,0.18,8576,milligram,NA,NA,NA,NA,NA,NA,100
+16541611000001106,Madopar 100mg/25mg dispersible tablets (Mawdsley-Brooks &amp; Company Ltd) 30 tablet,19016463,benserazide,25,8576,milligram,NA,NA,NA,NA,NA,NA,30
+16541611000001106,Madopar 100mg/25mg dispersible tablets (Mawdsley-Brooks &amp; Company Ltd) 30 tablet,789578,levodopa,100,8576,milligram,NA,NA,NA,NA,NA,NA,30
+17073311000001103,Nature's Best Glucosamine 500mg/5ml liquid (Nature's Best Health Products Ltd) 1000 ml,1360332,glucosamine,NA,NA,NA,100000,8576,milligram,1000,8587,milliliter,NA
+17574911000001102,Lyrica 200mg capsules (Necessity Supplies Ltd) 84 capsule,734354,pregabalin,200,8576,milligram,NA,NA,NA,NA,NA,NA,84
+18189511000001100,Hydrea 500mg capsules (Mawdsley-Brooks &amp; Company Ltd) 100 capsule,1377141,hydroxyurea,500,8576,milligram,NA,NA,NA,NA,NA,NA,100
+19353611000001104,Carboplatin 450mg/45ml concentrate for solution for infusion vials (Sun Pharmaceutical Industries Europe B.V.) 1 vial,1344905,carboplatin,NA,NA,NA,450,8576,milligram,45,8587,milliliter,1
+19534311000001109,Letrozole 2.5mg tablets (Zentiva Pharma UK Ltd) 14 tablet 2 x 7 tablets,1315946,letrozole,2.5,8576,milligram,NA,NA,NA,NA,NA,NA,14
+21545711000001102,Adrenaline (base) 0.1% eye drops preservative free (Special Order) 10 ml,1343916,epinephrine,NA,NA,NA,10,8576,milligram,10,8587,milliliter,NA
+21842311000001106,Paroxetine 30mg tablets (Waymade Healthcare Plc) 30 tablet,722031,paroxetine,30,8576,milligram,NA,NA,NA,NA,NA,NA,30
+24438911000001108,Naltrexone 5mg/5ml oral suspension (Drug Tariff Special Order) 100 ml,1714319,naltrexone,NA,NA,NA,100,8576,milligram,100,8587,milliliter,NA
+27126611000001107,Flucloxacillin 250mg/5ml oral solution sugar free (Alliance Healthcare (Distribution) Ltd) 100 ml,19054936,floxacillin,NA,NA,NA,5000,8576,milligram,100,8587,milliliter,NA
+28006011000001109,Sastravi 175mg/43.75mg/200mg tablets (Actavis UK Ltd) 100 tablet,782211,entacapone,200,8576,milligram,NA,NA,NA,NA,NA,NA,100
+28006011000001109,Sastravi 175mg/43.75mg/200mg tablets (Actavis UK Ltd) 100 tablet,789578,levodopa,175,8576,milligram,NA,NA,NA,NA,NA,NA,100
+28006011000001109,Sastravi 175mg/43.75mg/200mg tablets (Actavis UK Ltd) 100 tablet,740560,carbidopa,43.8,8576,milligram,NA,NA,NA,NA,NA,NA,100
+28624511000001108,Aripiprazole 5mg tablets (Teva UK Ltd) 28 tablet 2 x 14 tablets,757688,aripiprazole,5,8576,milligram,NA,NA,NA,NA,NA,NA,28
+28984911000001107,Ibuprofen 400mg tablets (Crescent Pharma Ltd) 84 tablet 6 x 14 tablets,1177480,ibuprofen,400,8576,milligram,NA,NA,NA,NA,NA,NA,84
+29927811000001101,Mupirocin 2% ointment (Sigma Pharmaceuticals Plc) 15 gram,951511,mupirocin,NA,NA,NA,300,8576,milligram,15000,8576,milligram,NA
+30884811000001106,Rivastigmine 6mg capsules (Mawdsley-Brooks &amp; Company Ltd) 28 capsule,733523,rivastigmine,6,8576,milligram,NA,NA,NA,NA,NA,NA,28
+4319411000001107,Coal tar solution (Alliance Healthcare (Distribution) Ltd) 500 ml,1000995,coal tar,NA,NA,NA,100000,8576,milligram,500,8587,milliliter,NA
+4417311000001103,Atracurium besilate 250mg/25ml solution for injection vials (A A H Pharmaceuticals Ltd) 1 vial,19014341,atracurium,NA,NA,NA,250,8576,milligram,25,8587,milliliter,1
+4767611000001102,Protirelin 200micrograms/2ml solution for injection ampoules (Alliance Healthcare (Distribution) Ltd) 10 ampoule,19001701,thyrotropin-releasing hormone,NA,NA,NA,0.2,8576,milligram,2,8587,milliliter,10
+8434011000001103,Diazoxide 25mg/5ml oral solution (Special Order) 1 ml,1523280,diazoxide,NA,NA,NA,5,8576,milligram,1,8587,milliliter,NA
+8555811000001101,Ketamine 5mg/5ml oral solution (Special Order) 1 ml,785649,ketamine,NA,NA,NA,1,8576,milligram,1,8587,milliliter,NA
+11357911000001105,Valupak Glucosamine 400mg / Chondroitin 100mg tablets (BR Pharmaceuticals Ltd) 90 tablet,1395573,chondroitin sulfates,500,8576,milligram,NA,NA,NA,NA,NA,NA,NA
+11357911000001105,Valupak Glucosamine 400mg / Chondroitin 100mg tablets (BR Pharmaceuticals Ltd) 90 tablet,1360332,glucosamine,500,8576,milligram,NA,NA,NA,NA,NA,NA,NA
+12212511000001104,Azathioprine 45mg/5ml oral suspension (Special Order) 1 ml,19014878,azathioprine,NA,NA,NA,9,8576,milligram,1,8587,milliliter,NA
+12248611000001107,Calcium carbonate 100mg/5ml oral suspension (Special Order) 1 ml,19035704,calcium carbonate,NA,NA,NA,20,8576,milligram,1,8587,milliliter,NA
+12880911000001103,Salbutamol 5mg/2.5ml nebuliser liquid unit dose vials (Kent Pharma (UK) Ltd) 20 unit dose,1154343,albuterol,NA,NA,NA,5,8576,milligram,2.5,8587,milliliter,20
+12980311000001105,Mirtazapine 750micrograms/5ml oral suspension (Special Order) 1 ml,725131,mirtazapine,NA,NA,NA,0.15,8576,milligram,1,8587,milliliter,NA
+13103011000001107,Cardicor 1.25mg tablets (Dowelhurst Ltd) 28 tablet,1338005,bisoprolol,1.25,8576,milligram,NA,NA,NA,NA,NA,NA,28
+13869011000001103,Ebixa 10mg tablets (DE Pharmaceuticals) 28 tablet,701322,memantine,10,8576,milligram,NA,NA,NA,NA,NA,NA,28
+13928411000001103,Lyrica 50mg capsules (DE Pharmaceuticals) 84 capsule,734354,pregabalin,50,8576,milligram,NA,NA,NA,NA,NA,NA,84
+15059811000001108,Aciclovir 200mg/5ml oral suspension sugar free (Sigma Pharmaceuticals Plc) 125 ml,1703687,acyclovir,NA,NA,NA,5000,8576,milligram,125,8587,milliliter,NA
+15254511000001102,Famciclovir 250mg tablets (Alliance Healthcare (Distribution) Ltd) 56 tablet 8 x 7 tablets,1703603,famciclovir,250,8576,milligram,NA,NA,NA,NA,NA,NA,56
+16230111000001101,Pulmicort 100 Turbohaler (Lexon (UK) Ltd) 200 dose,939259,budesonide,NA,NA,NA,20,8576,milligram,200,45744809,Actuation,NA
+16457711000001102,Casodex 50mg tablets (Mawdsley-Brooks &amp; Company Ltd) 30 tablet,1344381,bicalutamide,50,8576,milligram,NA,NA,NA,NA,NA,NA,30
+16534811000001108,Lamictal 50mg tablets (Mawdsley-Brooks &amp; Company Ltd) 56 tablet,705103,lamotrigine,50,8576,milligram,NA,NA,NA,NA,NA,NA,56
+17066611000001109,Multaq 400mg tablets (Sanofi) 60 tablet 3 x 20 tablets,40163615,dronedarone,400,8576,milligram,NA,NA,NA,NA,NA,NA,60
+17624511000001102,Priadel 400mg modified-release tablets (Necessity Supplies Ltd) 100 tablet,751246,lithium carbonate,400,8576,milligram,NA,NA,NA,NA,NA,NA,100
+19998411000001106,Sodium thiosulfate 5g/10ml solution for injection ampoules (Special Order) 5 ampoule,45775550,thiosulfate,NA,NA,NA,5000,8576,milligram,10,8587,milliliter,5
+20134511000001107,Naratriptan 2.5mg tablets (Teva UK Ltd) 12 tablet 2 x 6 tablets,1118117,naratriptan,2.5,8576,milligram,NA,NA,NA,NA,NA,NA,12
+21560011000001103,Morphine hydrochloride 5mg/5ml solution for injection ampoules (Special Order) 1 ampoule,1110410,morphine,NA,NA,NA,5,8576,milligram,5,8587,milliliter,1
+21929011000001106,Nicorette Freshmint 2mg medicated chewing gum (McNeil Products Ltd) 25 piece,718583,nicotine,2,8576,milligram,NA,NA,NA,NA,NA,NA,25
+22067811000001107,Temazepam 10mg tablets (Norchem Ltd) 28 tablet,836715,temazepam,10,8576,milligram,NA,NA,NA,NA,NA,NA,28
+23484011000001106,Enalapril 10mg tablets (Accord-UK Ltd) 28 tablet 2 x 14 tablets,1341927,enalapril,10,8576,milligram,NA,NA,NA,NA,NA,NA,28
+28023911000001109,Anatera 500mg/5ml solution for injection vials (Alcon Eye Care UK Ltd) 12 vial,996625,fluorescein,NA,NA,NA,500,8576,milligram,5,8587,milliliter,12
+29926411000001100,Mometasone 0.1% ointment (Sigma Pharmaceuticals Plc) 100 gram,905233,mometasone,NA,NA,NA,100,8576,milligram,100000,8576,milligram,NA
+30212811000001108,Ibuprofen 200mg tablets (Mawdsley-Brooks &amp; Company Ltd) 84 tablet,1177480,ibuprofen,200,8576,milligram,NA,NA,NA,NA,NA,NA,84
+30802211000001100,Lithium carbonate 250mg tablets (Alliance Healthcare (Distribution) Ltd) 100 tablet,751246,lithium carbonate,250,8576,milligram,NA,NA,NA,NA,NA,NA,100
+1415411000001105,Zopiclone 3.75mg tablets (Viatris UK Healthcare Ltd) 28 tablet 2 x 14 tablets,19044883,zopiclone,3.75,8576,milligram,NA,NA,NA,NA,NA,NA,28
+1453911000001108,Flamrase 25 EC tablets (Teva UK Ltd) 28 tablet 2 x 14 tablets,1124300,diclofenac,25,8576,milligram,NA,NA,NA,NA,NA,NA,28
+1461611000001106,Ibuprofen 400mg tablets (Alliance Healthcare (Distribution) Ltd) 250 tablet,1177480,ibuprofen,400,8576,milligram,NA,NA,NA,NA,NA,NA,250
+2010811000001106,Trihexyphenidyl 5mg tablets (Genus Pharmaceuticals Holdings Ltd) 84 tablet,705178,trihexyphenidyl,5,8576,milligram,NA,NA,NA,NA,NA,NA,84
+2933011000001108,Hydrocortisone 2.5% ointment (Kent Pharma (UK) Ltd) 15 gram,975125,hydrocortisone,NA,NA,NA,375,8576,milligram,15000,8576,milligram,NA
+4550211000001105,Testoderm 6mg/24hours patches (Ferring Pharmaceuticals Ltd) 30 patch,1636780,testosterone,NA,NA,NA,6,8576,milligram,24,8505,hour,30
+4627811000001103,Flolan 1.5mg powder and solvent (pH10.5) for solution for infusion vials (GlaxoSmithKline UK Ltd) 1 vial,1354118,epoprostenol,1.5,8576,milligram,NA,NA,NA,NA,NA,NA,1
+5356811000001102,Detrusitol 2mg tablets (Waymade Healthcare Plc) 56 tablet,913782,tolterodine,2,8576,milligram,NA,NA,NA,NA,NA,NA,56
+5358111000001108,Didronel 200mg tablets (Waymade Healthcare Plc) 60 tablet,1552929,etidronate,200,8576,milligram,NA,NA,NA,NA,NA,NA,60
+5992811000001100,Cimetidine 200mg/5ml oral solution sugar free (A A H Pharmaceuticals Ltd) 300 ml,997276,cimetidine,NA,NA,NA,12000,8576,milligram,300,8587,milliliter,NA
+7552011000001106,Co-codaprin 8mg/400mg dispersible tablets sugar free (Actavis UK Ltd) 100 tablet,1112807,aspirin,400,8576,milligram,NA,NA,NA,NA,NA,NA,100
+7552011000001106,Co-codaprin 8mg/400mg dispersible tablets sugar free (Actavis UK Ltd) 100 tablet,1201620,codeine,8,8576,milligram,NA,NA,NA,NA,NA,NA,100
+7986111000001109,Mirtazapine 30mg tablets (Accord-UK Ltd) 28 tablet 2 x 14 tablets,725131,mirtazapine,30,8576,milligram,NA,NA,NA,NA,NA,NA,28
+8573611000001102,Levothyroxine sodium 200micrograms/5ml oral solution (Special Order) 1 ml,1501700,levothyroxine,NA,NA,NA,0.04,8576,milligram,1,8587,milliliter,NA
+8966611000001109,Folic acid 400microgram tablets (Sovereign Medical Ltd) 90 tablet,19111620,folic acid,0.4,8576,milligram,NA,NA,NA,NA,NA,NA,90
+9329611000001102,Lamotrigine 50mg tablets (Kent Pharma (UK) Ltd) 56 tablet 4 x 14 tablets,705103,lamotrigine,50,8576,milligram,NA,NA,NA,NA,NA,NA,56
+10205311000001105,Lamotrigine 50mg dispersible tablets sugar free (Dexcel-Pharma Ltd) 56 tablet 4 x 14 tablets,705103,lamotrigine,50,8576,milligram,NA,NA,NA,NA,NA,NA,56
+10460411000001107,Zyprexa 15mg tablets (Dowelhurst Ltd) 28 tablet,785788,olanzapine,15,8576,milligram,NA,NA,NA,NA,NA,NA,28
+10982011000001100,Largactil 50mg tablets (Waymade Healthcare Plc) 56 tablet,794852,chlorpromazine,50,8576,milligram,NA,NA,NA,NA,NA,NA,56
+11599511000001101,Metformin 500mg/5ml oral solution sugar free (Rosemont Pharmaceuticals Ltd) 150 ml,1503297,metformin,NA,NA,NA,15000,8576,milligram,150,8587,milliliter,NA
+11639611000001103,Alfacalcidol 1micrograms/5ml oral solution (Special Order) 1 ml,19014202,alfacalcidol,NA,NA,NA,2e-4,8576,milligram,1,8587,milliliter,NA
+12150211000001108,Phenobarbital sodium 100mg/5ml oral solution (Special Order) 1 ml,734275,phenobarbital,NA,NA,NA,20,8576,milligram,1,8587,milliliter,NA
+12965911000001100,Zinc sulfate 200mg/5ml oral solution (Special Order) 1 ml,19044522,zinc sulfate,NA,NA,NA,40,8576,milligram,1,8587,milliliter,NA
+13221011000001102,Zonegran 25mg capsules (Dowelhurst Ltd) 14 capsule,744798,zonisamide,25,8576,milligram,NA,NA,NA,NA,NA,NA,14
+13858411000001109,Crestor 20mg tablets (DE Pharmaceuticals) 28 tablet,1510813,rosuvastatin,20,8576,milligram,NA,NA,NA,NA,NA,NA,28
+13885611000001109,Simvastatin 20mg/5ml oral solution (Special Order) 1 ml,1539403,simvastatin,NA,NA,NA,4,8576,milligram,1,8587,milliliter,NA
+14761211000001108,Voltarol Retard 100mg tablets (Sigma Pharmaceuticals Plc) 30 tablet,1124300,diclofenac,100,8576,milligram,NA,NA,NA,NA,NA,NA,30
+15629311000001105,Dexamethasone 2mg tablets (Teva UK Ltd) 500 tablet,1518254,dexamethasone,2,8576,milligram,NA,NA,NA,NA,NA,NA,500
+17023511000001108,"Epsom Salts (Bell,Sons &amp; Co (Druggists) Ltd) 200 gram",19093848,magnesium sulfate,200000,8576,milligram,NA,NA,NA,NA,NA,NA,NA
+17199211000001109,Flutamide 250mg tablets (Sovereign Medical Ltd) 84 tablet 4 x 21 tablets,1356461,flutamide,250,8576,milligram,NA,NA,NA,NA,NA,NA,84
+17518511000001109,Neurontin 100mg capsules (Mawdsley-Brooks &amp; Company Ltd) 100 capsule,797399,gabapentin,100,8576,milligram,NA,NA,NA,NA,NA,NA,100
+17991411000001105,Levothyroxine sodium 114microgram / Liothyronine 27microgram tablets (Special Order) 1 tablet,1505346,liothyronine,0.027,8576,milligram,NA,NA,NA,NA,NA,NA,1
+17991411000001105,Levothyroxine sodium 114microgram / Liothyronine 27microgram tablets (Special Order) 1 tablet,1501700,levothyroxine,0.114,8576,milligram,NA,NA,NA,NA,NA,NA,1
+19180311000001100,Remifentanil 1mg powder for concentrate for solution for injection vials (Teva UK Ltd) 5 vial,19016749,remifentanil,1,8576,milligram,NA,NA,NA,NA,NA,NA,5
+21387511000001105,Levothyroxine sodium 50micrograms/5ml oral suspension (Special Order) 100 ml,1501700,levothyroxine,NA,NA,NA,1,8576,milligram,100,8587,milliliter,NA
+21841711000001103,Chlorpromazine 25mg tablets (Waymade Healthcare Plc) 28 tablet,794852,chlorpromazine,25,8576,milligram,NA,NA,NA,NA,NA,NA,28
+22680811000001101,Paracetamol 120mg/5ml oral suspension paediatric (A A H Pharmaceuticals Ltd) 100 ml,1125315,acetaminophen,NA,NA,NA,2400,8576,milligram,100,8587,milliliter,NA
+23261411000001100,Paracetamol 500mg caplets (AM Distributions (Yorkshire) Ltd) 100 tablet 10 x 10 tablets,1125315,acetaminophen,500,8576,milligram,NA,NA,NA,NA,NA,NA,100
+24433511000001105,Dantrolene 100mg/5ml oral suspension (Drug Tariff Special Order) 100 ml,711714,dantrolene,NA,NA,NA,2000,8576,milligram,100,8587,milliliter,NA
+26854511000001109,Nifedipine 20mg modified-release tablets (Ennogen Healthcare Ltd) 56 tablet,1318853,nifedipine,20,8576,milligram,NA,NA,NA,NA,NA,NA,56
+1331411000001105,Atenolol 50mg tablets (Sandoz Ltd) 28 tablet 2 x 14 tablets,1314002,atenolol,50,8576,milligram,NA,NA,NA,NA,NA,NA,28
+1333311000001102,Verapamil 120mg tablets (Teva UK Ltd) 28 tablet 2 x 14 tablets,1307863,verapamil,120,8576,milligram,NA,NA,NA,NA,NA,NA,28
+1341011000001100,Bisoprolol 5mg tablets (Sterwin Medicines) 28 tablet 2 x 14 tablets,1338005,bisoprolol,5,8576,milligram,NA,NA,NA,NA,NA,NA,28
+1399711000001109,Chloramphenicol 1% eye ointment (Kent Pharma (UK) Ltd) 4 gram,990069,chloramphenicol,NA,NA,NA,40,8576,milligram,4000,8576,milligram,NA
+2461211000001105,Calamine lotion (Thornton &amp; Ross Ltd) 100 ml,961145,glycerin,NA,NA,NA,5000,8576,milligram,100,8587,milliliter,NA
+2461211000001105,Calamine lotion (Thornton &amp; Ross Ltd) 100 ml,977968,sodium citrate,NA,NA,NA,500,8576,milligram,100,8587,milliliter,NA
+2461211000001105,Calamine lotion (Thornton &amp; Ross Ltd) 100 ml,923540,phenol,NA,NA,NA,500,8576,milligram,100,8587,milliliter,NA
+2461211000001105,Calamine lotion (Thornton &amp; Ross Ltd) 100 ml,911064,zinc oxide,NA,NA,NA,5000,8576,milligram,100,8587,milliliter,NA
+2461211000001105,Calamine lotion (Thornton &amp; Ross Ltd) 100 ml,902616,calamine,NA,NA,NA,14500,8576,milligram,100,8587,milliliter,NA
+2461211000001105,Calamine lotion (Thornton &amp; Ross Ltd) 100 ml,19016467,bentonite,NA,NA,NA,3000,8576,milligram,100,8587,milliliter,NA
+3682011000001104,Sodium Amytal 200mg capsules (Special Order) 100 capsule,712757,amobarbital,200,8576,milligram,NA,NA,NA,NA,NA,NA,100
+4647611000001104,Robitussin Dry Cough 7.5mg/5ml oral solution sugar free (Haleon UK Trading Ltd) 100 ml,1119510,dextromethorphan,NA,NA,NA,150,8576,milligram,100,8587,milliliter,NA
+4874611000001104,Glucose 50% solution for infusion 20ml ampoules (Martindale Pharmaceuticals Ltd) 10 ampoule,1560524,glucose,NA,NA,NA,10000,8576,milligram,20,8587,milliliter,10
+4955011000001102,Fluorouracil 1g/20ml solution for injection vials (medac UK) 1 vial,955632,fluorouracil,NA,NA,NA,1000,8576,milligram,20,8587,milliliter,1
+5024311000001102,Steriflex No.27 glucose 5% / lidocaine 2g/500ml (0.4%) infusion 500ml bags (Fresenius Kabi Ltd) 1 bag,1560524,glucose,NA,NA,NA,25000,8576,milligram,500,8587,milliliter,1
+5024311000001102,Steriflex No.27 glucose 5% / lidocaine 2g/500ml (0.4%) infusion 500ml bags (Fresenius Kabi Ltd) 1 bag,989878,lidocaine,NA,NA,NA,2000,8576,milligram,500,8587,milliliter,1
+5194711000001100,Podophyllum resin powder (Alliance Healthcare (Distribution) Ltd) 25 gram,947651,podophyllin,25000,8576,milligram,NA,NA,NA,NA,NA,NA,NA
+5448811000001109,Glimepiride 1mg tablets (Dowelhurst Ltd) 30 tablet,1597756,glimepiride,1,8576,milligram,NA,NA,NA,NA,NA,NA,30
+5455311000001107,Celiprolol 200mg tablets (Dowelhurst Ltd) 60 tablet,19049145,celiprolol,200,8576,milligram,NA,NA,NA,NA,NA,NA,60
+8007511000001101,Jackson's Vapour Rub (Herbal Concepts Ltd) 50 gram,909440,methyl salicylate,NA,NA,NA,2500,8576,milligram,50000,8576,milligram,NA
+8007511000001101,Jackson's Vapour Rub (Herbal Concepts Ltd) 50 gram,43013824,terpineol,NA,NA,NA,1250,8576,milligram,50000,8576,milligram,NA
+8007511000001101,Jackson's Vapour Rub (Herbal Concepts Ltd) 50 gram,901656,menthol,NA,NA,NA,1300,8576,milligram,50000,8576,milligram,NA
+8007511000001101,Jackson's Vapour Rub (Herbal Concepts Ltd) 50 gram,938205,camphor,NA,NA,NA,1250,8576,milligram,50000,8576,milligram,NA
+8007511000001101,Jackson's Vapour Rub (Herbal Concepts Ltd) 50 gram,1180412,Eucalyptus oil,NA,NA,NA,2500,8576,milligram,50000,8576,milligram,NA
+8239011000001101,Amisulpride 25mg/5ml oral suspension (Special Order) 1 ml,19057607,amisulpride,NA,NA,NA,5,8576,milligram,1,8587,milliliter,NA
+8328511000001109,Carbimazole 10mg/5ml oral solution (Special Order) 1 ml,19040606,carbimazole,NA,NA,NA,2,8576,milligram,1,8587,milliliter,NA
+8617911000001100,Metformin 850mg/5ml oral solution (Special Order) 1 ml,1503297,metformin,NA,NA,NA,170,8576,milligram,1,8587,milliliter,NA
+10437811000001101,Indapamide 2.5mg tablets (Niche Generics Ltd) 28 tablet 2 x 14 tablets,978555,indapamide,2.5,8576,milligram,NA,NA,NA,NA,NA,NA,28
+10858611000001108,Fluorets 1mg ophthalmic strips (Bausch &amp; Lomb UK Ltd) 100 strip,996625,fluorescein,1,8576,milligram,NA,NA,NA,NA,NA,NA,100
+10908811000001109,Botulinum antitoxin 700mg powder for solution for injection vials (Special Order) 1 vial,35605976,botulinum neurotoxin G immune FAB2,481,8510,unit,NA,NA,NA,NA,NA,NA,1
+10908811000001109,Botulinum antitoxin 700mg powder for solution for injection vials (Special Order) 1 vial,35605974,botulinum neurotoxin F immune FAB2,1560,8510,unit,NA,NA,NA,NA,NA,NA,1
+10908811000001109,Botulinum antitoxin 700mg powder for solution for injection vials (Special Order) 1 vial,35605972,botulinum neurotoxin E immune FAB2,1640,8510,unit,NA,NA,NA,NA,NA,NA,1
+10908811000001109,Botulinum antitoxin 700mg powder for solution for injection vials (Special Order) 1 vial,35605970,botulinum neurotoxin D immune FAB2,495,8510,unit,NA,NA,NA,NA,NA,NA,1
+10908811000001109,Botulinum antitoxin 700mg powder for solution for injection vials (Special Order) 1 vial,35605968,botulinum neurotoxin C immune FAB2,1550,8510,unit,NA,NA,NA,NA,NA,NA,1
+10908811000001109,Botulinum antitoxin 700mg powder for solution for injection vials (Special Order) 1 vial,35605966,botulinum neurotoxin A immune FAB2,897,8510,unit,NA,NA,NA,NA,NA,NA,1
+10908811000001109,Botulinum antitoxin 700mg powder for solution for injection vials (Special Order) 1 vial,35605957,botulinum neurotoxin B immune FAB2,3530,8510,unit,NA,NA,NA,NA,NA,NA,1
+12793111000001109,Metformin 5mg/5ml oral solution (Special Order) 1 ml,1503297,metformin,NA,NA,NA,1,8576,milligram,1,8587,milliliter,NA
+13166111000001104,Propranolol 20mg/5ml oral suspension (Special Order) 1 ml,1353766,propranolol,NA,NA,NA,4,8576,milligram,1,8587,milliliter,NA
+13292911000001100,Thiamine 20mg/5ml oral solution (Special Order) 1 ml,19137312,thiamine,NA,NA,NA,4,8576,milligram,1,8587,milliliter,NA
+14007111000001108,Topamax 25mg tablets (DE Pharmaceuticals) 60 tablet,742267,topiramate,25,8576,milligram,NA,NA,NA,NA,NA,NA,60
+14014111000001101,Trospium chloride 20mg tablets (DE Pharmaceuticals) 60 tablet,991825,trospium,20,8576,milligram,NA,NA,NA,NA,NA,NA,60
+14043111000001109,Adalat LA 20mg tablets (Sigma Pharmaceuticals Plc) 14 tablet,1318853,nifedipine,20,8576,milligram,NA,NA,NA,NA,NA,NA,14
+14233111000001101,Estradiol 2mg tablets (Sigma Pharmaceuticals Plc) 42 tablet,1548195,estradiol,2,8576,milligram,NA,NA,NA,NA,NA,NA,42
+14314311000001100,Didronel 200mg tablets (Sigma Pharmaceuticals Plc) 60 tablet,1552929,etidronate,200,8576,milligram,NA,NA,NA,NA,NA,NA,60
+14781511000001108,Minocycline 100mg modified-release capsules (Sandoz Ltd) 56 capsule 8 x 7 capsules,1708880,minocycline,100,8576,milligram,NA,NA,NA,NA,NA,NA,56
+15048711000001107,Vancomycin 1g powder for solution for infusion vials (Wockhardt UK Ltd) 1 vial,1707687,vancomycin,1000,8576,milligram,NA,NA,NA,NA,NA,NA,1
+15359811000001107,Spasmonal 60mg capsules (Waymade Healthcare Plc) 100 capsule,19030751,alverine,60,8576,milligram,NA,NA,NA,NA,NA,NA,100
+15422311000001104,Diamorphine 5mg powder for solution for injection ampoules (Accord-UK Ltd) 5 ampoule 5 ampoules,19022417,heroin,5,8576,milligram,NA,NA,NA,NA,NA,NA,5
+15446411000001105,Skinsan 1% skin cleanser (Ecolab Healthcare Division) 500 ml,1704758,triclosan,NA,NA,NA,5000,8576,milligram,500,8587,milliliter,NA
+16086011000001104,Topiramate 100mg tablets (Actavis UK Ltd) 60 tablet,742267,topiramate,100,8576,milligram,NA,NA,NA,NA,NA,NA,60
+16253611000001104,Abilify 15mg tablets (Mawdsley-Brooks &amp; Company Ltd) 28 tablet,757688,aripiprazole,15,8576,milligram,NA,NA,NA,NA,NA,NA,28
+16457311000001101,Carteolol 1% eye drops (Mawdsley-Brooks &amp; Company Ltd) 5 ml,950370,carteolol,NA,NA,NA,50,8576,milligram,5,8587,milliliter,NA
+17923511000001104,Hydrocortisone 1% ointment (Phoenix Healthcare Distribution Ltd) 15 gram,975125,hydrocortisone,NA,NA,NA,150,8576,milligram,15000,8576,milligram,NA
+18268911000001104,Intrinsa 300micrograms/24hours transdermal patches (Necessity Supplies Ltd) 8 patch,1636780,testosterone,NA,NA,NA,0.3,8576,milligram,24,8505,hour,8
+19240411000001101,Piperacillin 4g / Tazobactam 500mg powder for solution for injection vials (A A H Pharmaceuticals Ltd) 10 vial,1741122,tazobactam,500,8576,milligram,NA,NA,NA,NA,NA,NA,10
+19240411000001101,Piperacillin 4g / Tazobactam 500mg powder for solution for injection vials (A A H Pharmaceuticals Ltd) 10 vial,1746114,piperacillin,4000,8576,milligram,NA,NA,NA,NA,NA,NA,10
+19426411000001103,Iscador M c Hg 100nanograms/1ml solution for injection ampoules (Weleda (UK) Ltd) 7 ampoule,1330974,Viscum album preparation,NA,NA,NA,1e-4,8576,milligram,1,8587,milliliter,7
+21381011000001107,Glycopyrronium bromide 0.05% solution (Special Order) 600 ml,45775571,glycopyrronium,NA,NA,NA,300,8576,milligram,600,8587,milliliter,NA
+21932711000001104,Dorzolamide 20mg/ml / Timolol 5mg/ml eye drops (Waymade Healthcare Plc) 5 ml,981709,dorzolamide,NA,NA,NA,100,8576,milligram,5,8587,milliliter,NA
+21932711000001104,Dorzolamide 20mg/ml / Timolol 5mg/ml eye drops (Waymade Healthcare Plc) 5 ml,902427,timolol,NA,NA,NA,25,8576,milligram,5,8587,milliliter,NA
+24656511000001100,Zoledronic acid 5mg/100ml solution for infusion vials (Dr Reddy's Laboratories (UK) Ltd) 1 vial,1524674,zoledronic acid,NA,NA,NA,5,8576,milligram,100,8587,milliliter,1
+29799111000001104,"Colecalciferol 1,000unit capsules (Sigma Pharmaceuticals Plc) 30 capsule",19095164,cholecalciferol,1000,8510,unit,NA,NA,NA,NA,NA,NA,30
+30836511000001107,Dipeptiven 10g/50ml concentrate for solution for infusion bottles (Fresenius Kabi Ltd) 10 bottle,42904285,alanylglutamine,NA,NA,NA,10000,8576,milligram,50,8587,milliliter,10
+30844411000001101,Paracetamol 500mg capsules (Mawdsley-Brooks &amp; Company Ltd) 32 capsule,1125315,acetaminophen,500,8576,milligram,NA,NA,NA,NA,NA,NA,32
+38798811000001100,Atomoxetine 10mg capsules (Medihealth (Northern) Ltd) 28 capsule,742185,atomoxetine,10,8576,milligram,NA,NA,NA,NA,NA,NA,28
+38876811000001105,Doxepin 25mg capsules (Medihealth (Northern) Ltd) 28 capsule,738156,doxepin,25,8576,milligram,NA,NA,NA,NA,NA,NA,28
+38877911000001102,Duloxetine 30mg gastro-resistant capsules (Medihealth (Northern) Ltd) 28 capsule,715259,duloxetine,30,8576,milligram,NA,NA,NA,NA,NA,NA,28
+39073011000001106,Oxycodone 20mg/2ml solution for injection ampoules (Medihealth (Northern) Ltd) 5 ampoule,1124957,oxycodone,NA,NA,NA,20,8576,milligram,2,8587,milliliter,5
+39081711000001103,Sumatriptan 3mg/0.5ml solution for injection pre-filled pens (Alliance Healthcare (Distribution) Ltd) 2 pre-filled disposable injection,1140643,sumatriptan,NA,NA,NA,3,8576,milligram,0.5,8587,milliliter,2
+39319811000001105,Melatonin 3mg capsules (A A H Pharmaceuticals Ltd) 30 capsule 3 x 10 capsules,1301152,melatonin,3,8576,milligram,NA,NA,NA,NA,NA,NA,30
+39250211000001100,Pregabalin 25mg capsules (Bristol Laboratories Ltd) 56 capsule 4 x 14 capsules,734354,pregabalin,25,8576,milligram,NA,NA,NA,NA,NA,NA,56
+39153911000001103,Quetiapine 150mg tablets (Aristo Pharma Ltd) 60 tablet 6 x 10 tablets,766814,quetiapine,150,8576,milligram,NA,NA,NA,NA,NA,NA,60
+39215711000001105,Ranitidine 300mg tablets (Medihealth (Northern) Ltd) 30 tablet,961047,ranitidine,300,8576,milligram,NA,NA,NA,NA,NA,NA,30
+38290011000001100,Entyvio 108mg/0.68ml solution for injection pre-filled pens (Takeda UK Ltd) 2 pre-filled disposable injection,45774639,vedolizumab,NA,NA,NA,108,8576,milligram,0.68,8587,milliliter,2
+37061311000001105,Dorzolamide 20mg/ml / Timolol 5mg/ml eye drops 0.2ml unit dose preservative free (Mawdsley-Brooks &amp; Company Ltd) 60 unit dose 12 x 5 x 0.2ml unit doses,902427,timolol,NA,NA,NA,1,8576,milligram,0.2,8587,milliliter,60
+37061311000001105,Dorzolamide 20mg/ml / Timolol 5mg/ml eye drops 0.2ml unit dose preservative free (Mawdsley-Brooks &amp; Company Ltd) 60 unit dose 12 x 5 x 0.2ml unit doses,981709,dorzolamide,NA,NA,NA,4,8576,milligram,0.2,8587,milliliter,60
+38608411000001107,Aripiprazole 5mg tablets (Crescent Pharma Ltd) 28 tablet 2 x 14 tablets,757688,aripiprazole,5,8576,milligram,NA,NA,NA,NA,NA,NA,28
+38077711000001100,Atenolol 50mg tablets (Accord-UK Ltd) 28 tablet 2 x 14 tablets,1314002,atenolol,50,8576,milligram,NA,NA,NA,NA,NA,NA,28
+37255311000001109,Atomoxetine 80mg capsules (Zentiva Pharma UK Ltd) 28 capsule 4 x 7 capsules,742185,atomoxetine,80,8576,milligram,NA,NA,NA,NA,NA,NA,28
+37741211000001109,Dermovate 0.05% cream (CST Pharma Ltd) 100 gram,998415,clobetasol,NA,NA,NA,50,8576,milligram,100000,8576,milligram,NA
+37742411000001103,Dexafree 1mg/1ml eye drops 0.4ml unit dose (CST Pharma Ltd) 30 unit dose,1518254,dexamethasone,NA,NA,NA,0.8,8576,milligram,0.4,8587,milliliter,NA
+37067511000001105,Fenofibrate micronised 200mg capsules (Mawdsley-Brooks &amp; Company Ltd) 28 capsule,1551803,fenofibrate,200,8576,milligram,NA,NA,NA,NA,NA,NA,28
+36802411000001107,Fycompa 4mg tablets (Abacus Medicine Ltd) 28 tablet,42904177,perampanel,4,8576,milligram,NA,NA,NA,NA,NA,NA,28
+37525311000001101,Januvia 25mg tablets (Mawdsley-Brooks &amp; Company Ltd) 28 tablet,1580747,sitagliptin,25,8576,milligram,NA,NA,NA,NA,NA,NA,28
+37515911000001106,Latuda 18.5mg tablets (CST Pharma Ltd) 28 tablet,40230761,lurasidone,18.5,8576,milligram,NA,NA,NA,NA,NA,NA,28
+37741811000001105,Lercanidipine 10mg tablets (CST Pharma Ltd) 28 tablet,19015802,lercanidipine,10,8576,milligram,NA,NA,NA,NA,NA,NA,28
+37117611000001100,Levothyroxine sodium 100micrograms/5ml oral solution sugar free (Mawdsley-Brooks &amp; Company Ltd) 100 ml,1501700,levothyroxine,NA,NA,NA,2,8576,milligram,100,8587,milliliter,NA
+38147911000001107,Lyrinel XL 10mg tablets (DE Pharmaceuticals) 30 tablet,918906,oxybutynin,10,8576,milligram,NA,NA,NA,NA,NA,NA,30
+37803311000001106,Melatonin 5mg/5ml oral suspension alcohol free (Drug Tariff Special Order) 100 ml,1301152,melatonin,NA,NA,NA,100,8576,milligram,100,8587,milliliter,NA
+38416611000001109,Noradrenaline (base) 10mg/10ml solution for infusion ampoules (Special Order) 1 ampoule,1321341,norepinephrine,NA,NA,NA,10,8576,milligram,10,8587,milliliter,1
+37875711000001102,Nortriptyline 25mg tablets (Alliance Healthcare (Distribution) Ltd) 84 tablet,721724,nortriptyline,25,8576,milligram,NA,NA,NA,NA,NA,NA,84
+37694911000001103,NovoMix 30 FlexPen 100units/ml suspension for injection 3ml pre-filled pens (Ethigen Ltd) 5 pre-filled disposable injection,1567198,"insulin aspart, human",NA,NA,NA,90,8510,unit,3,8587,milliliter,NA
+37694911000001103,NovoMix 30 FlexPen 100units/ml suspension for injection 3ml pre-filled pens (Ethigen Ltd) 5 pre-filled disposable injection,1531601,"insulin aspart protamine, human",NA,NA,NA,210,8510,unit,3,8587,milliliter,NA
+37214411000001105,Oftaox 0.25% eye drops (Kestrel Ophthalmics Ltd) 8 ml,787787,hyaluronate,NA,NA,NA,19.2,8576,milligram,8,8587,milliliter,NA
+37601411000001107,Ozalin 2mg/ml oral solution 5ml unit dose ampoules (Primex Pharmaceuticals Oy) 10 ampoule,708298,midazolam,NA,NA,NA,10,8576,milligram,5,8587,milliliter,10
+37848411000001104,"Retinol 4,500unit / Colecalciferol 450unit capsules (Tor Generics Ltd) 84 capsule",19009540,vitamin E,4500,8510,unit,NA,NA,NA,NA,NA,NA,84
+37848411000001104,"Retinol 4,500unit / Colecalciferol 450unit capsules (Tor Generics Ltd) 84 capsule",19095164,cholecalciferol,450,8510,unit,NA,NA,NA,NA,NA,NA,84
+38011011000001104,Solifenacin 5mg tablets (Sun Pharma UK Ltd) 30 tablet 3 x 10 tablets,916005,solifenacin,5,8576,milligram,NA,NA,NA,NA,NA,NA,30
+37982311000001109,Syonell 500mg gastro-resistant tablets (Lupin Healthcare (UK) Ltd) 30 tablet 5 x 6 tablets,745466,valproate,500,8576,milligram,NA,NA,NA,NA,NA,NA,30
+37649911000001106,Talzenna 0.25mg capsules (Pfizer Ltd) 30 capsule,35201068,talazoparib,0.25,8576,milligram,NA,NA,NA,NA,NA,NA,30
+37827911000001109,Tramadol 37.5mg / Paracetamol 325mg tablets (DE Pharmaceuticals) 60 tablet,1125315,acetaminophen,325,8576,milligram,NA,NA,NA,NA,NA,NA,60
+37827911000001109,Tramadol 37.5mg / Paracetamol 325mg tablets (DE Pharmaceuticals) 60 tablet,1103314,tramadol,37.5,8576,milligram,NA,NA,NA,NA,NA,NA,60
+38172111000001106,Unguentum M cream (DE Pharmaceuticals) 500 gram,929128,propylene glycol,NA,NA,NA,150000,8576,milligram,500000,8576,milligram,NA
+38336511000001107,Vancomycin 2g/540ml infusion bags (Special Order) 1 bag,1707687,vancomycin,NA,NA,NA,2000,8576,milligram,540,8587,milliliter,1
+37242011000001103,Vardenafil 5mg tablets (Zentiva Pharma UK Ltd) 8 tablet,1311276,vardenafil,5,8576,milligram,NA,NA,NA,NA,NA,NA,8
+36902611000001102,Versatis 700mg medicated plasters (Originalis B.V.) 30 plaster,989878,lidocaine,NA,NA,NA,50,8576,milligram,1000,8576,milligram,30
+37548311000001107,Zyprexa 5mg tablets (CST Pharma Ltd) 28 tablet,785788,olanzapine,5,8576,milligram,NA,NA,NA,NA,NA,NA,28
+35777311000001107,Fluticasone 0.05% cream (Alliance Healthcare (Distribution) Ltd) 30 gram,1149380,fluticasone,NA,NA,NA,15,8576,milligram,30000,8576,milligram,NA
+35835911000001103,Liothyronine 50microgram tablets (Special Order) 1 tablet,1505346,liothyronine,0.05,8576,milligram,NA,NA,NA,NA,NA,NA,1
+36582311000001100,Perampanel 5mg/5ml oral suspension (Special Order) 1 ml,42904177,perampanel,NA,NA,NA,1,8576,milligram,1,8587,milliliter,NA
+36440111000001104,Rabeprazole 20mg gastro-resistant tablets (Crescent Pharma Ltd) 28 tablet 2 x 14 tablets,911735,rabeprazole,20,8576,milligram,NA,NA,NA,NA,NA,NA,28
+35728511000001101,Tiger Balm White ointment (Omega Pharma Ltd) 30 gram,901656,menthol,NA,NA,NA,2400,8576,milligram,30000,8576,milligram,NA
+35728511000001101,Tiger Balm White ointment (Omega Pharma Ltd) 30 gram,938205,camphor,NA,NA,NA,3300,8576,milligram,30000,8576,milligram,NA
+35728511000001101,Tiger Balm White ointment (Omega Pharma Ltd) 30 gram,42900351,cajuput oil,NA,NA,NA,3900,8576,milligram,30000,8576,milligram,NA
+35728511000001101,Tiger Balm White ointment (Omega Pharma Ltd) 30 gram,19023184,clove oil,NA,NA,NA,450,8576,milligram,30000,8576,milligram,NA
+40932311000001108,Lenalidomide 25mg capsules (Accord-UK Ltd) 21 capsule 3 x 7 capsules,19026972,lenalidomide,25,8576,milligram,NA,NA,NA,NA,NA,NA,21
+41132011000001101,Atomoxetine 10mg capsules (Milpharm Ltd) 28 capsule 4 x 7 capsules,742185,atomoxetine,10,8576,milligram,NA,NA,NA,NA,NA,NA,28
+40131411000001109,Trastuzumab (Herceptin) 63mg/250ml in Sodium chloride 0.9% infusion bags (Special Order) 1 bag,1387104,trastuzumab,NA,NA,NA,63,8576,milligram,250,8587,milliliter,1
+40540911000001102,Pergoveris 450units/225units/0.72ml solution for injection pre-filled pens (Merck Serono Ltd) 1 pre-filled disposable injection,1543112,lutropin alfa,NA,NA,NA,225,8510,unit,0.72,8587,milliliter,1
+40540911000001102,Pergoveris 450units/225units/0.72ml solution for injection pre-filled pens (Merck Serono Ltd) 1 pre-filled disposable injection,1542948,follitropin alfa,NA,NA,NA,432,8510,unit,0.72,8587,milliliter,1
+40439011000001100,Calcipotriol 0.005% / Betamethasone dipropionate 0.05% gel (A A H Pharmaceuticals Ltd) 60 gram,920458,betamethasone,NA,NA,NA,30,8576,milligram,60000,8576,milligram,NA
+40439011000001100,Calcipotriol 0.005% / Betamethasone dipropionate 0.05% gel (A A H Pharmaceuticals Ltd) 60 gram,908921,calcipotriene,NA,NA,NA,3,8576,milligram,60000,8576,milligram,NA
+40603311000001109,Maviret 50mg/20mg granules sachets (AbbVie Ltd) 28 sachet,793844,pibrentasvir,20,8576,milligram,NA,NA,NA,NA,NA,NA,28
+40603311000001109,Maviret 50mg/20mg granules sachets (AbbVie Ltd) 28 sachet,793843,glecaprevir,50,8576,milligram,NA,NA,NA,NA,NA,NA,28
+40550311000001101,Glucose 5% infusion 250ml Freeflex bags (Fresenius Kabi Ltd) 1 bag,1560524,glucose,NA,NA,NA,12500,8576,milligram,250,8587,milliliter,1
+39893411000001108,Risperidone 250microgram tablets (Medihealth (Northern) Ltd) 20 tablet,735979,risperidone,0.25,8576,milligram,NA,NA,NA,NA,NA,NA,20
+40514211000001105,Keppra 100mg/ml oral solution (Pharmaram Ltd) 150 ml,711584,levetiracetam,NA,NA,NA,15000,8576,milligram,150,8587,milliliter,NA
+41171611000001104,Ondansetron 4mg/2ml solution for injection ampoules (Milpharm Ltd) 5 ampoule,1000560,ondansetron,NA,NA,NA,4,8576,milligram,2,8587,milliliter,5
+34535011000001109,Zytram SR 150mg tablets (Qdem Pharmaceuticals Ltd) 60 tablet,1103314,tramadol,150,8576,milligram,NA,NA,NA,NA,NA,NA,60
+34741011000001107,Venlasov XL 75mg capsules (Sovereign Medical Ltd) 28 capsule 2 x 14 capsules,743670,venlafaxine,75,8576,milligram,NA,NA,NA,NA,NA,NA,28
+34807611000001102,Sulfinpyrazone 200mg tablets (Special Order) 1 tablet,1236493,sulfinpyrazone,200,8576,milligram,NA,NA,NA,NA,NA,NA,1
+34025911000001108,Shortec 20mg/2ml solution for injection ampoules (Qdem Pharmaceuticals Ltd) 5 ampoule,1124957,oxycodone,NA,NA,NA,20,8576,milligram,2,8587,milliliter,5
+35547811000001103,Sertraline 75mg/5ml oral suspension (Special Order) 1 ml,739138,sertraline,NA,NA,NA,15,8576,milligram,1,8587,milliliter,NA
+35279411000001103,Sildenafil 50mg tablets (Bristol Laboratories Ltd) 8 tablet 2 x 4 tablets,1316262,sildenafil,50,8576,milligram,NA,NA,NA,NA,NA,NA,8
+34031511000001101,Ropilynz XL 2mg tablets (Lupin Healthcare (UK) Ltd) 28 tablet 2 x 14 tablets,713823,ropinirole,2,8576,milligram,NA,NA,NA,NA,NA,NA,28
+32895111000001106,Rasagiline 1mg tablets (Flynn Pharma Ltd) 28 tablet 2 x 14 tablets,715710,rasagiline,1,8576,milligram,NA,NA,NA,NA,NA,NA,28
+34621211000001106,Olumiant 2mg tablets (Eli Lilly and Company Ltd) 28 tablet 2 x 14 tablets,1510627,baricitinib,2,8576,milligram,NA,NA,NA,NA,NA,NA,28
+34196411000001107,Nortriptyline 50mg tablets (Alliance Healthcare (Distribution) Ltd) 30 tablet 3 x 10 tablets,721724,nortriptyline,50,8576,milligram,NA,NA,NA,NA,NA,NA,30
+35598011000001101,MagnEss Gly 97.2mg (4mmol) chewable tablets (Essential-Healthcare Ltd) 50 tablet,36879003,Magnesium glycerophosphate,97.2,8576,milligram,NA,NA,NA,NA,NA,NA,50
+33667911000001102,Magnesium citrate 150mg tablets (Special Order) 1 tablet,967861,magnesium citrate,150,8576,milligram,NA,NA,NA,NA,NA,NA,1
+35166111000001107,Losartan 50mg tablets (Milpharm Ltd) 28 tablet,1367500,losartan,50,8576,milligram,NA,NA,NA,NA,NA,NA,28
+32628911000001103,Liquid paraffin light 63.4% bath additive (J M McGill Ltd) 300 ml,978577,"mineral oil, light",NA,NA,NA,190000,8576,milligram,300,8587,milliliter,NA
+35165111000001101,Linezolid 600mg tablets (Milpharm Ltd) 10 tablet,1736887,linezolid,600,8576,milligram,NA,NA,NA,NA,NA,NA,10
+33630311000001108,Leveraxo 80mg modified-release tablets (Viatris UK Healthcare Ltd) 56 tablet 4 x 14 tablets,1124957,oxycodone,80,8576,milligram,NA,NA,NA,NA,NA,NA,56
+34240511000001101,"InVita D3 5,600unit capsules (Consilient Health Ltd) 4 capsule",19095164,cholecalciferol,5750,8510,unit,NA,NA,NA,NA,NA,NA,4
+34650511000001101,Histamine phosphate 32mg/ml nebuliser liquid 5ml ampoules (Special Order) 10 ampoule,19069019,histamine,NA,NA,NA,160,8576,milligram,5,8587,milliliter,10
+32826211000001100,HealthAid Vitamin C 1500mg modified-release tablets (HealthAid Ltd) 60 tablet,19011773,ascorbic acid,1500,8576,milligram,NA,NA,NA,NA,NA,NA,60
+35721911000001104,Gabapentin 400mg capsules (Tillomed Laboratories Ltd) 100 capsule,797399,gabapentin,400,8576,milligram,NA,NA,NA,NA,NA,NA,100
+32745911000001101,Fluoxetine 10mg capsules (Medreich Plc) 30 capsule 3 x 10 capsules,755695,fluoxetine,10,8576,milligram,NA,NA,NA,NA,NA,NA,30
+34698311000001102,Dutasteride 500microgram capsules (Teva UK Ltd) 30 capsule 3 x 10 capsules,989482,dutasteride,0.5,8576,milligram,NA,NA,NA,NA,NA,NA,30
+34698711000001103,Emtricitabine 200mg / Tenofovir disoproxil 245mg tablets (A A H Pharmaceuticals Ltd) 30 tablet,1710281,tenofovir disoproxil,250,8576,milligram,NA,NA,NA,NA,NA,NA,30
+34698711000001103,Emtricitabine 200mg / Tenofovir disoproxil 245mg tablets (A A H Pharmaceuticals Ltd) 30 tablet,1703069,emtricitabine,200,8576,milligram,NA,NA,NA,NA,NA,NA,30
+33634111000001102,Clindamycin 150mg capsules (Accord-UK Ltd) 24 capsule,997881,clindamycin,150,8576,milligram,NA,NA,NA,NA,NA,NA,24
+35021611000001107,Boric acid 300mg vaginal capsules (Special Order) 56 capsule,929698,boric acid,300,8576,milligram,NA,NA,NA,NA,NA,NA,56
+33623211000001107,Cabometyx 40mg tablets (Ipsen Ltd) 30 tablet,43012292,cabozantinib,40,8576,milligram,NA,NA,NA,NA,NA,NA,30
+35479011000001106,Ascorb 100mg tablets (Essential-Healthcare Ltd) 28 tablet 2 x 14 tablets,19011773,ascorbic acid,100,8576,milligram,NA,NA,NA,NA,NA,NA,28
+34503011000001102,A-CYS 600mg effervescent tablets (Ennogen Healthcare International Ltd) 20 tablet,1139042,acetylcysteine,600,8576,milligram,NA,NA,NA,NA,NA,NA,20

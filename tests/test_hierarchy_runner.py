@@ -4,6 +4,7 @@ import time
 from types import SimpleNamespace
 
 import openai
+import httpx
 import pandas as pd
 import pytest
 
@@ -96,7 +97,7 @@ def test_process_hierarchy_does_not_cache_failed_terms_and_resumes(tmp_path, mon
     def fake_extract(source_term, attribute_searcher, reference_searcher=None, hierarchy_settings=None):
         calls.append(source_term)
         if source_term == "term 1":
-            raise openai.APIConnectionError(request=None)
+            raise openai.APIConnectionError(request=httpx.Request("GET", "https://example.com"))
         return {"attributes": {}, "cost": {"total_cost": 0.1}}
 
     monkeypatch.setattr(runner, "extract_attributes", fake_extract)

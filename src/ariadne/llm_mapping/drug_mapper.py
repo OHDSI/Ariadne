@@ -4,6 +4,7 @@ import logging
 import pandas as pd
 
 from ariadne.llm_mapping.concept_context_retriever import add_concept_context
+from ariadne.llm_mapping.decision_model_mapper import DecisionModelMapper
 from ariadne.llm_mapping.llm_mapper import LlmMapper
 from ariadne.utils.config_drug_mapping import ConfigDrugMapping
 from ariadne.utils.settings import MappingPerConceptClassSettings
@@ -112,23 +113,46 @@ class DrugMapper:
                         context_cfg.include_target_clinical_drug_form_child_count
                     ),
                 )
+                decision_settings = getattr(self.config, "decision_model_mapping", None)
+                if decision_settings is not None:
+                    decision_mapper = DecisionModelMapper(
+                        settings=decision_settings,
+                        context_settings=llm_settings.context,
+                    )
+                    decision_matches, llm_candidates = decision_mapper.map_terms(
+                        source_target_concepts=candidates,
+                        source_id_column="concept_code",
+                        term_column="concept_name",
+                        source_term_column="concept_name",
+                    )
+                else:
+                    decision_matches = candidates.iloc[0:0].copy()
+                    llm_candidates = candidates
+
                 mapper_settings = replace(
                     llm_settings,
                     context=replace(llm_settings.context, include_target_children=False),
                 )
-                mapper = LlmMapper(settings=mapper_settings)
-                llm_matches = mapper.map_terms(
-                    source_target_concepts=candidates,
-                    source_id_column="concept_code",
-                    term_column="concept_name",
-                    source_term_column="concept_name",
-                    children_column=None
-                )
-                if not llm_matches.empty:
-                    work_df = pd.concat([
-                        work_df[work_df["mapped_concept_id"] != -1],
-                        llm_matches[["concept_code", "concept_name", "mapped_concept_id", "mapped_concept_name"]]
-                    ])
+                llm_matches = pd.DataFrame()
+                if not llm_candidates.empty:
+                    mapper = LlmMapper(settings=mapper_settings)
+                    llm_matches = mapper.map_terms(
+                        source_target_concepts=llm_candidates,
+                        source_id_column="concept_code",
+                        term_column="concept_name",
+                        source_term_column="concept_name",
+                        children_column=None,
+                    )
+
+                mapped_batches = [work_df[work_df["mapped_concept_id"] != -1]]
+                for matches in (decision_matches, llm_matches):
+                    if not matches.empty:
+                        mapped_batches.append(
+                            matches[
+                                ["concept_code", "concept_name", "mapped_concept_id", "mapped_concept_name"]
+                            ]
+                        )
+                work_df = pd.concat(mapped_batches, ignore_index=True)
         work_df["mapped_concept_id"] = work_df["mapped_concept_id"].apply(
             lambda value: int(value) if pd.notna(value) and int(value) != -1 else None
         )

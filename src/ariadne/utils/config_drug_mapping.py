@@ -22,6 +22,7 @@ import yaml
 from ariadne.utils.settings import (
     DeviceStructuringSettings,
     DoseFormMapperSettings,
+    DecisionModelMapperSettings,
     DrugDeviceClassificationSettings,
     DrugStructuringSettings,
     MappingPerConceptClassSettings,
@@ -43,6 +44,7 @@ class ConfigDrugMapping:
     drug_structuring: DrugStructuringSettings
     device_structuring: DeviceStructuringSettings
     dose_form_mapping: DoseFormMapperSettings
+    decision_model_mapping: DecisionModelMapperSettings
     mapping_per_concept_class: Dict[str, MappingPerConceptClassSettings]
 
     def __init__(self, filename: str = "config_drug_mapping.yaml"):
@@ -67,6 +69,9 @@ class ConfigDrugMapping:
         self.drug_structuring = build_dataclass(DrugStructuringSettings, raw.get("drug_structuring", {}))
         self.device_structuring = build_dataclass(DeviceStructuringSettings, raw.get("device_structuring", {}))
         self.dose_form_mapping = build_dataclass(DoseFormMapperSettings, raw.get("dose_form_mapping", {}))
+        self.decision_model_mapping = build_dataclass(
+            DecisionModelMapperSettings, raw.get("decision_model_mapping", {})
+        )
         self.mapping_per_concept_class = {
             name: build_dataclass(MappingPerConceptClassSettings, cc_raw)
             for name, cc_raw in (raw.get("mapping_per_concept_class") or {}).items()
@@ -78,6 +83,7 @@ class ConfigDrugMapping:
             "drug_structuring": serialize_dataclass(self.drug_structuring),
             "device_structuring": serialize_dataclass(self.device_structuring),
             "dose_form_mapping": serialize_dataclass(self.dose_form_mapping),
+            "decision_model_mapping": serialize_dataclass(self.decision_model_mapping),
             "mapping_per_concept_class": {
                 name: serialize_dataclass(cc)
                 for name, cc in self.mapping_per_concept_class.items()

@@ -26,6 +26,7 @@
 - SNOMED CT MRCM refset snapshots (Domain, AttributeDomain, AttributeRange) in `data/mrcm/` (copied from the SNOMED RF2 release `Snapshot/Refset/Metadata/`) for attribute validation.
 
 ## Developer Workflows (Observed)
+- Python environment: always use the repo venv (Python 3.12) at `venv\Scripts\python.exe`; the system `python` on PATH is 3.9 and will fail (the code needs 3.12+). Do not install packages globally. Run tests with `venv\Scripts\python.exe -m pytest` and install with `venv\Scripts\python.exe -m pip install -e ".[test]"`.
 - Install package in editable mode from repo root: `pip install -e .` (see `README.md`).
 - No formal CLI exists; run modules/scripts directly (many files have `if __name__ == "__main__":` examples).
 - Build verbatim term corpus/index:

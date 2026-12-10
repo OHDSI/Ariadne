@@ -244,6 +244,24 @@ dose_form_mapping:
       "concept_id": integer (the concept_id of the chosen candidate)
     }
 
+decision_model_mapping:
+  # Decision-model pre-step run after verbatim matching and before LLM mapping.
+  # Requires DECISION_MODEL, DECISION_MODEL_ENDPOINT and DECISION_MODEL_API_KEY.
+  match_threshold: 0.9
+  prune_threshold: 0.05
+  responses_folder: data/decision_model_drug_responses
+  timeout_seconds: 30
+  max_retries: 3
+  long_context: False
+  input_cost_per_million: 0.042
+  output_cost_per_million: 0.0
+  no_match_description: None of the candidate concepts is an exact clinical equivalent of the source term.
+  instructions: |
+    Which candidate concept is the exact clinical equivalent of the source drug concept?
+    Choose no_match if none of the candidates is an exact equivalent.
+    Consider the candidate name and any provided vocabulary context, including synonyms, class, domain,
+    vocabulary, parents, children, and clinical drug form counts.
+
 mapping_per_concept_class:
   ingredient:
     verbatim_mapping:
