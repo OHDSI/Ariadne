@@ -15,6 +15,7 @@ from ariadne.utils.config_drug_mapping import ConfigDrugMapping
 
 ROOT = Path(__file__).resolve().parent.parent
 INPUT_CSV = ROOT / "data" / "sample_data" / "drug_codes_2_sample.csv"
+DICTIONARY_MD = ROOT / "data" / "sample_data" / "drug_codes_2_dictionary.md"
 GOLD_STANDARD_CSV = ROOT / "data" / "gold_standards" / "drug_drug_or_device.csv"
 OUTPUT_CSV = ROOT / "sandbox" / "drug_device_classification_results.csv"
 KEY_COLUMN = "APPID"
@@ -27,8 +28,9 @@ def main() -> None:
     drugs = pd.read_csv(INPUT_CSV, dtype=str)
     drugs = drugs[drugs[KEY_COLUMN].isin(gold["drug_code"])]
 
+    dictionary = DICTIONARY_MD.read_text(encoding="utf-8")
     classifier = DrugDeviceClassifier(config.drug_device_classification)
-    split = classifier.classify(drugs, drug_code_column=KEY_COLUMN)
+    split = classifier.classify(drugs, drug_code_column=KEY_COLUMN, dictionary=dictionary)
 
     metrics, results = evaluate_drug_device_classification(split.classification_df, GOLD_STANDARD_CSV)
     results.to_csv(OUTPUT_CSV, index=False)

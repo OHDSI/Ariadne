@@ -23,17 +23,21 @@ def evaluate_drug_device_classification(
         gold_standard_file: Gold standard CSV with ``drug_code`` and ``domain_id`` (``Drug`` or ``Device``).
 
     Returns:
-        (metrics, per-code results). Only codes in the gold standard are evaluated. Metrics contain ``n_rows``,
+        (metrics, per-code results; these include ``map_method``, ``probability`` and ``escalated_to_llm`` when the
+        classification has them). Only codes in the gold standard are evaluated. Metrics contain ``n_rows``,
         ``accuracy``, ``confusion_matrix`` (gold rows by predicted category) and per-class ``precision``, ``recall``
         and ``f1`` for ``drug`` and ``device``. Predictions of ``other`` count as wrong.
     """
     gold = pd.read_csv(resolve_path(gold_standard_file), dtype={GOLD_KEY: str})
     gold = gold.assign(gold_category=gold[GOLD_DOMAIN].str.strip().str.lower())
+    predicted_columns = [GOLD_KEY, "category"] + [c for c in ("map_method", "probability") if c in classification]
     results = gold[[GOLD_KEY, GOLD_NAME, "gold_category"]].merge(
-        classification.astype({GOLD_KEY: str})[[GOLD_KEY, "category"]],
+        classification.astype({GOLD_KEY: str})[predicted_columns],
         on=GOLD_KEY,
         how="inner",
     )
+    if "map_method" in results:
+        results["escalated_to_llm"] = results["map_method"] == "llm"
     results["correct"] = results["gold_category"] == results["category"]
 
     confusion = pd.crosstab(results["gold_category"], results["category"]).reindex(

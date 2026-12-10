@@ -259,11 +259,23 @@ class DrugDeviceClassificationSettings:
     llm_mapper_responses_folder: str = "data/llm_drug_mapper_responses"
     system_prompt: str = ""
     batch_size: int = 25
+    # Decision model question; rows whose top category has probability above ``threshold`` skip the LLM.
+    instructions: str = ""
+    responses_folder: str = "data/decision_model_drug_device_responses"
+    threshold: float = 0.9
+    timeout_seconds: float = 60
+    max_retries: int = 3
+    input_cost_per_million: float = 0.042
+    output_cost_per_million: float = 0.0
 
     def __post_init__(self) -> None:
         if self.batch_size < 1:
             raise ValueError("drug_device_classification.batch_size must be at least 1.")
+        # Above 0.5 guarantees at most one category can be selected.
+        if not 0.5 <= self.threshold < 1.0:
+            raise ValueError("drug_device_classification.threshold must satisfy 0.5 <= threshold < 1.")
         self.llm_mapper_responses_folder = resolve_path(self.llm_mapper_responses_folder)
+        self.responses_folder = resolve_path(self.responses_folder)
 
 
 @dataclass

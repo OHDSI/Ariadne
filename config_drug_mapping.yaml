@@ -1,6 +1,18 @@
 drug_device_classification:
   llm_mapper_responses_folder: data/llm_drug_mapper_responses
+  responses_folder: data/decision_model_drug_device_responses
   batch_size: 25
+  # A category above this probability is selected by the decision model; other rows are sent to the LLM
+  threshold: 0.9
+  instructions: |
+    Does the row in the state primarily refer to a drug, a device, or something else?
+    A drug is a biochemical substance formulated so that, when administered to a person, it exerts a physiological or biochemical effect.
+    Diagnostic radiopharmaceuticals, imaging contrast agents, nutritional products and supplements (including multi-component nutrient solutions and parenteral nutrition), dialysis solutions, blood-derived products (except immune globulins, albumin, monoclonal antibodies, coagulation factors), transplants, artificial saliva/tears/lubricants, non-medicated cosmetics (including SPF sunscreens), glucose strips, needles, anticoagulant tubes, surgical and hemostatic materials, and disinfectants for inert surfaces are devices.
+    Choose other if the row does not clearly refer to a drug or a medical device.
+
+    The state contains columns from the source drug data. Column dictionary:
+
+    {dictionary}
   system_prompt: |
     You are a senior medical terminology and product classification expert with deep knowledge of pharmaceuticals, medical devices, and healthcare products.
     
