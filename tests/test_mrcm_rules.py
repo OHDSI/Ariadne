@@ -128,7 +128,7 @@ def test_grouping_prompt_section_lists_rules(mrcm_settings):
 
 @pytest.fixture(scope="module")
 def configured_hierarchy() -> HierarchySettings:
-    raw = yaml.safe_load(CONFIG_PATH.read_text())
+    raw = yaml.safe_load(CONFIG_PATH.read_text(encoding="utf-8"))
     return build_dataclass(HierarchySettings, raw["hierarchy"])
 
 

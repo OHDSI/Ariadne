@@ -180,7 +180,7 @@ def test_extract_attributes_drops_selection_not_in_candidates(monkeypatch):
 
 
 def test_reference_examples_name_every_configured_relationship_by_its_attribute_key():
-    config = yaml.safe_load((Path(__file__).resolve().parents[1] / "config_condition_mapping.yaml").read_text())
+    config = yaml.safe_load((Path(__file__).resolve().parents[1] / "config_condition_mapping.yaml").read_text(encoding="utf-8"))
     hierarchy = build_dataclass(HierarchySettings, config["hierarchy"])
     key_for = hierarchy.attribute_by_relationship()
     for relationship in hierarchy.snomed_relationships:

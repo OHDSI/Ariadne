@@ -268,7 +268,7 @@ def test_parent_selection_config_validation(overrides):
 
 def test_repo_config_parent_selection_block_loads():
     config_path = Path(__file__).resolve().parents[1] / "config_condition_mapping.yaml"
-    hierarchy = build_dataclass(HierarchySettings, yaml.safe_load(config_path.read_text())["hierarchy"])
+    hierarchy = build_dataclass(HierarchySettings, yaml.safe_load(config_path.read_text(encoding="utf-8"))["hierarchy"])
 
     settings = hierarchy.parent_selection
     assert settings.num_neighbours == 10

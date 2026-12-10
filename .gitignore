@@ -10,6 +10,7 @@ logs/
 site/
 !data/
 data/*
+!data/dose_forms_selection.csv
 !data/gold_standards/
 !data/gold_standards/**
 !data/notebook_results/

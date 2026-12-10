@@ -257,6 +257,35 @@ class DrugStructuringSettings:
 
 
 @dataclass
+class DoseFormMapperSettings:
+    """Everything :class:`DoseFormMapper` needs."""
+
+    api_url: str = "https://api.typesafe.ai/v1/systemone"
+    model: str = "jev-1.13.0"
+    dose_forms_file: str = "data/dose_forms_selection.csv"
+    instructions: str = ""
+    llm_system_prompt: str = ""
+    responses_folder: str = "data/decision_model_dose_form_responses"
+    # A dose form (or bucket of dose forms, by summed probability) above this is selected without the LLM.
+    threshold: float = 0.9
+    # Without a confident selection, dose forms above this probability are sent to the LLM.
+    llm_candidate_threshold: float = 0.05
+    timeout_seconds: float = 60
+    max_retries: int = 3
+    input_cost_per_million: float = 0.042
+    output_cost_per_million: float = 0.0
+
+    def __post_init__(self) -> None:
+        # Above 0.5 guarantees at most one dose form or bucket can be selected.
+        if not 0.5 <= self.threshold < 1.0:
+            raise ValueError("dose_form_mapping.threshold must satisfy 0.5 <= threshold < 1.")
+        if not 0.0 <= self.llm_candidate_threshold < self.threshold:
+            raise ValueError("dose_form_mapping.llm_candidate_threshold must satisfy 0 <= value < threshold.")
+        self.dose_forms_file = resolve_path(self.dose_forms_file)
+        self.responses_folder = resolve_path(self.responses_folder)
+
+
+@dataclass
 class MappingPerConceptClassSettings:
     """Per-concept-class settings used by the drug-mapping pipeline."""
 

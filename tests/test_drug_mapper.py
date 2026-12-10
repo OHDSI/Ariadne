@@ -29,7 +29,6 @@ def _build_test_config(tmp_path):
     class_key_to_label = {
         "ingredient": "Ingredient",
         "brand_name": "Brand Name",
-        "dose_form": "Dose Form",
         "supplier": "Supplier",
         "unit": "Unit",
         "device": "Device",
@@ -144,7 +143,6 @@ def test_drug_mapper_runs_class_specific_pipeline(monkeypatch, tmp_path):
         [
             {"concept_name": "Aspirin", "concept_class_id": "Ingredient", "concept_code": "ING_1"},
             {"concept_name": "Tylenol", "concept_class_id": "Brand Name", "concept_code": "BR_1"},
-            {"concept_name": "Tablet", "concept_class_id": "Dose Form", "concept_code": "DF_1"},
             {"concept_name": "Acme Pharma", "concept_class_id": "Supplier", "concept_code": "SUP_1"},
             {"concept_name": "mg", "concept_class_id": "Unit", "concept_code": "UNIT_1"},
             {"concept_name": "Syringe", "concept_class_id": "Device", "concept_code": "DEV_1"},
@@ -154,7 +152,7 @@ def test_drug_mapper_runs_class_specific_pipeline(monkeypatch, tmp_path):
 
     relationship_to_concept = mapper.map_drug_concepts(drug_concept_stage)
 
-    assert len(download_calls) == 7
+    assert len(download_calls) == 6
     assert hecate_max_candidates and all(value == 17 for value in hecate_max_candidates)
     assert set(relationship_to_concept.columns) == {
         "concept_code",
@@ -170,7 +168,6 @@ def test_drug_mapper_runs_class_specific_pipeline(monkeypatch, tmp_path):
     }
     assert result["ING_1"] == 100
     assert result["BR_1"] == 300
-    assert result["DF_1"] is None
     assert result["SUP_1"] == 400
     assert result["UNIT_1"] == 200
     assert result["DEV_1"] == 500
@@ -182,7 +179,6 @@ def test_drug_mapper_runs_class_specific_pipeline(monkeypatch, tmp_path):
     }
     assert class_result["ING_1"] == "Ingredient"
     assert class_result["BR_1"] == "Brand Name"
-    assert class_result["DF_1"] == "Dose Form"
     assert class_result["SUP_1"] == "Supplier"
     assert class_result["UNIT_1"] == "Unit"
     assert class_result["DEV_1"] == "Device"

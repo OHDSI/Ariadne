@@ -21,7 +21,7 @@ def _make_settings(responses_folder):
     )
 
 
-def test_structure_drugs_extracts_full_product_name_dose_form_and_box_size(tmp_path, monkeypatch):
+def test_structure_drugs_extracts_full_product_name_and_box_size(tmp_path, monkeypatch):
     structurer = LlmDrugStructurer(settings=_make_settings(str(tmp_path)))
 
     call_args = []
@@ -68,7 +68,6 @@ def test_structure_drugs_extracts_full_product_name_dose_form_and_box_size(tmp_p
                         "brand_code": "BR-55",
                         "supplier_name": "Pfizer",
                         "supplier_code": "SUP-9",
-                        "dose_form": "oral tablet",
                         "box_size": 30,
                     }
                 ]
@@ -122,7 +121,6 @@ def test_structure_drugs_extracts_full_product_name_dose_form_and_box_size(tmp_p
             "brand_code": "BR-55",
             "supplier_name": "Pfizer",
             "supplier_code": "SUP-9",
-            "dose_form": "oral tablet",
             "box_size": 30,
         }
     ]
@@ -144,7 +142,6 @@ def test_structure_drugs_extracts_full_product_name_dose_form_and_box_size(tmp_p
     assert drug_call["system_prompt"] == structurer.drug_structuring_prompts.drug_system_prompt
     drug_required_keys = drug_call["schema"]["properties"]["results"]["items"]["required"]
     assert "full_product_name" in drug_required_keys
-    assert "dose_form" in drug_required_keys
     assert "box_size" in drug_required_keys
 
     device_call = next(call for call in call_args if call["stage"] == "device")
@@ -191,7 +188,6 @@ def test_normalize_structured_drugs_builds_all_stages_with_fallback_codes():
                     "brand_code": "BR-55",
                     "supplier_name": "Pfizer",
                     "supplier_code": "SUP-9",
-                    "dose_form": "oral tablet",
                     "box_size": 30,
                 },
                 {
@@ -201,7 +197,6 @@ def test_normalize_structured_drugs_builds_all_stages_with_fallback_codes():
                     "brand_code": None,
                     "supplier_name": "Acme Pharma",
                     "supplier_code": None,
-                    "dose_form": "capsule",
                     "box_size": 20,
                 },
             ]
@@ -230,12 +225,6 @@ def test_normalize_structured_drugs_builds_all_stages_with_fallback_codes():
         "domain_id": "Drug",
         "concept_class_id": "Clinical Drug",
         "concept_code": "D2",
-    } in concept_records
-    assert {
-        "concept_name": "oral tablet",
-        "domain_id": "Drug",
-        "concept_class_id": "Dose Form",
-        "concept_code": "oral tablet",
     } in concept_records
     assert {
         "concept_name": "Advil",
@@ -269,11 +258,9 @@ def test_normalize_structured_drugs_builds_all_stages_with_fallback_codes():
     } in concept_records
 
     relationship_records = normalized.internal_relationship_stage.to_dict("records")
-    assert {"concept_code_1": "D1", "concept_code_2": "oral tablet"} in relationship_records
     assert {"concept_code_1": "D1", "concept_code_2": "BR-55"} in relationship_records
     assert {"concept_code_1": "D1", "concept_code_2": "SUP-9"} in relationship_records
     assert {"concept_code_1": "D1", "concept_code_2": "ING-123"} in relationship_records
-    assert {"concept_code_1": "D2", "concept_code_2": "capsule"} in relationship_records
     assert {"concept_code_1": "D2", "concept_code_2": "Acme Pharma"} in relationship_records
     assert {"concept_code_1": "D2", "concept_code_2": "Paracetamol"} in relationship_records
 

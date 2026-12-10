@@ -20,6 +20,7 @@ from typing import Any, Dict
 import yaml
 
 from ariadne.utils.settings import (
+    DoseFormMapperSettings,
     DrugStructuringSettings,
     MappingPerConceptClassSettings,
     build_dataclass,
@@ -37,6 +38,7 @@ class ConfigDrugMapping:
     """
 
     drug_structuring: DrugStructuringSettings
+    dose_form_mapping: DoseFormMapperSettings
     mapping_per_concept_class: Dict[str, MappingPerConceptClassSettings]
 
     def __init__(self, filename: str = "config_drug_mapping.yaml"):
@@ -56,6 +58,7 @@ class ConfigDrugMapping:
             raw = yaml.safe_load(fh) or {}
 
         self.drug_structuring = build_dataclass(DrugStructuringSettings, raw.get("drug_structuring", {}))
+        self.dose_form_mapping = build_dataclass(DoseFormMapperSettings, raw.get("dose_form_mapping", {}))
         self.mapping_per_concept_class = {
             name: build_dataclass(MappingPerConceptClassSettings, cc_raw)
             for name, cc_raw in (raw.get("mapping_per_concept_class") or {}).items()
@@ -64,6 +67,7 @@ class ConfigDrugMapping:
     def to_dict(self) -> Dict[str, Any]:
         return {
             "drug_structuring": serialize_dataclass(self.drug_structuring),
+            "dose_form_mapping": serialize_dataclass(self.dose_form_mapping),
             "mapping_per_concept_class": {
                 name: serialize_dataclass(cc)
                 for name, cc in self.mapping_per_concept_class.items()

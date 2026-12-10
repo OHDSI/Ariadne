@@ -18,7 +18,6 @@ from ariadne.verbatim_mapping.vocab_verbatim_term_mapper import VocabVerbatimTer
 _SUPPORTED_CONCEPT_CLASSES = [
     "Ingredient",
     "Brand Name",
-    "Dose Form",
     "Supplier",
     "Unit",
     "Device",
@@ -27,7 +26,6 @@ _SUPPORTED_CONCEPT_CLASSES = [
 _CONCEPT_CLASS_TO_CONFIG_KEY = {
     "Ingredient": "ingredient",
     "Brand Name": "brand_name",
-    "Dose Form": "dose_form",
     "Supplier": "supplier",
     "Unit": "unit",
     "Device": "device",

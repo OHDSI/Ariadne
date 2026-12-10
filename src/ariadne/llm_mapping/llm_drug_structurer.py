@@ -90,7 +90,6 @@ _DRUG_SCHEMA = {
                     "brand_code": {"type": ["string", "null"]},
                     "supplier_name": {"type": ["string", "null"]},
                     "supplier_code": {"type": ["string", "null"]},
-                    "dose_form": {"type": ["string", "null"]},
                     "box_size": {"type": ["integer", "null"]},
                 },
                 "required": [
@@ -100,7 +99,6 @@ _DRUG_SCHEMA = {
                     "brand_code",
                     "supplier_name",
                     "supplier_code",
-                    "dose_form",
                     "box_size",
                 ],
                 "additionalProperties": False,
@@ -209,17 +207,6 @@ def normalize_structured_drugs(structured: DrugStructureResult) -> NormalizedDru
 
         attribute_codes: dict[str, str] = {}
 
-        dose_form = _normalize_optional_text(row.get("dose_form"))
-        if dose_form:
-            concept_rows.append(
-                {
-                    "concept_name": dose_form,
-                    "domain_id": "Drug",
-                    "concept_class_id": "Dose Form",
-                    "concept_code": dose_form,
-                }
-            )
-            attribute_codes["dose_form"] = dose_form
 
         brand_code = _resolved_code(row.get("brand_code"), brand_name)
         if brand_name and brand_code:
@@ -700,7 +687,6 @@ class LlmDrugStructurer:
                                     "brand_code": self._normalize_optional_code(item.get("brand_code")),
                                     "supplier_name": item.get("supplier_name"),
                                     "supplier_code": self._normalize_optional_code(item.get("supplier_code")),
-                                    "dose_form": item.get("dose_form"),
                                     "box_size": item.get("box_size"),
                                 }
                             )
@@ -771,7 +757,6 @@ class LlmDrugStructurer:
                 "brand_code",
                 "supplier_name",
                 "supplier_code",
-                "dose_form",
                 "box_size",
             ],
         )
