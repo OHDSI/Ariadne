@@ -193,8 +193,6 @@ drug_structuring:
     }
 
 dose_form_mapping:
-  api_url: https://api.typesafe.ai/v1/systemone
-  model: jev-1.13.0
   dose_forms_file: data/dose_forms_selection.csv
   responses_folder: data/decision_model_dose_form_responses
   # Dose form (or bucket of ambiguous dose forms, by summed probability) selected directly above this probability

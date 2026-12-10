@@ -34,15 +34,13 @@ import json
 import logging
 import os
 import re
-import time
 from dataclasses import dataclass
 from typing import Any, Dict, List, Mapping, Optional, Tuple
 
 import pandas as pd
-import requests
 from dotenv import load_dotenv
 
-from ariadne.utils.gen_ai_api import get_llm_response
+from ariadne.utils.gen_ai_api import DecisionModelApiError, get_decision_model_response, get_llm_response
 from ariadne.utils.settings import DoseFormMapperSettings
 
 load_dotenv()
@@ -50,8 +48,6 @@ load_dotenv()
 logger = logging.getLogger(__name__)
 
 QUESTION_ID = "dose_form"
-API_KEY_ENV_VAR = "TYPESAFE_API_KEY"
-_RETRY_STATUS_CODES = {429, 500, 502, 503, 504}
 
 METHOD_DECISION_MODEL = "decision_model"
 METHOD_BUCKET = "bucket"
@@ -152,37 +148,15 @@ class DoseFormMapper:
         self._llm_cost = 0.0
 
     def _call_api(self, request_body: Dict[str, Any]) -> Dict[str, Any]:
-        api_key = os.getenv(API_KEY_ENV_VAR)
-        if not api_key:
-            raise EnvironmentError(f"Environment variable {API_KEY_ENV_VAR} is not set.")
-        headers = {"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"}
-
-        last_error: Optional[Exception] = None
-        for attempt in range(self.settings.max_retries + 1):
-            if attempt > 0:
-                time.sleep(2 ** (attempt - 1))
-            try:
-                response = requests.post(
-                    self.settings.api_url,
-                    headers=headers,
-                    json=request_body,
-                    timeout=self.settings.timeout_seconds,
-                )
-            except (requests.ConnectionError, requests.Timeout) as e:
-                last_error = e
-                continue
-            if response.status_code in _RETRY_STATUS_CODES:
-                last_error = DoseFormMappingError(f"HTTP {response.status_code}: {response.text[:500]}")
-                continue
-            if response.status_code != 200:
-                raise DoseFormMappingError(f"HTTP {response.status_code}: {response.text[:500]}")
-            try:
-                return response.json()
-            except ValueError as e:
-                raise DoseFormMappingError(f"Response is not valid JSON: {e}") from e
-        raise DoseFormMappingError(
-            f"Decision model call failed after {self.settings.max_retries + 1} attempts: {last_error}"
-        )
+        try:
+            return get_decision_model_response(
+                request_body["state"],
+                request_body["questions"],
+                timeout_seconds=self.settings.timeout_seconds,
+                max_retries=self.settings.max_retries,
+            )
+        except DecisionModelApiError as e:
+            raise DoseFormMappingError(str(e)) from e
 
     @staticmethod
     def parse_answer(response: Mapping[str, Any], option_keys: List[str]) -> Tuple[Dict[int, float], Optional[float]]:
@@ -226,7 +200,6 @@ class DoseFormMapper:
     def build_request(self, state: Dict[str, Any], dictionary: Optional[str] = None) -> Dict[str, Any]:
         criteria = {str(concept_id): {"name": name} for concept_id, name in self.catalog.names.items()}
         return {
-            "model": self.settings.model,
             "state": state,
             "questions": {
                 QUESTION_ID: {
@@ -257,10 +230,7 @@ class DoseFormMapper:
             with open(response_file, "r", encoding="utf-8") as f:
                 return self.parse_answer(json.load(f), option_keys)
 
-        try:
-            response = self._call_api(request_body)
-        except requests.RequestException as e:
-            raise DoseFormMappingError(str(e)) from e
+        response = self._call_api(request_body)
         result = self.parse_answer(response, option_keys)
         usage = response.get("usage") or {}
         self._input_tokens += int(usage.get("input_tokens") or 0)

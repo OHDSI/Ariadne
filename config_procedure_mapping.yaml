@@ -217,10 +217,8 @@ llm_mapping:
       }
 
 decision_model_mapping:
-  # Decision-model (TypeSafe System One, e.g. Jev) pre-step run before llm_mapping. Requires TYPESAFE_API_KEY.
+  # Decision-model (TypeSafe System One, e.g. Jev) pre-step run before llm_mapping. Requires DECISION_MODEL, DECISION_MODEL_ENDPOINT and DECISION_MODEL_API_KEY.
   # Target context sent to the decision model follows llm_mapping.context.
-  api_url: https://api.typesafe.ai/v1/systemone
-  model: jev-1.13.0
   # An option (candidate or no_match) with probability above match_threshold is accepted without the LLM.
   match_threshold: 0.9
   # Otherwise candidates with probability below prune_threshold are not passed to the LLM.

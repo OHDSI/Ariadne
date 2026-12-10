@@ -2,6 +2,8 @@ import json
 import numpy as np
 import logging
 import os
+import time
+import requests
 from urllib.error import HTTPError, URLError
 from urllib.parse import quote, urlparse
 from urllib.request import Request, urlopen
@@ -520,6 +522,58 @@ def get_llm_response(
             "model_used": model,
         },
     }
+
+
+class DecisionModelApiError(RuntimeError):
+    """Raised when a decision model call fails."""
+
+
+_DECISION_MODEL_RETRY_STATUS_CODES = {408, 429, 500, 502, 503, 504}
+
+
+def get_decision_model_response(
+    state: Dict[str, Any],
+    questions: Dict[str, Any],
+    timeout_seconds: float = 30,
+    max_retries: int = 3,
+    long_context: bool = False,
+) -> Dict[str, Any]:
+    """
+    Sends a System One request to the decision model configured by DECISION_MODEL, DECISION_MODEL_ENDPOINT and
+    DECISION_MODEL_API_KEY. Transient failures are retried with exponential backoff.
+
+    Returns:
+        The parsed JSON response.
+
+    Raises:
+        DecisionModelApiError: If the call fails or the response is not valid JSON.
+    """
+    endpoint = get_environment_variable("DECISION_MODEL_ENDPOINT")
+    api_key = get_environment_variable("DECISION_MODEL_API_KEY")
+    request_body = {"model": get_environment_variable("DECISION_MODEL"), "state": state, "questions": questions}
+    headers = {"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"}
+    if long_context:
+        headers["TypeSafe-Danger-Zone-Long-Context"] = "true"
+
+    last_error: Optional[Exception] = None
+    for attempt in range(max_retries + 1):
+        if attempt > 0:
+            time.sleep(2 ** (attempt - 1))
+        try:
+            response = requests.post(endpoint, headers=headers, json=request_body, timeout=timeout_seconds)
+        except (requests.ConnectionError, requests.Timeout) as e:
+            last_error = e
+            continue
+        if response.status_code in _DECISION_MODEL_RETRY_STATUS_CODES:
+            last_error = DecisionModelApiError(f"HTTP {response.status_code}: {response.text[:500]}")
+            continue
+        if response.status_code != 200:
+            raise DecisionModelApiError(f"HTTP {response.status_code}: {response.text[:500]}")
+        try:
+            return response.json()
+        except ValueError as e:
+            raise DecisionModelApiError(f"Response is not valid JSON: {e}") from e
+    raise DecisionModelApiError(f"Decision model call failed after {max_retries + 1} attempts: {last_error}")
 
 
 if __name__ == "__main__":

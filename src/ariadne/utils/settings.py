@@ -221,8 +221,6 @@ class LlmMapperSettings:
 class DecisionModelMapperSettings:
     """Everything :class:`DecisionModelMapper` needs (target context comes from ``llm_mapping.context``)."""
 
-    api_url: str = "https://api.typesafe.ai/v1/systemone"
-    model: str = "jev-1.13.0"
     match_threshold: float = 0.9
     prune_threshold: float = 0.05
     instructions: str = ""
@@ -260,8 +258,6 @@ class DrugStructuringSettings:
 class DoseFormMapperSettings:
     """Everything :class:`DoseFormMapper` needs."""
 
-    api_url: str = "https://api.typesafe.ai/v1/systemone"
-    model: str = "jev-1.13.0"
     dose_forms_file: str = "data/dose_forms_selection.csv"
     instructions: str = ""
     llm_system_prompt: str = ""

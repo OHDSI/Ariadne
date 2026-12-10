@@ -5,7 +5,7 @@ import pytest
 import requests
 
 from ariadne.evaluation.decision_model_evaluator import sweep_decision_thresholds
-from ariadne.llm_mapping import decision_model_mapper as dmm
+from ariadne.utils import gen_ai_api
 from ariadne.llm_mapping.decision_model_mapper import DecisionModelMapper
 from ariadne.utils.settings import ConceptContextSettings, DecisionModelMapperSettings
 
@@ -69,8 +69,10 @@ def _candidates():
 
 @pytest.fixture
 def api(monkeypatch):
-    monkeypatch.setenv("TYPESAFE_API_KEY", "test-key")
-    monkeypatch.setattr(dmm.time, "sleep", lambda s: None)
+    monkeypatch.setenv("DECISION_MODEL_API_KEY", "test-key")
+    monkeypatch.setenv("DECISION_MODEL_ENDPOINT", "https://api.typesafe.ai/v1/systemone")
+    monkeypatch.setenv("DECISION_MODEL", "jev-1.13.0")
+    monkeypatch.setattr(gen_ai_api.time, "sleep", lambda s: None)
     state = {"calls": [], "responses": {}}
 
     def fake_post(url, headers=None, json=None, timeout=None):
@@ -82,7 +84,7 @@ def api(monkeypatch):
             raise result
         return result
 
-    monkeypatch.setattr(dmm.requests, "post", fake_post)
+    monkeypatch.setattr(gen_ai_api.requests, "post", fake_post)
     return state
 
 
