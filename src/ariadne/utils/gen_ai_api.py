@@ -31,7 +31,23 @@ _PRICING_TABLE = {
 }
 
 _TEMPERATURE_OK_MODELS = {"gpt-4o", "gpt-4", "gpt-35-turbo", "gpt-4o-mini", "gpt-4-turbo", "gpt-3.5-turbo"}
-_MAX_LLM_API_ATTEMPTS = 100
+_MAX_LLM_API_ATTEMPTS = 10
+
+logger = logging.getLogger(__name__)
+_DEFAULT_LLM_TIMEOUT_SECONDS = 600
+
+
+def _llm_timeout_seconds() -> float:
+    raw = os.getenv("LLM_TIMEOUT_SECONDS")
+    if not raw:
+        return _DEFAULT_LLM_TIMEOUT_SECONDS
+    try:
+        timeout = float(raw)
+    except ValueError as exc:
+        raise ValueError("LLM_TIMEOUT_SECONDS must be a number.") from exc
+    if timeout <= 0:
+        raise ValueError("LLM_TIMEOUT_SECONDS must be greater than 0.")
+    return timeout
 
 logging.getLogger("httpcore").setLevel(logging.WARNING)
 logging.getLogger("httpcore.connection").setLevel(logging.WARNING)
@@ -93,7 +109,7 @@ class _BedrockClient:
             method="POST",
         )
         try:
-            with urlopen(request, timeout=120) as response:  # noqa: S310 - configured endpoint
+            with urlopen(request, timeout=_llm_timeout_seconds()) as response:  # noqa: S310 - configured endpoint
                 payload = json.loads(response.read().decode("utf-8"))
         except HTTPError as exc:
             detail = exc.read().decode("utf-8", errors="replace")
@@ -153,7 +169,7 @@ class _GeminiClient:
             method="POST",
         )
         try:
-            with urlopen(request, timeout=120) as response:  # noqa: S310 - configured endpoint
+            with urlopen(request, timeout=_llm_timeout_seconds()) as response:  # noqa: S310 - configured endpoint
                 payload = json.loads(response.read().decode("utf-8"))
         except HTTPError as exc:
             detail = exc.read().decode("utf-8", errors="replace")
@@ -349,9 +365,10 @@ def get_llm_response(
             try:
                 response = client.create(prompt, system_prompt, json_schema, force_json_object)
                 break
-            except Exception:
+            except Exception as exc:
                 if attempts >= _MAX_LLM_API_ATTEMPTS:
                     raise
+                logger.warning("LLM call failed (attempt %d/%d), retrying: %s", attempts, _MAX_LLM_API_ATTEMPTS, exc)
         candidates = response.get("candidates") or []
         parts = ((candidates[0].get("content") or {}).get("parts") or []) if candidates else []
         content = "".join(p.get("text", "") for p in parts if isinstance(p, dict) and not p.get("thought"))
@@ -391,9 +408,10 @@ def get_llm_response(
             try:
                 response = client.create(messages=messages, max_tokens=32000)
                 break
-            except Exception:
+            except Exception as exc:
                 if attempts >= _MAX_LLM_API_ATTEMPTS:
                     raise
+                logger.warning("LLM call failed (attempt %d/%d), retrying: %s", attempts, _MAX_LLM_API_ATTEMPTS, exc)
         usage = response.get("usage", {})
         input_tokens = int(usage.get("input_tokens", 0) or 0)
         output_tokens = int(usage.get("output_tokens", 0) or 0)
@@ -468,9 +486,12 @@ def get_llm_response(
                 attempts += 1
                 try:
                     response = client.chat.completions.create(**fallback_kwargs)
-                except Exception:
+                except Exception as fallback_exc:
                     if attempts >= _MAX_LLM_API_ATTEMPTS:
                         raise
+                    logger.warning(
+                        "LLM call failed (attempt %d/%d), retrying: %s", attempts, _MAX_LLM_API_ATTEMPTS, fallback_exc
+                    )
                     continue
             elif any(k in msg for k in ("content filter", "content_filter", "filtered", "policy", "moderation")):
                 import warnings
@@ -490,6 +511,7 @@ def get_llm_response(
             elif attempts >= _MAX_LLM_API_ATTEMPTS:
                 raise
             else:
+                logger.warning("LLM call failed (attempt %d/%d), retrying: %s", attempts, _MAX_LLM_API_ATTEMPTS, e)
                 continue
         break
 

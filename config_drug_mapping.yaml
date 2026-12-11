@@ -62,11 +62,11 @@ drug_device_classification:
     {
       "results": [
         {
-          "row_number": 1,
+          "row_number": 0,
            "category": "drug"
         },
         {
-          "row_number": 2,
+          "row_number": 1,
            "category": "device"
         },	
         ...
@@ -141,7 +141,6 @@ drug_structuring:
     
     Your task is to identify and extract, for each row:
     - full product name (including brand name and modifiers)
-    - dose code (if present)
     - brand (proprietary/trade) name
     - brand code (if present)
     - supplier/manufacturer name
@@ -169,12 +168,10 @@ drug_structuring:
         {
           "row_number": integer,
           "full_product_name": "string or null",
-          "dose_code": "string or null",
           "brand_name": "string or null",
           "brand_code": "string or null",
           "supplier_name": "string or null",
           "supplier_code": "string or null",
-
           "box_size": "integer or null"
         },
         ...

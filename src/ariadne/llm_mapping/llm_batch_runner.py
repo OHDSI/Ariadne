@@ -3,6 +3,7 @@ import json
 import logging
 import os
 import re
+import time
 from typing import Any
 
 import pandas as pd
@@ -36,7 +37,16 @@ class LlmBatchRunner:
 
     @staticmethod
     def _new_run_metrics() -> dict[str, Any]:
-        return {"live_cost_usd": 0.0, "api_calls": 0, "cache_hits": 0, "content_filter_events": 0}
+        return {
+            "live_cost_usd": 0.0,
+            "api_calls": 0,
+            "cache_hits": 0,
+            "content_filter_events": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "reasoning_tokens": 0,
+            "api_seconds": 0.0,
+        }
 
     def _increment_run_metric(self, metric_name: str, amount: int | float = 1) -> None:
         if self._run_metrics is None:
@@ -134,13 +144,20 @@ class LlmBatchRunner:
             f"{json.dumps({'rows': records}, ensure_ascii=False)}"
         )
 
+        input_file = os.path.join(self.responses_folder, f"drug_structurer_{stage}_{cache_key}_input.txt")
+        with open(input_file, "w", encoding="utf-8") as f:
+            f.write(f"# System prompt\n{effective_system_prompt}\n\n# User prompt\n{prompt}\n")
+
+        call_start = time.perf_counter()
         response_with_usage = get_llm_response(
             prompt=prompt,
             system_prompt=effective_system_prompt,
             json_schema=schema,
             json_schema_name=f"drug_structurer_{stage}",
         )
+        call_seconds = time.perf_counter() - call_start
         self._increment_run_metric("api_calls")
+        self._increment_run_metric("api_seconds", call_seconds)
         response = response_with_usage["content"]
         if not response:
             self._increment_run_metric("content_filter_events")
@@ -149,13 +166,26 @@ class LlmBatchRunner:
                 f.write("*Content filter triggered*")
             return None
 
-        batch_cost = response_with_usage["usage"]["total_cost_usd"]
+        usage = response_with_usage["usage"]
+        batch_cost = usage["total_cost_usd"]
         self._cost = self._cost + batch_cost
         self._increment_run_metric("live_cost_usd", batch_cost)
+        # output_tokens includes reasoning_tokens
+        input_tokens = int(usage.get("input_tokens") or 0)
+        output_tokens = int(usage.get("output_tokens") or 0)
+        reasoning_tokens = int(usage.get("reasoning_tokens") or 0)
+        self._increment_run_metric("input_tokens", input_tokens)
+        self._increment_run_metric("output_tokens", output_tokens)
+        self._increment_run_metric("reasoning_tokens", reasoning_tokens)
         logger.debug(
-            "Completed LLM API call for stage=%s rows=%d batch_cost_usd=%.6f total_cost_usd=%.6f",
+            "Completed LLM API call for stage=%s rows=%d seconds=%.2f input_tokens=%d output_tokens=%d "
+            "reasoning_tokens=%d batch_cost_usd=%.6f total_cost_usd=%.6f",
             stage,
             len(records),
+            call_seconds,
+            input_tokens,
+            output_tokens,
+            reasoning_tokens,
             batch_cost,
             self._cost,
         )

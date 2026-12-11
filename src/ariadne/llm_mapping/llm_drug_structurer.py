@@ -411,12 +411,17 @@ class LlmDrugStructurer(LlmBatchRunner):
                 rows_processed = min(start + _BATCH_SIZE, rows_total)
                 if rows_processed % _BATCH_SIZE == 0 or rows_processed == rows_total:
                     logger.info(
-                        "Drug structuring progress rows_processed=%d/%d live_cost_usd=%.6f cache_hits=%d api_calls=%d",
+                        "Drug structuring progress rows_processed=%d/%d live_cost_usd=%.6f cache_hits=%d api_calls=%d "
+                        "api_seconds=%.1f input_tokens=%d output_tokens=%d reasoning_tokens=%d",
                         rows_processed,
                         rows_total,
                         self._run_metrics["live_cost_usd"],
                         self._run_metrics["cache_hits"],
                         self._run_metrics["api_calls"],
+                        self._run_metrics.get("api_seconds", 0.0),
+                        self._run_metrics.get("input_tokens", 0),
+                        self._run_metrics.get("output_tokens", 0),
+                        self._run_metrics.get("reasoning_tokens", 0),
                     )
         finally:
             run_metrics = self._run_metrics or self._new_run_metrics()
@@ -456,7 +461,7 @@ class LlmDrugStructurer(LlmBatchRunner):
 
         elapsed_seconds = time.perf_counter() - start_time
         logger.info(
-            "Drug structuring complete rows_processed=%d rows_total=%d live_cost_usd=%.6f cache_hits=%d api_calls=%d content_filter_events=%d elapsed_seconds=%.2f output_rows_ingredient=%d output_rows_drug=%d",
+            "Drug structuring complete rows_processed=%d rows_total=%d live_cost_usd=%.6f cache_hits=%d api_calls=%d content_filter_events=%d elapsed_seconds=%.2f api_seconds=%.1f input_tokens=%d output_tokens=%d reasoning_tokens=%d output_rows_ingredient=%d output_rows_drug=%d",
             rows_total,
             rows_total,
             run_metrics["live_cost_usd"],
@@ -464,6 +469,10 @@ class LlmDrugStructurer(LlmBatchRunner):
             run_metrics["api_calls"],
             run_metrics["content_filter_events"],
             elapsed_seconds,
+            run_metrics.get("api_seconds", 0.0),
+            run_metrics.get("input_tokens", 0),
+            run_metrics.get("output_tokens", 0),
+            run_metrics.get("reasoning_tokens", 0),
             len(ingredient_df),
             len(drug_df),
         )
