@@ -4,6 +4,7 @@ from pathlib import Path
 
 import pandas as pd
 
+from ariadne.evaluation.drug_structure_evaluator import evaluate_drug_structuring_files
 from ariadne.llm_mapping.device_structurer import DeviceStructurer, normalize_devices
 from ariadne.llm_mapping.dose_form_mapper import DoseFormMapper
 from ariadne.llm_mapping.drug_device_classifier import DrugDeviceClassifier
@@ -19,6 +20,7 @@ from ariadne.utils.config_drug_mapping import ConfigDrugMapping
 INPUT_CSV = Path(r"E:\git\Ariadne\data\sample_data\drug_codes_2_sample.csv")
 INPUT_DICT_MD = Path(r"E:\git\Ariadne\data\sample_data\drug_codes_2_dictionary.md")
 DRUG_RESULTS_FOLDER = Path(r"E:\git\Ariadne\sandbox\drug_results")
+GOLD_STANDARD_CSV = Path(r"E:\git\Ariadne\data\gold_standards\drug_ingredient_strength.csv")
 DRUG_CODE_COLUMN = "APPID"
 FULL_DRUG_NAME_COLUMN = "NM_AMPP"
 
@@ -132,6 +134,16 @@ def main() -> None:
         drug_mapper = DrugMapper(configDrugMapping)
         mapped_drugs = drug_mapper.map_drug_concepts(drug_concept_stage)
         mapped_drugs.to_csv(mapped_drugs_path, index=False)
+
+    # Stage 5: Evaluate ingredient, strength and box size extraction against the gold standard
+    evaluate_drug_structuring_files(
+        ingredient_path=ingredient_debug_path,
+        drug_path=drug_path,
+        relationship_path=mapped_drugs_path,
+        gold_path=GOLD_STANDARD_CSV,
+        classification_path=classify_path,
+        output_folder=DRUG_RESULTS_FOLDER,
+    )
 
 
 if __name__ == "__main__":
