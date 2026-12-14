@@ -242,19 +242,26 @@ def denormalize(output_dir: Path) -> None:
 
     # Merge ingredient names
     vmp_ing_df = vmp_ing_df.merge(ing_lookup_df[["ISID", "NM"]], on="ISID", how="left")
-    vmp_ing_df.rename(columns={"NM": "INGREDIENT_NAME"}, inplace=True)
+    vmp_ing_df = vmp_ing_df.rename(columns={"NM": "INGREDIENT_NAME"})
 
-    # Merge Unit of Measure for the numerator strength
-    vmp_ing_df = vmp_ing_df.merge(uom_df[["CD", "CDDT"]], left_on="STRNT_DNMTR_UOMCD", right_on="CD", how="left")
-    vmp_ing_df.rename(columns={"CDDT": "NUMERATOR_UOM"}, inplace=True)
+    # Merge Unit of Measure description for the numerator strength
+    vmp_ing_df = vmp_ing_df.merge(uom_df[["CD", "DESC"]], left_on="STRNT_NMRTR_UOMCD", right_on="CD", how="left")
+    vmp_ing_df = vmp_ing_df.rename(columns={"DESC": "NUMERATOR_UOM"})
 
-    # Combine ingredient name and strength into a readable string (e.g., "Paracetamol (12345678) 500 mg")
+    # Combine ingredient name and strength into a readable string (e.g., "Paracetamol (12345678) 500 mg").
+    # Missing strength/unit parts are skipped so they don't turn the whole string into NaN.
+    strength = (
+        vmp_ing_df["STRNT_NMRTR_VAL"].map(lambda v: "" if pd.isna(v) else f"{v:g}")
+        + " "
+        + vmp_ing_df["NUMERATOR_UOM"].fillna("").astype(str)
+    ).str.strip()
     vmp_ing_df["ING_STRENGTH_STR"] = (
-            vmp_ing_df["INGREDIENT_NAME"].astype(str) + " (" +
-            vmp_ing_df["ISID"].astype(str) + ") " +
-            vmp_ing_df["STRNT_NMRTR_VAL"].astype(str) + " " +
-            vmp_ing_df["NUMERATOR_UOM"].astype(str)
-    )
+        vmp_ing_df["INGREDIENT_NAME"].fillna("").astype(str)
+        + " ("
+        + vmp_ing_df["ISID"].astype(str)
+        + ") "
+        + strength
+    ).str.strip()
 
     # Aggregate multiple ingredients into one string per VMP separated by " | "
     vmp_ingredients_agg = vmp_ing_df.groupby("VPID")["ING_STRENGTH_STR"].apply(
@@ -318,7 +325,7 @@ def sample_denormalized(output_dir: Path, sample_size: int = 1000, random_state:
     sample_path = output_dir / f"dmd_ohdsi_denormalized_sample_{sample_size}.csv"
 
     id_columns = ["APID", "APPID"]
-    denormalized_df = pd.read_csv(source_path, dtype={col: str for col in id_columns})
+    denormalized_df = pd.read_csv(source_path, dtype={col: str for col in id_columns}, low_memory=False)
     if denormalized_df.empty:
         sampled_df = denormalized_df
     else:
