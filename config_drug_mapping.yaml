@@ -159,7 +159,7 @@ drug_structuring:
       Do not extract parts of supplier name indicating type of business ('Ltd', 'GmbH', 'Distribution', etc.) or country ('UK', 'France', etc.) 
       If no supplier/manufacturer is clearly present, return null for supplier_name.
     - Code Extraction: If a unique dose, brand code or supplier/manufacturer code is explicitly present and clearly linked, extract it. Otherwise return null for the respective code.
-    - Box Size identification: Extract the number of separate package units (like vials, blisters or syringes) in a packaged box if it is explicitly mentioned and can be confidently identified. Otherwise, return null for box_size. Avoid box size of 1. Do not populate with volume (mL).
+    - Box Size identification: Extract the number of separate package units (like tablets, capsules, bags, vials, blisters or syringes) in a packaged box if it is explicitly mentioned and can be confidently identified. Otherwise, return null for box_size. Avoid box size of 1. Do not populate with volume (mL).
 
     Provide your response in a single JSON object with the following structure. Do not include any text outside of the JSON.
     
@@ -217,6 +217,7 @@ dose_form_mapping:
     Which of the candidate OMOP dose forms best describes the drug product in the state?
     Choose the closest form even if it is not an exact match, considering physical form, release characteristics and route of administration.
     Prefer a more specific candidate over a broader candidate when the additional specificity is supported by the source. A broader candidate is acceptable when no more specific compatible candidate is available.
+    For injectable solutions, suspensions, vials and powders, prioritize Injectable Solution or Injectable Suspension if concentration (e.g., MG/ML) is provided adn Injection if only total amount is provided (e.g. MG).
     
 
     The state contains columns from the source drug data. Column dictionary:
@@ -228,6 +229,7 @@ dose_form_mapping:
     Which of the candidate OMOP dose forms best describes the drug product in the input?
     Choose the closest form even if it is not an exact match, considering physical form, release characteristics and route of administration.
     Prefer a more specific candidate over a broader candidate when the additional specificity is supported by the source. A broader candidate is acceptable when no more specific compatible candidate is available.
+    For injectable solutions, suspensions, vials and powders, prioritize Injectable Solution or Injectable Suspension if concentration (e.g., MG/ML) is provided adn Injection if only total amount is provided (e.g. MG).
     You must choose exactly one of the candidates.
 
     The input state contains columns from the source drug data. Column dictionary:

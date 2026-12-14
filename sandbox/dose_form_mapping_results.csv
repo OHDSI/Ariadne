@@ -2,10 +2,10 @@ APPID,dose_form_concept_id,dose_form_concept_name,map_method,probability
 37515911000001106,19082573,Oral Tablet,decision_model,1.0
 35547811000001103,19082191,Oral Suspension,decision_model,1.0
 19634311000001104,19082573,Oral Tablet,decision_model,1.0
-34025911000001108,19082103,Injectable Solution,decision_model,0.98
+34025911000001108,19082103,Injectable Solution,decision_model,1.0
 21381011000001107,19082228,Topical Solution,llm,
 17252111000001102,19082168,Oral Capsule,decision_model,1.0
-28023911000001109,19082103,Injectable Solution,decision_model,0.99
+28023911000001109,19082103,Injectable Solution,decision_model,1.0
 4550211000001105,19130307,Medicated Pad,bucket,1.0
 4550211000001105,42629089,Medicated Patch,bucket,1.0
 4550211000001105,19082229,Transdermal System,bucket,1.0
@@ -13,7 +13,7 @@ APPID,dose_form_concept_id,dose_form_concept_name,map_method,probability
 12793111000001109,19082170,Oral Solution,decision_model,1.0
 14722611000001105,19082573,Oral Tablet,decision_model,1.0
 36440111000001104,19001949,Delayed Release Oral Tablet,decision_model,0.99
-38416611000001109,19082103,Injectable Solution,decision_model,0.97
+38416611000001109,19082103,Injectable Solution,decision_model,1.0
 1516711000001101,19082573,Oral Tablet,decision_model,1.0
 37067511000001105,19082168,Oral Capsule,decision_model,1.0
 3866511000001102,19082224,Topical Cream,bucket,1.0
@@ -21,31 +21,31 @@ APPID,dose_form_concept_id,dose_form_concept_name,map_method,probability
 3866511000001102,19010878,Vaginal Cream,bucket,1.0
 3866511000001102,19082287,Vaginal Ointment,bucket,1.0
 30802211000001100,19082573,Oral Tablet,decision_model,1.0
-9399811000001107,19129634,Ophthalmic Solution,decision_model,0.96
+9399811000001107,19129634,Ophthalmic Solution,decision_model,0.98
 8555811000001101,19082170,Oral Solution,decision_model,1.0
 22225611000001102,19082573,Oral Tablet,decision_model,1.0
-4767611000001102,19082103,Injectable Solution,decision_model,0.98
+4767611000001102,19082103,Injectable Solution,decision_model,0.99
 6391911000001109,19082573,Oral Tablet,decision_model,1.0
-14761211000001108,19082079,Extended Release Oral Tablet,decision_model,1.0
+14761211000001108,19082079,Extended Release Oral Tablet,decision_model,0.98
 37117611000001100,19082170,Oral Solution,decision_model,1.0
 35166111000001107,19082573,Oral Tablet,decision_model,1.0
 8934211000001106,19082170,Oral Solution,decision_model,1.0
 5448811000001109,19082573,Oral Tablet,decision_model,1.0
-17786011000001103,19082076,Disintegrating Oral Tablet,llm,
+17786011000001103,19082076,Disintegrating Oral Tablet,decision_model,0.91
 13103011000001107,19082573,Oral Tablet,decision_model,1.0
 37525311000001101,19082573,Oral Tablet,decision_model,1.0
-30836511000001107,19082103,Injectable Solution,decision_model,0.95
+30836511000001107,19082103,Injectable Solution,decision_model,1.0
 4260011000001100,19082168,Oral Capsule,decision_model,1.0
 15083711000001106,19082573,Oral Tablet,decision_model,1.0
 10437811000001101,19082573,Oral Tablet,decision_model,1.0
 30844411000001101,19082168,Oral Capsule,decision_model,1.0
 19534311000001109,19082573,Oral Tablet,decision_model,1.0
-19998411000001106,19082103,Injectable Solution,decision_model,0.98
-4556511000001105,19082103,Injectable Solution,decision_model,0.97
+19998411000001106,19082103,Injectable Solution,decision_model,0.99
+4556511000001105,19082103,Injectable Solution,decision_model,1.0
 19180311000001100,46234469,Injection,llm,
 4319411000001107,19082228,Topical Solution,llm,
 13928411000001103,19082168,Oral Capsule,decision_model,1.0
-40131411000001109,19082103,Injectable Solution,llm,
+40131411000001109,19082103,Injectable Solution,decision_model,0.98
 16253611000001104,19082573,Oral Tablet,decision_model,1.0
 8824311000001106,19082224,Topical Cream,bucket,1.0
 8824311000001106,19082227,Topical Ointment,bucket,1.0
@@ -59,20 +59,20 @@ APPID,dose_form_concept_id,dose_form_concept_name,map_method,probability
 15053111000001104,19010878,Vaginal Cream,bucket,1.0
 15053111000001104,19082287,Vaginal Ointment,bucket,1.0
 28796611000001101,19082168,Oral Capsule,decision_model,1.0
-28928711000001107,19082103,Injectable Solution,decision_model,0.98
+28928711000001107,19082103,Injectable Solution,decision_model,1.0
 13622811000001102,19082170,Oral Solution,decision_model,1.0
 16086011000001104,19082573,Oral Tablet,decision_model,1.0
 37255311000001109,19082168,Oral Capsule,decision_model,1.0
 16457711000001102,19082573,Oral Tablet,decision_model,1.0
 10928511000001100,19082228,Topical Solution,decision_model,1.0
 36582311000001100,19082191,Oral Suspension,decision_model,1.0
-21412611000001102,19082103,Injectable Solution,decision_model,0.97
+21412611000001102,19082103,Injectable Solution,decision_model,0.99
 1461611000001106,19082573,Oral Tablet,decision_model,1.0
 39319811000001105,19082168,Oral Capsule,decision_model,1.0
-19426411000001103,19082103,Injectable Solution,decision_model,0.98
+19426411000001103,19082103,Injectable Solution,decision_model,1.0
 17842011000001107,19082191,Oral Suspension,decision_model,1.0
-4417311000001103,19082103,Injectable Solution,decision_model,0.96
-11136711000001103,19008697,Medicated Shampoo,decision_model,0.99
+4417311000001103,19082103,Injectable Solution,decision_model,1.0
+11136711000001103,19008697,Medicated Shampoo,decision_model,1.0
 5281311000001103,19082191,Oral Suspension,decision_model,1.0
 13234811000001108,19082191,Oral Suspension,decision_model,1.0
 37741211000001109,19082224,Topical Cream,bucket,1.0
@@ -83,14 +83,14 @@ APPID,dose_form_concept_id,dose_form_concept_name,map_method,probability
 35479011000001106,19082573,Oral Tablet,decision_model,1.0
 13214011000001109,19082168,Oral Capsule,decision_model,1.0
 15359811000001107,19082168,Oral Capsule,decision_model,1.0
-5024311000001102,19082103,Injectable Solution,llm,
+5024311000001102,19082103,Injectable Solution,decision_model,0.97
 8648211000001103,19082191,Oral Suspension,decision_model,1.0
 5455311000001107,19082573,Oral Tablet,decision_model,1.0
 1408811000001100,19082573,Oral Tablet,decision_model,0.99
 36902611000001102,19130307,Medicated Pad,bucket,1.0
 36902611000001102,42629089,Medicated Patch,bucket,1.0
 36902611000001102,19082229,Transdermal System,bucket,1.0
-11127511000001108,19082103,Injectable Solution,decision_model,0.99
+11127511000001108,19082103,Injectable Solution,decision_model,1.0
 5505711000001106,19082573,Oral Tablet,decision_model,1.0
 16541611000001106,19082076,Disintegrating Oral Tablet,decision_model,0.92
 13869011000001103,19082573,Oral Tablet,decision_model,1.0
@@ -102,9 +102,9 @@ APPID,dose_form_concept_id,dose_form_concept_name,map_method,probability
 33634111000001102,19082168,Oral Capsule,decision_model,1.0
 11794811000001103,19082191,Oral Suspension,decision_model,1.0
 5550311000001106,19082573,Oral Tablet,decision_model,1.0
-2461211000001105,19082225,Topical Lotion,decision_model,0.99
+2461211000001105,19082225,Topical Lotion,decision_model,0.98
 14233111000001101,19082573,Oral Tablet,decision_model,1.0
-4874611000001104,19082103,Injectable Solution,decision_model,0.96
+4874611000001104,19082103,Injectable Solution,decision_model,0.98
 8434011000001103,19082170,Oral Solution,decision_model,1.0
 28984911000001107,19082573,Oral Tablet,decision_model,1.0
 18268911000001104,19130307,Medicated Pad,bucket,1.0
@@ -114,21 +114,21 @@ APPID,dose_form_concept_id,dose_form_concept_name,map_method,probability
 21841711000001103,19082573,Oral Tablet,decision_model,1.0
 5356811000001102,19082573,Oral Tablet,decision_model,1.0
 1913711000001102,19082573,Oral Tablet,decision_model,1.0
-1808711000001104,19082079,Extended Release Oral Tablet,decision_model,0.99
+1808711000001104,19082079,Extended Release Oral Tablet,decision_model,1.0
 34196411000001107,19082573,Oral Tablet,decision_model,1.0
 20309711000001104,19082573,Oral Tablet,decision_model,1.0
-39073011000001106,19082103,Injectable Solution,decision_model,0.98
-10093111000001100,19082103,Injectable Solution,decision_model,0.92
-16457311000001101,19129634,Ophthalmic Solution,decision_model,0.99
+39073011000001106,19082103,Injectable Solution,decision_model,1.0
+10093111000001100,19082103,Injectable Solution,decision_model,1.0
+16457311000001101,19129634,Ophthalmic Solution,decision_model,1.0
 12150211000001108,19082170,Oral Solution,decision_model,1.0
 13885611000001109,19082170,Oral Solution,decision_model,1.0
-41171611000001104,19082103,Injectable Solution,decision_model,0.98
+41171611000001104,19082103,Injectable Solution,decision_model,1.0
 1399711000001109,19082576,Ophthalmic Cream,bucket,1.0
 1399711000001109,19135925,Ophthalmic Ointment,bucket,1.0
 17946811000001108,19082573,Oral Tablet,decision_model,1.0
 16534811000001108,19082573,Oral Tablet,decision_model,1.0
 17199211000001109,19082573,Oral Tablet,decision_model,1.0
-4955011000001102,19082103,Injectable Solution,decision_model,0.99
+4955011000001102,19082103,Injectable Solution,decision_model,0.97
 34031511000001101,19082079,Extended Release Oral Tablet,decision_model,1.0
 17574911000001102,19082168,Oral Capsule,decision_model,1.0
 16230111000001101,19127579,Dry Powder Inhaler,bucket,1.0
@@ -136,7 +136,7 @@ APPID,dose_form_concept_id,dose_form_concept_name,map_method,probability
 16230111000001101,19082259,Inhalation Powder,bucket,1.0
 16230111000001101,19126918,Metered Dose Inhaler,bucket,1.0
 34741011000001107,19082077,Extended Release Oral Capsule,decision_model,1.0
-37694911000001103,19082104,Injectable Suspension,decision_model,0.95
+37694911000001103,19082104,Injectable Suspension,decision_model,0.91
 30927011000001105,19095973,Topical Gel,decision_model,1.0
 21875811000001108,19129634,Ophthalmic Solution,decision_model,0.99
 28411111000001106,19130307,Medicated Pad,bucket,1.0
@@ -153,7 +153,7 @@ APPID,dose_form_concept_id,dose_form_concept_name,map_method,probability
 17518511000001109,19082168,Oral Capsule,decision_model,1.0
 38077711000001100,19082573,Oral Tablet,decision_model,1.0
 22067811000001107,19082573,Oral Tablet,decision_model,1.0
-1453911000001108,19001949,Delayed Release Oral Tablet,decision_model,0.95
+1453911000001108,19001949,Delayed Release Oral Tablet,decision_model,0.94
 4634411000001108,46234469,Injection,llm,
 7267611000001101,46234469,Injection,llm,
 4249511000001107,19082573,Oral Tablet,decision_model,1.0
@@ -178,8 +178,8 @@ APPID,dose_form_concept_id,dose_form_concept_name,map_method,probability
 20029811000001104,19082168,Oral Capsule,decision_model,1.0
 18642311000001107,19082573,Oral Tablet,decision_model,1.0
 17782211000001107,19082191,Oral Suspension,decision_model,1.0
-12880911000001103,19095898,Inhalation Solution,decision_model,0.94
-10058611000001109,19001949,Delayed Release Oral Tablet,decision_model,0.96
+12880911000001103,19095898,Inhalation Solution,decision_model,0.97
+10058611000001109,19001949,Delayed Release Oral Tablet,decision_model,0.93
 2637311000001100,19082573,Oral Tablet,decision_model,1.0
 12965911000001100,19082170,Oral Solution,decision_model,1.0
 24095511000001109,19082573,Oral Tablet,decision_model,1.0
@@ -189,9 +189,9 @@ APPID,dose_form_concept_id,dose_form_concept_name,map_method,probability
 29927811000001101,19082227,Topical Ointment,bucket,1.0
 29927811000001101,19010878,Vaginal Cream,bucket,1.0
 29927811000001101,19082287,Vaginal Ointment,bucket,1.0
-4353511000001100,19082103,Injectable Solution,decision_model,0.97
+4353511000001100,19082103,Injectable Solution,decision_model,0.94
 30884811000001106,19082168,Oral Capsule,decision_model,1.0
-38877911000001102,19082255,Delayed Release Oral Capsule,decision_model,0.95
+38877911000001102,19082255,Delayed Release Oral Capsule,decision_model,0.91
 38290011000001100,46234468,Cartridge,llm,
 38290011000001100,46234467,Pen Injector,llm,
 38290011000001100,19126920,Prefilled Syringe,llm,
@@ -214,13 +214,13 @@ APPID,dose_form_concept_id,dose_form_concept_name,map_method,probability
 29926411000001100,19082227,Topical Ointment,bucket,1.0
 29926411000001100,19010878,Vaginal Cream,bucket,1.0
 29926411000001100,19082287,Vaginal Ointment,bucket,1.0
-19353611000001104,19082103,Injectable Solution,decision_model,0.97
-10908811000001109,46234469,Injection,llm,
+19353611000001104,19082103,Injectable Solution,decision_model,1.0
+10908811000001109,46234469,Injection,decision_model,0.91
 8145311000001101,19082162,Nasal Inhalant,llm,
 19715111000001103,19082573,Oral Tablet,decision_model,1.0
 18674411000001106,19082228,Topical Solution,decision_model,1.0
 39215711000001105,19082573,Oral Tablet,decision_model,1.0
-40550311000001101,19082103,Injectable Solution,llm,
+40550311000001101,19082103,Injectable Solution,decision_model,0.91
 5194711000001100,19082286,Topical Powder,llm,
 28624511000001108,19082573,Oral Tablet,decision_model,1.0
 39893411000001108,19082573,Oral Tablet,decision_model,1.0
@@ -229,12 +229,10 @@ APPID,dose_form_concept_id,dose_form_concept_name,map_method,probability
 39153911000001103,19082573,Oral Tablet,decision_model,1.0
 5992811000001100,19082170,Oral Solution,decision_model,1.0
 33623211000001107,19082573,Oral Tablet,decision_model,1.0
-37214411000001105,19129634,Ophthalmic Solution,decision_model,0.98
+37214411000001105,19129634,Ophthalmic Solution,decision_model,0.99
 38147911000001107,19082079,Extended Release Oral Tablet,decision_model,1.0
 17826611000001102,19082168,Oral Capsule,decision_model,1.0
-4198811000001108,46234468,Cartridge,llm,
-4198811000001108,46234467,Pen Injector,llm,
-4198811000001108,19126920,Prefilled Syringe,llm,
+4198811000001108,19082103,Injectable Solution,llm,
 18663111000001109,19082573,Oral Tablet,decision_model,1.0
 13740611000001109,19082573,Oral Tablet,decision_model,1.0
 37848411000001104,19082168,Oral Capsule,decision_model,1.0
@@ -258,12 +256,12 @@ APPID,dose_form_concept_id,dose_form_concept_name,map_method,probability
 21788911000001101,19082573,Oral Tablet,decision_model,1.0
 14043111000001109,19082079,Extended Release Oral Tablet,decision_model,1.0
 15446411000001105,19082109,Medicated Liquid Soap,llm,
-19997511000001106,19129634,Ophthalmic Solution,decision_model,0.98
+19997511000001106,19129634,Ophthalmic Solution,decision_model,0.99
 3753311000001109,19082573,Oral Tablet,decision_model,1.0
 7950511000001107,19082168,Oral Capsule,decision_model,1.0
 29853711000001105,19082573,Oral Tablet,decision_model,1.0
 11260811000001102,46234469,Injection,llm,
-28798111000001108,19082103,Injectable Solution,decision_model,0.97
+28798111000001108,19082103,Injectable Solution,decision_model,0.99
 18466311000001100,19082573,Oral Tablet,decision_model,1.0
 37982311000001109,19001949,Delayed Release Oral Tablet,decision_model,0.97
 1565811000001100,19082573,Oral Tablet,decision_model,1.0
@@ -271,12 +269,12 @@ APPID,dose_form_concept_id,dose_form_concept_name,map_method,probability
 32826211000001100,19082079,Extended Release Oral Tablet,decision_model,0.98
 27126611000001107,19082170,Oral Solution,decision_model,1.0
 8329311000001109,19082170,Oral Solution,decision_model,1.0
-24656511000001100,19082103,Injectable Solution,decision_model,0.97
+24656511000001100,19082103,Injectable Solution,decision_model,1.0
 14007111000001108,19082573,Oral Tablet,decision_model,1.0
 1505111000001106,19082191,Oral Suspension,decision_model,1.0
 35721911000001104,19082168,Oral Capsule,decision_model,1.0
 30859011000001109,19082573,Oral Tablet,decision_model,1.0
-37061311000001105,19129634,Ophthalmic Solution,decision_model,0.99
+37061311000001105,19129634,Ophthalmic Solution,decision_model,1.0
 40540911000001102,46234468,Cartridge,llm,
 40540911000001102,46234467,Pen Injector,llm,
 40540911000001102,19126920,Prefilled Syringe,llm,
@@ -292,7 +290,7 @@ APPID,dose_form_concept_id,dose_form_concept_name,map_method,probability
 1331411000001105,19082573,Oral Tablet,decision_model,1.0
 1936011000001104,19082573,Oral Tablet,decision_model,1.0
 4313311000001103,19082286,Topical Powder,llm,
-23261411000001100,19082573,Oral Tablet,decision_model,0.95
+23261411000001100,19082573,Oral Tablet,decision_model,0.94
 12804311000001108,19082191,Oral Suspension,decision_model,1.0
 14781511000001108,19082077,Extended Release Oral Capsule,decision_model,0.99
 2352511000001103,19082573,Oral Tablet,decision_model,1.0
@@ -327,8 +325,8 @@ APPID,dose_form_concept_id,dose_form_concept_name,map_method,probability
 32895111000001106,19082573,Oral Tablet,decision_model,1.0
 37649911000001106,19082168,Oral Capsule,decision_model,1.0
 15059811000001108,19082191,Oral Suspension,decision_model,1.0
-19623711000001104,19082076,Disintegrating Oral Tablet,decision_model,0.94
-7552011000001106,19082076,Disintegrating Oral Tablet,decision_model,0.92
+19623711000001104,19082076,Disintegrating Oral Tablet,decision_model,0.95
+7552011000001106,19082076,Disintegrating Oral Tablet,llm,
 12596611000001106,19082191,Oral Suspension,decision_model,1.0
 23484011000001106,19082573,Oral Tablet,decision_model,1.0
 34621211000001106,19082573,Oral Tablet,decision_model,1.0
@@ -344,8 +342,8 @@ APPID,dose_form_concept_id,dose_form_concept_name,map_method,probability
 8617911000001100,19082170,Oral Solution,decision_model,1.0
 22680811000001101,19082191,Oral Suspension,decision_model,1.0
 40514211000001105,19082170,Oral Solution,decision_model,1.0
-21932711000001104,19129634,Ophthalmic Solution,decision_model,0.97
-38336511000001107,19082103,Injectable Solution,llm,
+21932711000001104,19129634,Ophthalmic Solution,decision_model,1.0
+38336511000001107,19082103,Injectable Solution,decision_model,0.94
 9109411000001104,46234469,Injection,llm,
 37242011000001103,19082573,Oral Tablet,decision_model,1.0
 1358511000001100,19082573,Oral Tablet,decision_model,1.0
@@ -362,10 +360,10 @@ APPID,dose_form_concept_id,dose_form_concept_name,map_method,probability
 1363011000001107,19082573,Oral Tablet,decision_model,1.0
 1341011000001100,19082573,Oral Tablet,decision_model,1.0
 8239011000001101,19082191,Oral Suspension,decision_model,1.0
-26854511000001109,19082079,Extended Release Oral Tablet,decision_model,0.99
+26854511000001109,19082079,Extended Release Oral Tablet,decision_model,1.0
 1333311000001102,19082573,Oral Tablet,decision_model,1.0
 20134511000001107,19082573,Oral Tablet,decision_model,1.0
-28991511000001101,19082103,Injectable Solution,decision_model,0.96
+28991511000001101,19082103,Injectable Solution,decision_model,1.0
 21842311000001106,19082573,Oral Tablet,decision_model,1.0
 4647611000001104,19082170,Oral Solution,decision_model,1.0
 5180911000001107,19095976,Oral Powder,decision_model,0.92
@@ -420,5 +418,5 @@ APPID,dose_form_concept_id,dose_form_concept_name,map_method,probability
 8715311000001104,19082191,Oral Suspension,decision_model,1.0
 15629311000001105,19082573,Oral Tablet,decision_model,1.0
 19240411000001101,46234469,Injection,llm,
-21560011000001103,19082103,Injectable Solution,decision_model,0.97
+21560011000001103,19082103,Injectable Solution,decision_model,1.0
 34698311000001102,19082168,Oral Capsule,decision_model,1.0

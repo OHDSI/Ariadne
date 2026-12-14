@@ -26,7 +26,7 @@ APPID,map_method,n_predicted,n_gold,n_hits,correct,drug_name,gold_dose_form_conc
 35166111000001107,decision_model,1,1,1,True,Losartan 50mg tablets (Milpharm Ltd) 28 tablet,Oral Tablet,Oral Tablet
 8934211000001106,decision_model,1,1,1,True,Loratadine 5mg/5ml oral solution (A A H Pharmaceuticals Ltd) 120 ml,Oral Solution,Oral Solution
 5448811000001109,decision_model,1,1,1,True,Glimepiride 1mg tablets (Dowelhurst Ltd) 30 tablet,Oral Tablet,Oral Tablet
-17786011000001103,llm,1,1,1,True,Aspirin 75mg dispersible tablets (Phoenix Healthcare Distribution Ltd) 1000 tablet,Disintegrating Oral Tablet,Disintegrating Oral Tablet
+17786011000001103,decision_model,1,1,1,True,Aspirin 75mg dispersible tablets (Phoenix Healthcare Distribution Ltd) 1000 tablet,Disintegrating Oral Tablet,Disintegrating Oral Tablet
 13103011000001107,decision_model,1,1,1,True,Cardicor 1.25mg tablets (Dowelhurst Ltd) 28 tablet,Oral Tablet,Oral Tablet
 37525311000001101,decision_model,1,1,1,True,Januvia 25mg tablets (Mawdsley-Brooks &amp; Company Ltd) 28 tablet,Oral Tablet,Oral Tablet
 30836511000001107,decision_model,1,1,1,True,Dipeptiven 10g/50ml concentrate for solution for infusion bottles (Fresenius Kabi Ltd) 10 bottle,Injectable Solution,Injectable Solution
@@ -40,7 +40,7 @@ APPID,map_method,n_predicted,n_gold,n_hits,correct,drug_name,gold_dose_form_conc
 19180311000001100,llm,1,1,0,False,Remifentanil 1mg powder for concentrate for solution for injection vials (Teva UK Ltd) 5 vial,Injectable Solution,Injection
 4319411000001107,llm,1,1,1,True,Coal tar solution (Alliance Healthcare (Distribution) Ltd) 500 ml,Topical Solution,Topical Solution
 13928411000001103,decision_model,1,1,1,True,Lyrica 50mg capsules (DE Pharmaceuticals) 84 capsule,Oral Capsule,Oral Capsule
-40131411000001109,llm,1,1,1,True,Trastuzumab (Herceptin) 63mg/250ml in Sodium chloride 0.9% infusion bags (Special Order) 1 bag,Injectable Solution,Injectable Solution
+40131411000001109,decision_model,1,1,1,True,Trastuzumab (Herceptin) 63mg/250ml in Sodium chloride 0.9% infusion bags (Special Order) 1 bag,Injectable Solution,Injectable Solution
 16253611000001104,decision_model,1,1,1,True,Abilify 15mg tablets (Mawdsley-Brooks &amp; Company Ltd) 28 tablet,Oral Tablet,Oral Tablet
 8824311000001106,bucket,4,1,1,True,Numark Muscle Rub ointment (Numark Ltd) 40 gram,Topical Ointment,Topical Cream; Topical Ointment; Vaginal Cream; Vaginal Ointment
 17991411000001105,decision_model,1,1,1,True,Levothyroxine sodium 114microgram / Liothyronine 27microgram tablets (Special Order) 1 tablet,Oral Tablet,Oral Tablet
@@ -69,7 +69,7 @@ APPID,map_method,n_predicted,n_gold,n_hits,correct,drug_name,gold_dose_form_conc
 35479011000001106,decision_model,1,1,1,True,Ascorb 100mg tablets (Essential-Healthcare Ltd) 28 tablet 2 x 14 tablets,Oral Tablet,Oral Tablet
 13214011000001109,decision_model,1,1,1,True,Cefradine 250mg capsules (Dowelhurst Ltd) 100 capsule,Oral Capsule,Oral Capsule
 15359811000001107,decision_model,1,1,1,True,Spasmonal 60mg capsules (Waymade Healthcare Plc) 100 capsule,Oral Capsule,Oral Capsule
-5024311000001102,llm,1,1,1,True,Steriflex No.27 glucose 5% / lidocaine 2g/500ml (0.4%) infusion 500ml bags (Fresenius Kabi Ltd) 1 bag,Injectable Solution,Injectable Solution
+5024311000001102,decision_model,1,1,1,True,Steriflex No.27 glucose 5% / lidocaine 2g/500ml (0.4%) infusion 500ml bags (Fresenius Kabi Ltd) 1 bag,Injectable Solution,Injectable Solution
 8648211000001103,decision_model,1,1,1,True,Phenoxybenzamine 25mg/5ml oral suspension (Special Order) 1 ml,Oral Suspension,Oral Suspension
 5455311000001107,decision_model,1,1,1,True,Celiprolol 200mg tablets (Dowelhurst Ltd) 60 tablet,Oral Tablet,Oral Tablet
 1408811000001100,decision_model,1,1,1,True,Cibral 20 tablets (Sun Pharma UK Ltd) 56 tablet 4 x 14 tablets,Oral Tablet,Oral Tablet
@@ -168,12 +168,12 @@ APPID,map_method,n_predicted,n_gold,n_hits,correct,drug_name,gold_dose_form_conc
 21545711000001102,decision_model,1,1,1,True,Adrenaline (base) 0.1% eye drops preservative free (Special Order) 10 ml,Ophthalmic Solution,Ophthalmic Solution
 29926411000001100,bucket,4,1,1,True,Mometasone 0.1% ointment (Sigma Pharmaceuticals Plc) 100 gram,Topical Ointment,Topical Cream; Topical Ointment; Vaginal Cream; Vaginal Ointment
 19353611000001104,decision_model,1,1,0,False,Carboplatin 450mg/45ml concentrate for solution for infusion vials (Sun Pharmaceutical Industries Europe B.V.) 1 vial,Injection,Injectable Solution
-10908811000001109,llm,1,1,0,False,Botulinum antitoxin 700mg powder for solution for injection vials (Special Order) 1 vial,Injectable Solution,Injection
+10908811000001109,decision_model,1,1,0,False,Botulinum antitoxin 700mg powder for solution for injection vials (Special Order) 1 vial,Injectable Solution,Injection
 8145311000001101,llm,1,1,0,False,Karvol Decongestant capsules (Reckitt Benckiser Healthcare (UK) Ltd) 20 capsule,Inhalation Solution,Nasal Inhalant
 19715111000001103,decision_model,1,1,1,True,Clarithromycin 250mg tablets (DE Pharmaceuticals) 14 tablet,Oral Tablet,Oral Tablet
 18674411000001106,decision_model,1,1,1,True,Diphencyprone 0.005% in acetone liquid (Special Order) 1 ml,Topical Solution,Topical Solution
 39215711000001105,decision_model,1,1,1,True,Ranitidine 300mg tablets (Medihealth (Northern) Ltd) 30 tablet,Oral Tablet,Oral Tablet
-40550311000001101,llm,1,1,1,True,Glucose 5% infusion 250ml Freeflex bags (Fresenius Kabi Ltd) 1 bag,Injectable Solution,Injectable Solution
+40550311000001101,decision_model,1,1,1,True,Glucose 5% infusion 250ml Freeflex bags (Fresenius Kabi Ltd) 1 bag,Injectable Solution,Injectable Solution
 5194711000001100,llm,1,1,1,True,Podophyllum resin powder (Alliance Healthcare (Distribution) Ltd) 25 gram,Topical Powder,Topical Powder
 28624511000001108,decision_model,1,1,1,True,Aripiprazole 5mg tablets (Teva UK Ltd) 28 tablet 2 x 14 tablets,Oral Tablet,Oral Tablet
 39893411000001108,decision_model,1,1,1,True,Risperidone 250microgram tablets (Medihealth (Northern) Ltd) 20 tablet,Oral Tablet,Oral Tablet
@@ -185,7 +185,7 @@ APPID,map_method,n_predicted,n_gold,n_hits,correct,drug_name,gold_dose_form_conc
 37214411000001105,decision_model,1,1,1,True,Oftaox 0.25% eye drops (Kestrel Ophthalmics Ltd) 8 ml,Ophthalmic Solution,Ophthalmic Solution
 38147911000001107,decision_model,1,1,1,True,Lyrinel XL 10mg tablets (DE Pharmaceuticals) 30 tablet,Extended Release Oral Tablet,Extended Release Oral Tablet
 17826611000001102,decision_model,1,1,1,True,Cefaclor 250mg capsules (Phoenix Healthcare Distribution Ltd) 21 capsule,Oral Capsule,Oral Capsule
-4198811000001108,llm,3,1,0,False,Clexane Forte 120mg/0.8ml solution for injection pre-filled syringes (Sanofi) 10 pre-filled disposable injection,Injectable Solution,Cartridge; Pen Injector; Prefilled Syringe
+4198811000001108,llm,1,1,1,True,Clexane Forte 120mg/0.8ml solution for injection pre-filled syringes (Sanofi) 10 pre-filled disposable injection,Injectable Solution,Injectable Solution
 18663111000001109,decision_model,1,1,1,True,Palexia 75mg tablets (Grunenthal Ltd) 28 tablet 4 x 7 tablets,Oral Tablet,Oral Tablet
 13740611000001109,decision_model,1,1,1,True,Atenolol 100mg tablets (Tillomed Laboratories Ltd) 28 tablet,Oral Tablet,Oral Tablet
 37848411000001104,decision_model,1,1,1,True,"Retinol 4,500unit / Colecalciferol 450unit capsules (Tor Generics Ltd) 84 capsule",Oral Capsule,Oral Capsule
@@ -267,7 +267,7 @@ APPID,map_method,n_predicted,n_gold,n_hits,correct,drug_name,gold_dose_form_conc
 37649911000001106,decision_model,1,1,1,True,Talzenna 0.25mg capsules (Pfizer Ltd) 30 capsule,Oral Capsule,Oral Capsule
 15059811000001108,decision_model,1,1,1,True,Aciclovir 200mg/5ml oral suspension sugar free (Sigma Pharmaceuticals Plc) 125 ml,Oral Suspension,Oral Suspension
 19623711000001104,decision_model,1,1,1,True,Olanzapine 5mg orodispersible tablets (Teva UK Ltd) 28 tablet 4 x 7 tablets,Disintegrating Oral Tablet,Disintegrating Oral Tablet
-7552011000001106,decision_model,1,1,1,True,Co-codaprin 8mg/400mg dispersible tablets sugar free (Actavis UK Ltd) 100 tablet,Disintegrating Oral Tablet,Disintegrating Oral Tablet
+7552011000001106,llm,1,1,1,True,Co-codaprin 8mg/400mg dispersible tablets sugar free (Actavis UK Ltd) 100 tablet,Disintegrating Oral Tablet,Disintegrating Oral Tablet
 12596611000001106,decision_model,1,1,1,True,Flecainide 6mg/5ml oral suspension (Special Order) 1 ml,Oral Suspension,Oral Suspension
 23484011000001106,decision_model,1,1,1,True,Enalapril 10mg tablets (Accord-UK Ltd) 28 tablet 2 x 14 tablets,Oral Tablet,Oral Tablet
 34621211000001106,decision_model,1,1,1,True,Olumiant 2mg tablets (Eli Lilly and Company Ltd) 28 tablet 2 x 14 tablets,Oral Tablet,Oral Tablet
@@ -281,7 +281,7 @@ APPID,map_method,n_predicted,n_gold,n_hits,correct,drug_name,gold_dose_form_conc
 22680811000001101,decision_model,1,1,1,True,Paracetamol 120mg/5ml oral suspension paediatric (A A H Pharmaceuticals Ltd) 100 ml,Oral Suspension,Oral Suspension
 40514211000001105,decision_model,1,1,1,True,Keppra 100mg/ml oral solution (Pharmaram Ltd) 150 ml,Oral Solution,Oral Solution
 21932711000001104,decision_model,1,1,1,True,Dorzolamide 20mg/ml / Timolol 5mg/ml eye drops (Waymade Healthcare Plc) 5 ml,Ophthalmic Solution,Ophthalmic Solution
-38336511000001107,llm,1,1,1,True,Vancomycin 2g/540ml infusion bags (Special Order) 1 bag,Injectable Solution,Injectable Solution
+38336511000001107,decision_model,1,1,1,True,Vancomycin 2g/540ml infusion bags (Special Order) 1 bag,Injectable Solution,Injectable Solution
 9109411000001104,llm,1,1,0,False,Pharmalgen Wasp Venom 120nanogram powder and solvent for solution for injection vials (ALK-Abello Ltd) 1 vial,Injectable Solution,Injection
 37242011000001103,decision_model,1,1,1,True,Vardenafil 5mg tablets (Zentiva Pharma UK Ltd) 8 tablet,Oral Tablet,Oral Tablet
 1358511000001100,decision_model,1,1,1,True,Indapamide 2.5mg tablets (A A H Pharmaceuticals Ltd) 28 tablet,Oral Tablet,Oral Tablet
