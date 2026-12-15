@@ -1,0 +1,121 @@
+{
+  "arms": {
+    "llm_only": {
+      "n_items": 342,
+      "accuracy": 0.9298245614035088,
+      "accuracy_ci_low": 0.9005847953216374,
+      "accuracy_ci_high": 0.956140350877193,
+      "fraction_llm": 1.0,
+      "by_map_method": {
+        "llm": {
+          "n_items": 342,
+          "accuracy": 0.9298245614035088
+        }
+      },
+      "total_cost_usd": 2.0976399999999984,
+      "total_latency_s": 1282.8953576004715,
+      "mean_latency_s": 3.7511560163756474,
+      "median_latency_s": 2.9896917499718256,
+      "n_items_without_timing": 0,
+      "precision": 0.7662650602409639,
+      "recall": 0.9271137026239067
+    },
+    "dm_only": {
+      "n_items": 342,
+      "accuracy": 0.9327485380116959,
+      "accuracy_ci_low": 0.9064327485380117,
+      "accuracy_ci_high": 0.9590643274853801,
+      "fraction_llm": 0.0,
+      "by_map_method": {
+        "bucket": {
+          "n_items": 26,
+          "accuracy": 0.9615384615384616
+        },
+        "decision_model": {
+          "n_items": 316,
+          "accuracy": 0.930379746835443
+        }
+      },
+      "total_cost_usd": 0.08360759400000001,
+      "total_latency_s": 102.2914940987248,
+      "mean_latency_s": 0.2990979359611836,
+      "median_latency_s": 0.28110449999803677,
+      "n_items_without_timing": 0,
+      "precision": 0.7723970944309927,
+      "recall": 0.9300291545189504
+    },
+    "hybrid": {
+      "n_items": 342,
+      "accuracy": 0.9327485380116959,
+      "accuracy_ci_low": 0.9064327485380117,
+      "accuracy_ci_high": 0.9562134502923972,
+      "fraction_llm": 0.07894736842105263,
+      "by_map_method": {
+        "bucket": {
+          "n_items": 25,
+          "accuracy": 1.0
+        },
+        "decision_model": {
+          "n_items": 290,
+          "accuracy": 0.9793103448275862
+        },
+        "llm": {
+          "n_items": 27,
+          "accuracy": 0.37037037037037035
+        }
+      },
+      "total_cost_usd": 0.18939759399999997,
+      "total_latency_s": 237.86519189871615,
+      "mean_latency_s": 0.6955122570137899,
+      "median_latency_s": 0.28495224998914637,
+      "n_items_without_timing": 0,
+      "precision": 0.7686746987951807,
+      "recall": 0.9300291545189504
+    }
+  },
+  "paired_differences": [
+    {
+      "arms": "hybrid - llm_only",
+      "n": 342,
+      "mean_diff": 0.0029239766081871343,
+      "ci_low": -0.005847953216374269,
+      "ci_high": 0.014619883040935672
+    },
+    {
+      "arms": "hybrid - dm_only",
+      "n": 342,
+      "mean_diff": 0.0,
+      "ci_low": -0.011695906432748537,
+      "ci_high": 0.011695906432748537
+    },
+    {
+      "arms": "dm_only - llm_only",
+      "n": 342,
+      "mean_diff": 0.0029239766081871343,
+      "ci_low": -0.008771929824561403,
+      "ci_high": 0.017543859649122806
+    }
+  ],
+  "experiment": "exp2_dose_form",
+  "population": {
+    "n_drugs": 342,
+    "n_failures": 0,
+    "failures": {}
+  },
+  "thresholds": {
+    "threshold": 0.9,
+    "llm_candidate_threshold": 0.05
+  },
+  "calibration": {
+    "unit": "drug-dose form pairs",
+    "ece": 0.0023908382066276817,
+    "n": 41040,
+    "ece_top_choice": 0.0464912280701755,
+    "n_top_choice": 342
+  },
+  "wall_clock_s": {
+    "decision_model_all_drugs": 102.89930520002963,
+    "hybrid_llm_escalated": 135.58228519995464,
+    "llm_only_all_drugs": 1283.4406391000375
+  }
+}

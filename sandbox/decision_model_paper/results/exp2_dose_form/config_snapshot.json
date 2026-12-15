@@ -1,0 +1,21 @@
+{
+  "DoseFormMapperSettings": {
+    "dose_forms_file": "E:\\git\\Ariadne\\data\\dose_forms_selection.csv",
+    "instructions": "Which of the candidate OMOP dose forms best describes the drug product in the state?\nChoose the closest form even if it is not an exact match, considering physical form, release characteristics and route of administration.\nPrefer a more specific candidate over a broader candidate when the additional specificity is supported by the source. A broader candidate is acceptable when no more specific compatible candidate is available.\nFor injectable solutions, suspensions, vials and powders, prioritize Injectable Solution or Injectable Suspension if concentration (e.g., MG/ML) is provided adn Injection if only total amount is provided (e.g. MG).\n\n\nThe state contains columns from the source drug data. Column dictionary:\n\n{dictionary}\n",
+    "llm_system_prompt": "You are a senior pharmaceutical terminologist with deep expertise in OMOP/RxNorm dose forms.\n\nWhich of the candidate OMOP dose forms best describes the drug product in the input?\nChoose the closest form even if it is not an exact match, considering physical form, release characteristics and route of administration.\nPrefer a more specific candidate over a broader candidate when the additional specificity is supported by the source. A broader candidate is acceptable when no more specific compatible candidate is available.\nFor injectable solutions, suspensions, vials and powders, prioritize Injectable Solution or Injectable Suspension if concentration (e.g., MG/ML) is provided adn Injection if only total amount is provided (e.g. MG).\nYou must choose exactly one of the candidates.\n\nThe input state contains columns from the source drug data. Column dictionary:\n\n{dictionary}\n\nProvide your response in a single JSON object with the following structure. Do not include any text outside of the JSON.\n\n{\n  \"rationale\": \"brief justification\",\n  \"concept_id\": integer (the concept_id of the chosen candidate)\n}\n",
+    "responses_folder": "E:\\git\\Ariadne\\data\\decision_model_dose_form_responses",
+    "threshold": 0.9,
+    "llm_candidate_threshold": 0.05,
+    "timeout_seconds": 60,
+    "max_retries": 3,
+    "input_cost_per_million": 0.042,
+    "output_cost_per_million": 0.0
+  },
+  "env": {
+    "GENAI_PROVIDER": "gemini",
+    "LLM_MODEL": "gemini-3.8-flash",
+    "DECISION_MODEL": "jev-1.13.0"
+  },
+  "python": "3.12.2",
+  "timestamp": "2026-12-15T00:56:48"
+}
