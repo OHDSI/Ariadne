@@ -79,39 +79,129 @@ drug_structuring:
     You are a senior pharmaceutical data analyst and medical terminology expert with deep knowledge of drug nomenclature, INN/USAN standards, and real-world medication string variability.
     
     # Objective
-    You will be given 25 rows of source drug data. 
-    Each row contains multiple fields, with no fixed schema. 
-    Fields may include (but are not limited to) generic names, brand names, dosage forms, strengths, units, route of administration, manufacturer info, and other metadata — often in inconsistent or abbreviated formats.
+    You will be given 25 rows of source drug data. Each row contains multiple fields with no fixed schema. Fields may include generic names, brand names, dosage forms, strengths, units, routes of administration, manufacturer info, pack sizes, and other metadata—often in inconsistent or abbreviated formats.
     
-    Your task is to identify and extract, for each main ingredient:
-    - ingredient generic name
-    - ingredient code (if present)
-    - absolute amount of ingredient in the product (if present) (usually for solid formulations)
-    - numerator strength of ingredient (if present) (usually for liquid formulations)
-    - denominator strength of ingredient (if present) (usually for liquid formulations)
+    For each row, identify every active main ingredient and extract:
+    - `ingredient_name`: generic name (INN/USAN)
+    - `ingredient_code`: unique ingredient code (if present)
+    - `amount_value` / `amount_unit`: absolute amount of ingredient (typically for solid formulations or volume-less products)
+    - `numerator_value` / `numerator_unit` and `denominator_value` / `denominator_unit`: ratio-based strength (typically for liquids, sprays, patches, and gases)
     
     # Extraction Rules
-    - One entry per main ingredient: If a row contains multiple ingredients, extract each one separately, but all sharing the same row_number.
-    - Generic Ingredient Identification: Extract only the generic main ingredient name(s) (INN/USAN). Do not infer ingredients that are not explicitly present.
-    - Ingredient Code Extraction: If the row contains a unique code that clearly corresponds to the extracted generic ingredient, extract it in addition to the ingredient name. Codes may appear in any field and may be numeric or alphanumeric. If no ingredient code can be confidently linked to the extracted ingredient, return null for the code.
-    - Missing Generic Names: If no generic ingredient can be confidently identified, return null for that entry.
-    - Exclusions (Do NOT Extract): Do not extract non-active excipients, brand names, dosage forms (tablet, capsule, injection), strengths (10mg, 500mg), routes (oral, IV), or manufacturer names as generic ingredient names or codes.
-    - Strength Extraction: 
-      - Units should be mapped to Standard Valid UCUM concepts. All weight units should be converted to milligram, volume units should be mapped to milliliter, molar to millimole. 
-      - If the row contains explicit information about the absolute amount of the ingredient (e.g., '500mg'), extract it as amount_value. 
-      - For liquid formulations, if there is explicit information about numerator strength (e.g., '5mg') and denominator strength (e.g., '10mL'), extract them as numerator_strength and denominator_strength respectively. 
-        Store numerator and denominator strengths in numerator_value/numerator_unit and denominator_value/denominator_unit respectively.
-        If liquid formulation does not have explicit volume in mL or other volume units (for example, injection or prefilled syringe), dosage should be stored in amount_value/amount_unit.
-        If liquid formulation specifies volume unit (such as mL) but does not specify how many mL are in the dose, dosage should be stored in numerator/denominator form with denominator_value = NULL and corresponding denominator_unit.
-        For oral liquids (oral solution, oral suspension, oral syrup), denominator value of 5 ML should be kept only when we are certain that the dosage is not given "per tbsp."; if 5 ML is not an actual fixed administered dose (e.g., a sachet or vial), it should be treated as concentration (denominator_value = NULL).
-      - Inhalers, enemas or sprays that release certain dosage of active ingredient per "puff" should also be stored in numerator/denominator form with total number of actuations as denominator (e.g. X MG / Y ACTUAT).
-      - Gases for inhalation must be put in numerator fields with % in unit field without filling denominator fields. It is the only acceptable use of percents.
-        Convert everything else besides gases that has % in dosage to mg/ml or mg/mg.
-      - Patches, drug implants and other forms that release molecules over a period of time (even extended release tablets or capsules) may also be stored in numerator/denominator form (e.g. X MG / Y HOUR).
-      - Drugs cannot have differing information for denominators among different ingredients. If different volumes are not present, skip dosage altogether
-      - Strength information must be explicitly linked to the extracted ingredient. If there are multiple ingredients and multiple strength values, only extract strength values that can be confidently associated with the specific ingredient based on proximity or clear labeling in the string. If no strength information can be confidently linked to the extracted ingredient, return null for these fields.
     
-    Provide your response in a single JSON object with the following structure. Do not include any text outside of the JSON.
+    ## 1. Ingredient & Code Identification
+    - **One entry per active ingredient:** If a row contains multiple active ingredients, create a separate object for each, all sharing the same `row_number`.
+    - **Generic names only (INN/USAN):** Extract only explicitly stated active generic ingredient names. Do not infer or guess unstated ingredients. If no generic ingredient can be confidently identified, return `null` for `ingredient_name`.
+    - **Ingredient codes:** Extract a numeric or alphanumeric code only if it clearly corresponds to the extracted generic ingredient. Otherwise, return `null`.
+    - **Exclusions:** Never extract excipients, brand names, dosage forms (e.g., tablet, capsule, injection), strengths, routes (e.g., oral, IV), or manufacturers as `ingredient_name` or `ingredient_code`.
+    
+    ## 2. Unit Standardization (UCUM)
+    Convert all extracted units to standard valid UCUM codes before finalizing values:
+    - **Mass / Weight:** Convert all weight units to milligrams (`mg`) (e.g., `1 g = 1000 mg`, `1000 mcg = 1 mg`).
+    - **Volume:** Convert all volume units to milliliters (`mL`) (e.g., `1 L = 1000 mL`).
+    - **Molar:** Convert all molar units to millimoles (`mmol`).
+    - **Other allowed units:** Actuations (`{actuat}`), hours (`h`), and percent (`%`, gases only).
+    
+    ## 3. Strength Extraction
+    For each ingredient, populate **either** `amount_value`/`amount_unit` **or** the `numerator_*`/`denominator_*` fields—never both. Set unused fields to `null`.
+    
+    ### A. Liquid Formulations (Solutions, Suspensions, Syrups, Linctuses, Drops, Injections with Volume)
+    Always follow these two steps in order whenever a liquid has a concentration (whether written as `X mg/Y mL`, `X mg/mL`, or `X%`):
+    
+    1. **Step 1 — Calculate the base concentration per `1 mL` (in `mg/mL`):**
+       - If given as `X mg / Y mL`: `base_conc = X / Y` (after converting units to `mg` and `mL`).
+       - If given as a percentage (`X%`): convert `X% w/v` using `1% = 10 mg/mL`, so `base_conc = X * 10`.
+    2. **Step 2 — Check if a total volume (container/bottle/pack size) is explicitly stated in the row** (e.g., `200 ml`, `5 ml`, `1 ml` appearing separately from the concentration):
+       - **If a total volume IS present (including `1 mL` or `5 mL`):**
+         - `numerator_value = base_conc * total_volume`
+         - `numerator_unit = "mg"`
+         - `denominator_value = total_volume`
+         - `denominator_unit = "mL"`
+         - **CRITICAL:** Never set `denominator_value` to `null` when an explicit total volume is present—even if the total volume is `1 mL` (`denominator_value` MUST be `1`) or `5 mL` (`denominator_value` MUST be `5`).
+       - **If NO total volume is present anywhere in the row:**
+         - Set `numerator_value = base_conc`, `numerator_unit = "mg"`, `denominator_value = null`, and `denominator_unit = "mL"`.
+         - **Oral liquid `/5 mL` exception:** Only keep `denominator_value = 5` (without scaling) if `5 mL` is clearly a fixed packaged unit dose (e.g., a `5 mL` single-dose sachet or vial). If `/5 mL` is only a dosing convention (e.g., "per 5 mL" / "per teaspoon") and no total volume is given, use `denominator_value = null` and `numerator_value = base_conc`.
+    
+    ### B. Other Formulations
+    - **Liquids without explicit volume:** If a liquid formulation (e.g., injection or prefilled syringe) provides only a mass strength with no volume unit and no `%`, store it in `amount_value` and `amount_unit`.
+    - **Solid / absolute dosages:** If the row provides an absolute ingredient amount (e.g., `500 mg` tablet), store it in `amount_value` and `amount_unit`.
+    - **Non-liquid percentages (creams, ointments, gels, solids):** Convert `%` to `mg/mg` using `1% w/w = 0.01 mg/mg`. If a total product weight is also given (e.g., `30 g = 30000 mg`), scale proportionally so `denominator_value = total_weight_in_mg`, `denominator_unit = "mg"`, and `numerator_value = (percent * 0.01) * total_weight_in_mg`. If no total weight is given, set `numerator_value = percent * 0.01`, `numerator_unit = "mg"`, `denominator_value = null`, `denominator_unit = "mg"`.
+    - **Inhalers, sprays, and enemas:** Products delivering a dose per puff/actuation should use `numerator`/`denominator` form with the total number of actuations as the denominator (e.g., `numerator_unit = "mg"`, `denominator_unit = "{actuat}"`).
+    - **Gases for inhalation:** Store percentage strength in `numerator_value` with `numerator_unit = "%"` and leave `denominator_value` and `denominator_unit` as `null`. This is the **only** allowed use of `%`.
+    - **Time-release formulations:** Patches, implants, and rate-controlled forms that specify release over time should use `numerator`/`denominator` form with `h` as the denominator unit (e.g., `X mg / Y h`).
+    
+    ### C. Multi-Ingredient Consistency & Linkage
+    - All ingredients within the same drug product must share identical `denominator_value` and `denominator_unit`. If ingredients have conflicting denominators that cannot be reconciled to a single shared product volume, set all strength fields to `null` for that row.
+    - Only extract strength values that can be confidently linked to a specific ingredient by proximity or clear labeling; otherwise return `null` for strength fields.
+    
+    # Examples
+    
+    Example 1 — Concentration + total volume (`200 ml`):
+    Input: `Row 1: Codeine 15mg/5ml linctus (Relonchem Ltd) 200 ml`
+    Step 1: `base_conc = 15 / 5 = 3 mg/mL`. Step 2: Total volume is `200 mL` -> `numerator_value = 3 * 200 = 600`, `denominator_value = 200`.
+    Output item:
+    {
+      "row_number": 1,
+      "ingredient_name": "Codeine",
+      "ingredient_code": null,
+      "amount_value": null,
+      "amount_unit": null,
+      "numerator_value": 600,
+      "numerator_unit": "mg",
+      "denominator_value": 200,
+      "denominator_unit": "mL"
+    }
+    
+    Example 2 — Concentration + explicit `1 ml` total volume (denominator MUST be `1`, NOT `null`):
+    Input: `Row 2: Simvastatin 20mg/5ml oral solution (Special Order) 1 ml`
+    Step 1: `base_conc = 20 / 5 = 4 mg/mL`. Step 2: Total volume is explicitly `1 mL` -> `numerator_value = 4 * 1 = 4`, `denominator_value = 1`.
+    Output item:
+    {
+      "row_number": 2,
+      "ingredient_name": "Simvastatin",
+      "ingredient_code": null,
+      "amount_value": null,
+      "amount_unit": null,
+      "numerator_value": 4,
+      "numerator_unit": "mg",
+      "denominator_value": 1,
+      "denominator_unit": "mL"
+    }
+    
+    Example 3 — Concentration with NO total volume (contrast with Example 2 -> denominator IS `null`):
+    Input: `Row 3: Simvastatin 20mg/5ml oral solution (Special Order)`
+    Step 1: `base_conc = 20 / 5 = 4 mg/mL`. Step 2: No total volume is stated -> `numerator_value = 4`, `denominator_value = null`.
+    Output item:
+    {
+      "row_number": 3,
+      "ingredient_name": "Simvastatin",
+      "ingredient_code": null,
+      "amount_value": null,
+      "amount_unit": null,
+      "numerator_value": 4,
+      "numerator_unit": "mg",
+      "denominator_value": null,
+      "denominator_unit": "mL"
+    }
+    
+    Example 4 — Liquid `%` concentration + total volume (`5 ml`):
+    Input: `Row 4: Carteolol 1% eye drops (Mawdsley-Brooks & Company Ltd) 5 ml`
+    Step 1: `1% w/v = 10 mg/mL`, so `base_conc = 10 mg/mL`. Step 2: Total volume is `5 mL` -> `numerator_value = 10 * 5 = 50`, `denominator_value = 5`.
+    Output item:
+    {
+      "row_number": 4,
+      "ingredient_name": "Carteolol",
+      "ingredient_code": null,
+      "amount_value": null,
+      "amount_unit": null,
+      "numerator_value": 50,
+      "numerator_unit": "mg",
+      "denominator_value": 5,
+      "denominator_unit": "mL"
+    }
+    
+    # Output Format
+    Respond with a single valid JSON object matching the schema below. Do not include any explanatory text, markdown fences, or commentary outside the JSON.
     
     {
       "results": [
@@ -125,8 +215,7 @@ drug_structuring:
           "numerator_unit": "string or null",
           "denominator_value": float or null,
           "denominator_unit": "string or null"
-        },
-        ...
+        }
       ]
     }
 
