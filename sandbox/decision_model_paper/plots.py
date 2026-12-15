@@ -17,7 +17,15 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-from common import ARM_LABELS, ARMS, RESULTS_DIR, wilson_interval
+from common import ARM_LABELS, ARMS, RESULTS_DIR, calibration_table, expected_calibration_error, wilson_interval
+
+# Calibration bin edges: increasing, from 0 to 1. Bins are rebuilt from calibration_items.csv, so this can be
+# changed without rerunning the experiments. Putting the thresholds (0.05 and 0.9) on edges keeps them clean.
+CALIBRATION_BIN_EDGES = [0.0, 0.05, 0.1, 0.3, 0.5, 0.7, 0.9, 0.95, 1.0]
+
+# Which per-option file feeds each experiment's calibration plot. For dose forms, "calibration_option_items.csv"
+# sums the probabilities of bucket members (one point per option); "calibration_items.csv" has one point per dose form.
+CALIBRATION_ITEMS_FILES = {"exp2_dose_form": "calibration_option_items.csv"}
 
 COLORS = {"llm_only": "#4C72B0", "dm_only": "#DD8452", "hybrid": "#55A868"}
 TITLES = {"exp1_condition_mapping": "Condition exact matching", "exp2_dose_form": "Drug dose forms"}
@@ -44,7 +52,16 @@ def plot_accuracy(summary: dict, title: str, folder: Path) -> None:
     _save(fig, folder, "accuracy")
 
 
-def draw_calibration(ax, ax_hist, summary: dict, bins: pd.DataFrame, title: str, legend: bool = True) -> None:
+def load_calibration(results_dir: Path, summary: dict) -> tuple[pd.DataFrame, float]:
+    """Bins (per CALIBRATION_BIN_EDGES) and their ECE, rebuilt from the saved per-pair calibration items."""
+    items = pd.read_csv(results_dir / CALIBRATION_ITEMS_FILES.get(summary["experiment"], "calibration_items.csv"))
+    bins = calibration_table(items["probability"], items["correct"], edges=CALIBRATION_BIN_EDGES)
+    return bins, expected_calibration_error(bins)
+
+
+def draw_calibration(
+    ax, ax_hist, summary: dict, bins: pd.DataFrame, ece: float, title: str, legend: bool = True
+) -> None:
     """Reliability curve on `ax` and the bin counts on `ax_hist`, with the match and prune thresholds marked."""
     thresholds = summary["thresholds"]
     match_threshold = thresholds.get("match_threshold", thresholds.get("threshold"))
@@ -63,7 +80,7 @@ def draw_calibration(ax, ax_hist, summary: dict, bins: pd.DataFrame, title: str,
     pairs = "pairs" in unit
     ax.set_ylabel("Fraction correct" if pairs else "Accuracy of top choice")
     ax.set_ylim(0, 1.02)
-    ax.set_title(f"{title}: ECE {summary['calibration']['ece']:.3f}")
+    ax.set_title(f"{title}: ECE {ece:.3f}")
     if legend:
         ax.legend(loc="upper left", fontsize=8)
     centers = (bins["bin_low"] + bins["bin_high"]) / 2
@@ -77,11 +94,11 @@ def draw_calibration(ax, ax_hist, summary: dict, bins: pd.DataFrame, title: str,
     ax_hist.set_xlim(0, 1)
 
 
-def plot_calibration(summary: dict, bins: pd.DataFrame, title: str, folder: Path) -> None:
+def plot_calibration(summary: dict, bins: pd.DataFrame, ece: float, title: str, folder: Path) -> None:
     fig, (ax, ax_hist) = plt.subplots(
         2, 1, figsize=(4.5, 5), gridspec_kw={"height_ratios": [3, 1]}, sharex=True
     )
-    draw_calibration(ax, ax_hist, summary, bins, title)
+    draw_calibration(ax, ax_hist, summary, bins, ece, title)
     _save(fig, folder, "calibration")
 
 
@@ -93,9 +110,9 @@ def plot_calibration_combined(results_dirs: list[Path], folder: Path) -> None:
     )
     for column, results_dir in enumerate(results_dirs):
         summary = json.loads((results_dir / "summary.json").read_text(encoding="utf-8"))
-        bins = pd.read_csv(results_dir / "calibration_bins.csv")
+        bins, ece = load_calibration(results_dir, summary)
         title = TITLES.get(summary["experiment"], summary["experiment"])
-        draw_calibration(axes[0, column], axes[1, column], summary, bins, title, legend=column == 0)
+        draw_calibration(axes[0, column], axes[1, column], summary, bins, ece, title, legend=column == 0)
         if column > 0:
             axes[0, column].set_ylabel("")
             axes[1, column].set_ylabel("")
@@ -125,10 +142,10 @@ def plot_cost_time(summary: dict, title: str, folder: Path) -> None:
 def plot_results(results_dir: Path) -> None:
     summary = json.loads((results_dir / "summary.json").read_text(encoding="utf-8"))
     title = TITLES.get(summary["experiment"], summary["experiment"])
-    bins = pd.read_csv(results_dir / "calibration_bins.csv")
+    bins, ece = load_calibration(results_dir, summary)
     folder = results_dir / "figures"
     plot_accuracy(summary, title, folder)
-    plot_calibration(summary, bins, title, folder)
+    plot_calibration(summary, bins, ece, title, folder)
     plot_cost_time(summary, title, folder)
 
 

@@ -12,11 +12,13 @@
           "accuracy": 0.7903225806451613
         }
       },
-      "total_cost_usd": 2.7886430000000004,
+      "total_cost_usd": 2.788642999999976,
       "total_latency_s": 3574.810370899504,
       "mean_latency_s": 7.20727897358771,
       "median_latency_s": 5.362946400011424,
-      "n_items_without_timing": 0
+      "n_items_without_timing": 0,
+      "mean_llm_candidates": 24.933467741935484,
+      "median_llm_candidates": 25.0
     },
     "dm_only": {
       "n_items": 496,
@@ -30,7 +32,7 @@
           "accuracy": 0.7762096774193549
         }
       },
-      "total_cost_usd": 0.09794589000000001,
+      "total_cost_usd": 0.0979458899999758,
       "total_latency_s": 147.7465436006314,
       "mean_latency_s": 0.29787609596901493,
       "median_latency_s": 0.2766219000041019,
@@ -52,11 +54,13 @@
           "accuracy": 0.7275541795665634
         }
       },
-      "total_cost_usd": 1.0761698900000005,
+      "total_cost_usd": 1.0761698899999776,
       "total_latency_s": 2356.910758700222,
       "mean_latency_s": 4.751836207056899,
       "median_latency_s": 3.91724140002043,
-      "n_items_without_timing": 0
+      "n_items_without_timing": 0,
+      "mean_llm_candidates": 1.8606811145510835,
+      "median_llm_candidates": 2.0
     }
   },
   "paired_differences": [
@@ -108,7 +112,7 @@
     "llm_only_all_terms": 3576.3171371000353
   },
   "decision_model_tokens": [
-    2332045,
-    174799
+    0,
+    0
   ]
 }

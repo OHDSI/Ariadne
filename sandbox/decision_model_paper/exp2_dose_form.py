@@ -40,6 +40,8 @@ from common import (
     ensure_empty_cache,
     environment_snapshot,
     expected_calibration_error,
+    load_previous_results,
+    restore_timing,
     settings_snapshot,
     summarize,
     write_json,
@@ -91,7 +93,10 @@ def evaluate_arm(rows: List[Dict[str, Any]], keys: List[str], mapper: DoseFormMa
     return per_drug
 
 
-def arm_items(arm: str, keys: List[str], per_drug: pd.DataFrame, methods, latency, cost) -> pd.DataFrame:
+def arm_items(
+    arm: str, keys: List[str], per_drug: pd.DataFrame, methods, latency, cost, n_candidates: Dict[str, float] | None = None
+) -> pd.DataFrame:
+    n_candidates = n_candidates or {}
     return pd.DataFrame(
         {
             "item_id": keys,
@@ -100,6 +105,7 @@ def arm_items(arm: str, keys: List[str], per_drug: pd.DataFrame, methods, latenc
             "map_method": [methods[k] for k in keys],
             "latency_s": [latency[k] for k in keys],
             "cost_usd": [cost[k] for k in keys],
+            "n_llm_candidates": [n_candidates.get(k, np.nan) for k in keys],
             "n_predicted": per_drug["n_predicted"].to_numpy(),
             "n_hits": per_drug["n_hits"].to_numpy(),
             "n_gold": per_drug["n_gold"].to_numpy(),
@@ -116,6 +122,7 @@ def main() -> None:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s  %(message)s")
 
     results_dir: Path = args.results_dir.resolve()
+    previous_items, previous_wall_clock = load_previous_results(results_dir) if args.reuse_cache else (None, None)
     cache_dir = results_dir / "cache"
     for folder in ("decision_model_hybrid", "llm_only"):
         ensure_empty_cache(cache_dir / folder, args.reuse_cache)
@@ -232,13 +239,24 @@ def main() -> None:
     llm_per_drug = evaluate_arm(llm_rows, keys, llm_only)
     logging.info("Hybrid LLM phase %.1fs; LLM only %.1fs", hybrid_watch.elapsed, llm_watch.elapsed)
 
+    # Options shown to the LLM: all dose forms (llm_only) or those above llm_candidate_threshold (escalated hybrid).
+    llm_n_candidates = {k: len(catalog.concept_ids) for k, m in llm_methods.items() if m == METHOD_LLM}
+    hybrid_n_candidates = {
+        k: sum(p > settings.llm_candidate_threshold for p in probabilities[k].values())
+        for k, m in hybrid_methods.items()
+        if m == METHOD_LLM
+    }
+
     items = concat_items(
         [
-            arm_items(ARM_LLM, keys, llm_per_drug, llm_methods, llm_latency, llm_cost),
+            arm_items(ARM_LLM, keys, llm_per_drug, llm_methods, llm_latency, llm_cost, llm_n_candidates),
             arm_items(ARM_DM, keys, dm_per_drug, {k: dm_methods.get(k, "failed") for k in keys}, dm_latency, dm_cost),
-            arm_items(ARM_HYBRID, keys, hybrid_per_drug, hybrid_methods, hybrid_latency, hybrid_cost),
+            arm_items(
+                ARM_HYBRID, keys, hybrid_per_drug, hybrid_methods, hybrid_latency, hybrid_cost, hybrid_n_candidates
+            ),
         ]
     )
+    items = restore_timing(items, previous_items)
     items.to_csv(results_dir / "per_item.csv", index=False)
 
     # Calibration over (drug, dose form) pairs: each dose form's own probability against whether it is correct
@@ -246,6 +264,7 @@ def main() -> None:
     # version (bucket-summed probability, dm_only verdict) is kept for reference.
     gold_sets = _load_gold(GOLD_STANDARD_CSV)
     pair_rows = []
+    option_rows = []
     for key, probs in probabilities.items():
         gold_buckets = {catalog.bucket_of.get(g) for g in gold_sets[key]} - {None}
         for concept_id, probability in probs.items():
@@ -258,8 +277,23 @@ def main() -> None:
                     "correct": concept_id in gold_sets[key] or bucket in gold_buckets,
                 }
             )
+        # Option level: a bucket is one option with the summed probability of its members (as the 0.9 threshold
+        # uses); all members share the bucket, so they are correct together.
+        for members, probability in catalog.group_probabilities(probs).items():
+            bucket = catalog.bucket_of[members[0]]
+            option_rows.append(
+                {
+                    "item_id": key,
+                    "concept_ids": ";".join(str(c) for c in members),
+                    "probability": probability,
+                    "correct": any(c in gold_sets[key] for c in members) or bucket in gold_buckets,
+                }
+            )
     calibration_items = pd.DataFrame(pair_rows)
     calibration_items.to_csv(results_dir / "calibration_items.csv", index=False)
+    option_items = pd.DataFrame(option_rows)
+    option_items.to_csv(results_dir / "calibration_option_items.csv", index=False)
+    option_bins = calibration_table(option_items["probability"], option_items["correct"])
     bins = calibration_table(calibration_items["probability"], calibration_items["correct"])
     bins.to_csv(results_dir / "calibration_bins.csv", index=False)
     top_items = pd.DataFrame(
@@ -282,7 +316,12 @@ def main() -> None:
         "ece_top_choice": expected_calibration_error(top_bins),
         "n_top_choice": int(len(top_items)),
     }
-    summary["wall_clock_s"] = {
+    summary["calibration_option"] = {
+        "unit": "drug-option pairs (bucket probabilities summed)",
+        "ece": expected_calibration_error(option_bins),
+        "n": int(len(option_items)),
+    }
+    summary["wall_clock_s"] = previous_wall_clock or {
         "decision_model_all_drugs": dm_watch.elapsed,
         "hybrid_llm_escalated": hybrid_watch.elapsed,
         "llm_only_all_drugs": llm_watch.elapsed,

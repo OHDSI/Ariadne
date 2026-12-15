@@ -38,6 +38,8 @@ from common import (
     calibration_table,
     concat_items,
     ensure_empty_cache,
+    load_previous_results,
+    restore_timing,
     environment_snapshot,
     expected_calibration_error,
     settings_snapshot,
@@ -189,8 +191,10 @@ def arm_items(
     methods: Dict[str, str],
     latency: Dict[str, float],
     cost: Dict[str, float],
+    n_candidates: Dict[str, int] | None = None,
 ) -> pd.DataFrame:
     ids = list(population[ID])
+    n_candidates = n_candidates or {}
     return pd.DataFrame(
         {
             "item_id": ids,
@@ -199,6 +203,7 @@ def arm_items(
             "map_method": [methods[i] for i in ids],
             "latency_s": [latency[i] for i in ids],
             "cost_usd": [cost[i] for i in ids],
+            "n_llm_candidates": [n_candidates.get(i, np.nan) for i in ids],
         }
     )
 
@@ -213,6 +218,7 @@ def main() -> None:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s  %(message)s")
 
     results_dir: Path = args.results_dir.resolve()
+    previous_items, previous_wall_clock = load_previous_results(results_dir) if args.reuse_cache else (None, None)
     cache_dir = results_dir / "cache"
     for folder in ("decision_model", "llm_only", "hybrid"):
         ensure_empty_cache(cache_dir / folder, args.reuse_cache)
@@ -284,12 +290,17 @@ def main() -> None:
             for i in ids
         }
 
+    # Candidates shown to the LLM per term (no_match is not an option for the LLM).
+    llm_n_candidates = candidates.groupby(ID).size().to_dict()
+    hybrid_n_candidates = remaining.groupby(ID).size().to_dict()
+
     items = concat_items(
         [
             arm_items(
                 ARM_LLM, population, llm_correct, method("llm", "llm"),
                 per_term({i: r["latency_s"] for i, r in llm_results.items()}),
                 per_term({i: r["cost_usd"] for i, r in llm_results.items()}),
+                llm_n_candidates,
             ),
             arm_items(
                 ARM_DM, population, dm_correct, method("decision_model", "decision_model"),
@@ -300,9 +311,11 @@ def main() -> None:
                 ARM_HYBRID, population, hybrid_correct, method("llm", "decision_model", escalated),
                 per_term({i: dm_value(i, "latency_s") + escalated.get(i, {}).get("latency_s", 0.0) for i in with_candidates}),
                 per_term({i: dm_value(i, "cost_usd") + escalated.get(i, {}).get("cost_usd", 0.0) for i in with_candidates}),
+                hybrid_n_candidates,
             ),
         ]
     )
+    items = restore_timing(items, previous_items)
     items.to_csv(results_dir / "per_item.csv", index=False)
 
     # Calibration over (term, option) pairs: every candidate plus no_match, with the option's probability against
@@ -336,7 +349,7 @@ def main() -> None:
         "ece_top_choice": expected_calibration_error(top_bins),
         "n_top_choice": int(len(top_items)),
     }
-    summary["wall_clock_s"] = {
+    summary["wall_clock_s"] = previous_wall_clock or {
         "decision_model_all_terms": dm_watch.elapsed,
         "hybrid_llm_escalated": hybrid_watch.elapsed,
         "llm_only_all_terms": llm_watch.elapsed,

@@ -25,15 +25,18 @@ Two experiments compare three arms on accuracy, calibration, cost and speed:
 From the repo root, with the repo venv (needs the `.env` with LLM and decision model settings; `matplotlib` for plots):
 
 ```
-venv\Scripts\python.exe sandbox\decision_model_paper\exp1_condition_mapping.py
-venv\Scripts\python.exe sandbox\decision_model_paper\exp2_dose_form.py
+venv\Scripts\python.exe sandbox\decision_model_paper\exp1_condition_mapping.py --reuse-cache
+venv\Scripts\python.exe sandbox\decision_model_paper\exp2_dose_form.py --reuse-cache
 venv\Scripts\python.exe sandbox\decision_model_paper\plots.py
 ```
 
 `--limit N` runs a few items only (use with `--results-dir` for a smoke test). The runs are **not cached on purpose**:
 cost and latency are measured per item for non-cached calls, with a separate cache folder per arm under
 `results/<experiment>/cache/`. The scripts refuse a non-empty cache; delete it for a fresh timed run, or pass
-`--reuse-cache` (cached items then have no timing or cost). Latency of API calls is noisy; it is a single run.
+`--reuse-cache` to re-run from the cache (e.g. to add new output columns without new API calls). With
+`--reuse-cache`, latency and cost of cached items are taken from the existing `per_item.csv` (and wall-clock times
+from `summary.json`) in the same results folder, so keep that folder in place. Latency of API calls is noisy; it is a
+single run.
 
 The hybrid arm reuses the decision model answers of the `dm_only` arm: its time and cost are the decision model's plus
 the LLM's for escalated items. The experiment scripts use the library unchanged (experiment 2 calls
@@ -41,7 +44,8 @@ the LLM's for escalated items. The experiment scripts use the library unchanged 
 
 ## Results (`results/<experiment>/`)
 
-- `per_item.csv`: one row per item and arm (`correct`, `map_method`, `latency_s`, `cost_usd`; dose forms also
+- `per_item.csv`: one row per item and arm (`correct`, `map_method`, `latency_s`, `cost_usd`, `n_llm_candidates` =
+  options shown to the LLM, excluding `no_match`; dose forms also
   `n_predicted`, `n_hits`, `n_gold`). All summaries and plots derive from it.
 - `summary.json`: accuracy with bootstrap 95% CI (2000 resamples over items), paired accuracy differences, share
   resolved by the decision model (`by_map_method`), cost, time, thresholds, ECE, failures, and for experiment 1 the

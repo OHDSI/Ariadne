@@ -12,11 +12,13 @@
           "accuracy": 0.9298245614035088
         }
       },
-      "total_cost_usd": 2.0976399999999984,
+      "total_cost_usd": 2.097639999999982,
       "total_latency_s": 1282.8953576004715,
       "mean_latency_s": 3.7511560163756474,
       "median_latency_s": 2.9896917499718256,
       "n_items_without_timing": 0,
+      "mean_llm_candidates": 120.0,
+      "median_llm_candidates": 120.0,
       "precision": 0.7662650602409639,
       "recall": 0.9271137026239067
     },
@@ -36,7 +38,7 @@
           "accuracy": 0.930379746835443
         }
       },
-      "total_cost_usd": 0.08360759400000001,
+      "total_cost_usd": 0.0836075939999831,
       "total_latency_s": 102.2914940987248,
       "mean_latency_s": 0.2990979359611836,
       "median_latency_s": 0.28110449999803677,
@@ -64,11 +66,13 @@
           "accuracy": 0.37037037037037035
         }
       },
-      "total_cost_usd": 0.18939759399999997,
+      "total_cost_usd": 0.18939759399998302,
       "total_latency_s": 237.86519189871615,
       "mean_latency_s": 0.6955122570137899,
       "median_latency_s": 0.28495224998914637,
       "n_items_without_timing": 0,
+      "mean_llm_candidates": 2.4074074074074074,
+      "median_llm_candidates": 2.0,
       "precision": 0.7686746987951807,
       "recall": 0.9300291545189504
     }
@@ -112,6 +116,11 @@
     "n": 41040,
     "ece_top_choice": 0.0464912280701755,
     "n_top_choice": 342
+  },
+  "calibration_option": {
+    "unit": "drug-option pairs (bucket probabilities summed)",
+    "ece": 0.0009223057644110281,
+    "n": 35910
   },
   "wall_clock_s": {
     "decision_model_all_drugs": 102.89930520002963,

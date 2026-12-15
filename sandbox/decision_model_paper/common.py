@@ -13,7 +13,7 @@ import platform
 import time
 from datetime import datetime
 from pathlib import Path
-from typing import Any, Dict, Iterable
+from typing import Any, Dict, Iterable, Sequence
 
 import numpy as np
 import pandas as pd
@@ -28,8 +28,12 @@ ARMS = [ARM_LLM, ARM_DM, ARM_HYBRID]
 ARM_LABELS = {ARM_LLM: "LLM only", ARM_DM: "Decision model only", ARM_HYBRID: "Decision model + LLM"}
 
 # correct: evaluator verdict. latency_s / cost_usd: measured per item for non-cached calls (NaN if cached/unknown).
+# n_llm_candidates: options shown to the LLM (NaN if the item never reached it).
 # n_predicted / n_hits / n_gold are only filled by the dose form experiment (precision and recall).
-ITEM_COLUMNS = ["item_id", "arm", "correct", "map_method", "latency_s", "cost_usd", "n_predicted", "n_hits", "n_gold"]
+ITEM_COLUMNS = [
+    "item_id", "arm", "correct", "map_method", "latency_s", "cost_usd", "n_llm_candidates",
+    "n_predicted", "n_hits", "n_gold",
+]
 
 N_BOOTSTRAP = 2000
 SEED = 20260101
@@ -86,6 +90,9 @@ def summarize(items: pd.DataFrame) -> Dict[str, Any]:
             "median_latency_s": float(arm_items["latency_s"].median(skipna=True)),
             "n_items_without_timing": int(arm_items["latency_s"].isna().sum()),
         }
+        if arm_items["n_llm_candidates"].notna().any():
+            entry["mean_llm_candidates"] = float(arm_items["n_llm_candidates"].mean(skipna=True))
+            entry["median_llm_candidates"] = float(arm_items["n_llm_candidates"].median(skipna=True))
         if arm_items["n_predicted"].notna().any():
             entry["precision"] = float(arm_items["n_hits"].sum() / arm_items["n_predicted"].sum())
             entry["recall"] = float(arm_items["n_hits"].sum() / arm_items["n_gold"].sum())
@@ -111,11 +118,14 @@ def wilson_interval(successes: np.ndarray, n: np.ndarray, z: float = 1.96) -> tu
     return center - half, center + half
 
 
-def calibration_table(top_prob: np.ndarray, correct: np.ndarray, n_bins: int = 10) -> pd.DataFrame:
-    """Equal-width reliability bins over [0, 1] for the probability of the decision model's top choice."""
+def calibration_table(
+    top_prob: np.ndarray, correct: np.ndarray, n_bins: int = 10, edges: Sequence[float] | None = None
+) -> pd.DataFrame:
+    """Reliability bins over [0, 1]: equal-width (`n_bins`) or with explicit increasing `edges` from 0 to 1."""
     top_prob = np.asarray(top_prob, dtype=float)
     correct = np.asarray(correct, dtype=float)
-    edges = np.linspace(0.0, 1.0, n_bins + 1)
+    edges = np.linspace(0.0, 1.0, n_bins + 1) if edges is None else np.asarray(edges, dtype=float)
+    n_bins = len(edges) - 1
     bin_index = np.clip(np.digitize(top_prob, edges[1:-1]), 0, n_bins - 1)
     rows = []
     for b in range(n_bins):
@@ -184,6 +194,30 @@ def ensure_empty_cache(folder: Path, reuse: bool) -> None:
             f"Cache folder {folder} is not empty; delete it for a fresh timed run or pass --reuse-cache "
             "(items answered from cache then have no timing or cost)."
         )
+
+
+def load_previous_results(results_dir: Path) -> tuple[pd.DataFrame | None, Dict[str, Any] | None]:
+    """Per-item table and wall-clock times of an earlier run, to keep their timing and cost when re-using caches."""
+    items_path, summary_path = results_dir / "per_item.csv", results_dir / "summary.json"
+    items = pd.read_csv(items_path, dtype={"item_id": str}) if items_path.exists() else None
+    wall_clock = None
+    if summary_path.exists():
+        wall_clock = json.loads(summary_path.read_text(encoding="utf-8")).get("wall_clock_s")
+    return items, wall_clock
+
+
+def restore_timing(items: pd.DataFrame, previous: pd.DataFrame | None) -> pd.DataFrame:
+    """Fills missing latency and cost (answers served from cache) with the values measured in the earlier run."""
+    if previous is None:
+        return items
+    items = items.copy()
+    old = previous.assign(item_id=previous["item_id"].astype(str)).set_index(["item_id", "arm"])
+    key = pd.MultiIndex.from_arrays([items["item_id"].astype(str), items["arm"]])
+    for column in ("latency_s", "cost_usd"):
+        if column in old:
+            restored = old[column][~old.index.duplicated()].reindex(key).to_numpy()
+            items[column] = items[column].where(items[column].notna(), restored)
+    return items
 
 
 def concat_items(parts: Iterable[pd.DataFrame]) -> pd.DataFrame:
