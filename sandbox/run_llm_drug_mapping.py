@@ -21,6 +21,8 @@ INPUT_CSV = Path(r"E:\git\Ariadne\data\sample_data\drug_codes_2_sample.csv")
 INPUT_DICT_MD = Path(r"E:\git\Ariadne\data\sample_data\drug_codes_2_dictionary.md")
 DRUG_RESULTS_FOLDER = Path(r"E:\git\Ariadne\sandbox\drug_results")
 GOLD_STANDARD_CSV = Path(r"E:\git\Ariadne\data\gold_standards\drug_ingredient_strength.csv")
+BRAND_GOLD_STANDARD_CSV = Path(r"E:\git\Ariadne\data\gold_standards\drug_brand.csv")
+SUPPLIER_GOLD_STANDARD_CSV = Path(r"E:\git\Ariadne\data\gold_standards\drug_supplier.csv")
 DRUG_CODE_COLUMN = "APPID"
 FULL_DRUG_NAME_COLUMN = "NM_AMPP"
 
@@ -135,7 +137,7 @@ def main() -> None:
         mapped_drugs = drug_mapper.map_drug_concepts(drug_concept_stage)
         mapped_drugs.to_csv(mapped_drugs_path, index=False)
 
-    # Stage 5: Evaluate ingredient, strength and box size extraction against the gold standard
+    # Stage 5: Evaluate extracted drug attributes against their gold standards
     evaluate_drug_structuring_files(
         ingredient_path=ingredient_debug_path,
         drug_path=drug_path,
@@ -143,6 +145,8 @@ def main() -> None:
         gold_path=GOLD_STANDARD_CSV,
         classification_path=classify_path,
         output_folder=DRUG_RESULTS_FOLDER,
+        brand_gold_path=BRAND_GOLD_STANDARD_CSV,
+        supplier_gold_path=SUPPLIER_GOLD_STANDARD_CSV,
     )
 
 

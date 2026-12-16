@@ -23,6 +23,8 @@ class DrugStructureEvaluation:
     ingredient_details: pd.DataFrame
     drug_details: pd.DataFrame
     summary: dict[str, float]
+    brand_details: pd.DataFrame | None = None
+    supplier_details: pd.DataFrame | None = None
 
 
 def _to_number(series: pd.Series) -> pd.Series:
@@ -88,12 +90,77 @@ def _prepare_gold(gold_df: pd.DataFrame) -> pd.DataFrame:
     return df
 
 
+def _evaluate_drug_attribute(
+    drug_df: pd.DataFrame,
+    relationship_df: pd.DataFrame,
+    gold_df: pd.DataFrame,
+    attribute: str,
+    drug_class: str,
+    classification_df: pd.DataFrame | None,
+) -> tuple[pd.DataFrame, float]:
+    """Compare one extracted drug attribute with its gold-standard concept ID."""
+    relationship_rows = relationship_df[relationship_df["drug_class_id"] == drug_class]
+    concept_map = _concept_map(relationship_df, drug_class)
+    concept_name_map = dict(
+        zip(relationship_rows["concept_code"].astype(str), relationship_rows["mapped_concept_name"])
+    )
+    extracted = pd.DataFrame(
+        {
+            "drug_code": drug_df["drug_code"].astype(str),
+            f"{attribute}_extracted_name": drug_df[f"{attribute}_name"],
+        }
+    )
+    source_codes = (
+        drug_df[f"{attribute}_code"]
+        .where(
+            drug_df[f"{attribute}_code"].notna() & (drug_df[f"{attribute}_code"] != ""),
+            drug_df[f"{attribute}_name"],
+        )
+    )
+    extracted[f"{attribute}_concept_id"] = source_codes.map(
+        lambda code: concept_map.get(str(code), NO_MATCH_ID) if pd.notna(code) else np.nan
+    )
+    extracted[f"{attribute}_mapped_concept_name"] = source_codes.map(
+        lambda code: concept_name_map.get(str(code)) if pd.notna(code) else np.nan
+    )
+    extracted = extracted.drop_duplicates("drug_code")
+
+    gold = gold_df[
+        ["drug_code", "drug_name", f"{attribute}_concept_id", f"{attribute}_concept_name"]
+    ].copy()
+    gold["drug_code"] = gold["drug_code"].astype(str)
+    gold[f"{attribute}_concept_id"] = _to_number(gold[f"{attribute}_concept_id"])
+    gold = gold.rename(columns={f"{attribute}_concept_name": f"{attribute}_gold_concept_name"})
+    if classification_df is not None:
+        drug_codes = set(
+            classification_df.loc[classification_df["category"] == "drug", "drug_code"].astype(str)
+        )
+        gold = gold[gold["drug_code"].isin(drug_codes)]
+
+    details = gold.merge(extracted, on="drug_code", how="left", suffixes=("_gold", "_extracted"))
+    gold_ids = details[f"{attribute}_concept_id_gold"]
+    extracted_ids = details[f"{attribute}_concept_id_extracted"]
+    details[f"{attribute}_correct"] = gold_ids.eq(extracted_ids)
+    details[f"{attribute}_error"] = np.select(
+        [
+            details[f"{attribute}_correct"],
+            extracted_ids.isna() | extracted_ids.eq(NO_MATCH_ID),
+            gold_ids.isna(),
+        ],
+        ["none", "missing", "spurious"],
+        default="wrong",
+    )
+    return details, float(details[f"{attribute}_correct"].mean())
+
+
 def evaluate_drug_structuring(
     ingredient_df: pd.DataFrame,
     drug_df: pd.DataFrame,
     relationship_df: pd.DataFrame,
     gold_df: pd.DataFrame,
     classification_df: pd.DataFrame | None = None,
+    brand_gold_df: pd.DataFrame | None = None,
+    supplier_gold_df: pd.DataFrame | None = None,
 ) -> DrugStructureEvaluation:
     """Compares extracted ingredients/strengths/box sizes with the gold standard.
 
@@ -173,7 +240,17 @@ def evaluate_drug_structuring(
     drugs = drugs.reset_index()
 
     summary = _summarize(details, drugs)
-    return DrugStructureEvaluation(details, drugs, summary)
+    brand_details = None
+    supplier_details = None
+    if brand_gold_df is not None:
+        brand_details, summary["brand_accuracy"] = _evaluate_drug_attribute(
+            drug_df, relationship_df, brand_gold_df, "brand", "Brand Name", classification_df
+        )
+    if supplier_gold_df is not None:
+        supplier_details, summary["supplier_accuracy"] = _evaluate_drug_attribute(
+            drug_df, relationship_df, supplier_gold_df, "supplier", "Supplier", classification_df
+        )
+    return DrugStructureEvaluation(details, drugs, summary, brand_details, supplier_details)
 
 
 def _summarize(details: pd.DataFrame, drugs: pd.DataFrame) -> dict[str, float]:
@@ -214,6 +291,8 @@ def evaluate_drug_structuring_files(
     gold_path: Path,
     classification_path: Path | None = None,
     output_folder: Path | None = None,
+    brand_gold_path: Path | None = None,
+    supplier_gold_path: Path | None = None,
 ) -> DrugStructureEvaluation:
     evaluation = evaluate_drug_structuring(
         ingredient_df=pd.read_csv(ingredient_path, dtype=str),
@@ -221,10 +300,16 @@ def evaluate_drug_structuring_files(
         relationship_df=pd.read_csv(relationship_path, dtype=str),
         gold_df=pd.read_csv(gold_path, dtype=str),
         classification_df=pd.read_csv(classification_path, dtype=str) if classification_path else None,
+        brand_gold_df=pd.read_csv(brand_gold_path, dtype=str) if brand_gold_path else None,
+        supplier_gold_df=pd.read_csv(supplier_gold_path, dtype=str) if supplier_gold_path else None,
     )
     for name, value in evaluation.summary.items():
         logging.info("%s: %s", name, f"{value:.3f}" if isinstance(value, float) else value)
     if output_folder is not None:
         evaluation.ingredient_details.to_csv(output_folder / "evaluation_ingredients.csv", index=False)
         evaluation.drug_details.to_csv(output_folder / "evaluation_drugs.csv", index=False)
+        if evaluation.brand_details is not None:
+            evaluation.brand_details.to_csv(output_folder / "evaluation_brands.csv", index=False)
+        if evaluation.supplier_details is not None:
+            evaluation.supplier_details.to_csv(output_folder / "evaluation_suppliers.csv", index=False)
     return evaluation
