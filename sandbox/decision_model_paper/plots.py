@@ -149,6 +149,29 @@ def plot_results(results_dir: Path) -> None:
     plot_cost_time(summary, title, folder)
 
 
+def overview_table(results_dirs: list[Path]) -> pd.DataFrame:
+    """One row per experiment-arm combination, with the scalar metrics from each summary.json."""
+    rows = []
+    for results_dir in results_dirs:
+        summary = json.loads((results_dir / "summary.json").read_text(encoding="utf-8"))
+        n_items = None
+        for arm in [a for a in ARMS if a in summary["arms"]]:
+            metrics = summary["arms"][arm]
+            n_items = metrics["n_items"]
+            row = {
+                "experiment": summary["experiment"],
+                "arm": arm,
+                "arm_label": ARM_LABELS[arm],
+                **{k: v for k, v in metrics.items() if k != "by_map_method"},
+            }
+            row["cost_per_1000_items_usd"] = metrics["total_cost_usd"] * 1000 / n_items
+            for method, method_metrics in metrics.get("by_map_method", {}).items():
+                row[f"n_items_{method}"] = method_metrics["n_items"]
+                row[f"accuracy_{method}"] = method_metrics["accuracy"]
+            rows.append(row)
+    return pd.DataFrame(rows)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--results-dir", type=Path, nargs="*", default=None)
@@ -162,6 +185,10 @@ def main() -> None:
             print(f"Wrote figures to {folder / 'figures'}")
         else:
             print(f"Skipping {folder}: no summary.json")
+    if done:
+        RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+        overview_table(done).to_csv(RESULTS_DIR / "overview.csv", index=False)
+        print(f"Wrote overview table to {RESULTS_DIR / 'overview.csv'}")
     if len(done) > 1:
         plot_calibration_combined(done, RESULTS_DIR / "figures")
         print(f"Wrote combined calibration figure to {RESULTS_DIR / 'figures'}")
