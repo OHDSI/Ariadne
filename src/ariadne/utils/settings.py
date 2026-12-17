@@ -514,10 +514,18 @@ class SimpleHierarchySettings:
     max_workers: int = 4
     system_prompt: str = ""
     hyde: HydeSettings = field(default_factory=HydeSettings)
+    # Context shown to the reviewer with every candidate parent: direct parents, synonyms and children
+    max_synonyms: int = 5
+    max_children: int = 5
+    filter: ConceptFilterSettings = field(
+        default_factory=lambda: ConceptFilterSettings(vocabulary_ids=["SNOMED"], domain_ids=["Condition"])
+    )
 
     def __post_init__(self) -> None:
         if self.max_candidates < 1 or self.max_ancestor_levels < 0:
             raise ValueError("simple_hierarchy.max_candidates must be >= 1 and max_ancestor_levels >= 0.")
+        if self.max_synonyms < 0 or self.max_children < 0:
+            raise ValueError("simple_hierarchy.max_synonyms and max_children must be >= 0.")
         self.gold_standard_file = resolve_path(self.gold_standard_file)
         self.output_folder = resolve_path(self.output_folder)
 

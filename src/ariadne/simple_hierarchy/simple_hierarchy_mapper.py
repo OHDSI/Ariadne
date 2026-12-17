@@ -20,6 +20,7 @@ POOL_COLUMNS = [
     "origin",
     "hyde_query",
     "approved",
+    "relationship",
 ]
 
 
@@ -157,14 +158,37 @@ class SimpleHierarchyMapper:
         logging.info("Source %s: pool of %d concepts", source_id, len(pool))
         return pool, cost
 
+    def _candidate_context(self, pool: pd.DataFrame, excluded: set) -> Dict[int, str]:
+        """Direct parents, synonyms and the most prominent children (most descendants) per pooled concept."""
+        ids = [int(i) for i in pool["matched_concept_id"]]
+        parents = self.hierarchy.parents(ids, self.settings.filter)
+        synonyms = self.hierarchy.synonyms(ids)
+        children = self.hierarchy.children(ids, self.settings.filter)
+        context: Dict[int, str] = {}
+        for concept_id, name in zip(ids, pool["matched_concept_name"]):
+            lines = []
+            if parents.get(concept_id):
+                lines.append("Direct parents: " + "; ".join(parents[concept_id]))
+            own = [s for s in synonyms.get(concept_id, []) if s.lower() != str(name).lower()]
+            if own[: self.settings.max_synonyms]:
+                lines.append("Synonyms: " + "; ".join(own[: self.settings.max_synonyms]))
+            kids = [n for c, n, _ in children.get(concept_id, []) if c not in excluded]
+            if kids[: self.settings.max_children]:
+                lines.append("Prominent children: " + "; ".join(kids[: self.settings.max_children]))
+            context[concept_id] = "\n".join(lines)
+        return context
+
     def map_term(
         self, source_id: Any, source_term: str, exclude_concept_ids: Optional[Iterable[int]] = None
     ) -> Dict[str, Any]:
-        pool, hyde_cost = self._build_pool_with_cost(source_id, source_term, exclude_concept_ids)
-        approved, rationale, cost = self.reviewer.review(source_id, source_term, pool)
+        excluded = {int(i) for i in (exclude_concept_ids or [])}
+        pool, hyde_cost = self._build_pool_with_cost(source_id, source_term, excluded)
+        context = self._candidate_context(pool, excluded)
+        approved, rationale, cost, relationships = self.reviewer.review(source_id, source_term, pool, context)
         pairs = self.hierarchy.ancestor_descendant_pairs(approved)
         parents = lowest_level_concepts(approved, pairs)
         pool["approved"] = pool["matched_concept_id"].isin(approved)
+        pool["relationship"] = pool["matched_concept_id"].map(relationships).fillna("")
         return {
             "source_concept_id": source_id,
             "source_term": source_term,
@@ -172,6 +196,7 @@ class SimpleHierarchyMapper:
             "approved_concept_ids": approved,
             "parent_concept_ids": parents,
             "rationale": rationale,
+            "relationships": relationships,
             "cost": cost + hyde_cost,
         }
     def map_terms(
@@ -219,12 +244,20 @@ def results_to_frames(results: List[Dict[str, Any]]) -> tuple[pd.DataFrame, pd.D
                     "source_term": result["source_term"],
                     "parent_concept_id": parent_id,
                     "parent_concept_name": parent_names.get(parent_id, ""),
+                    "relationship": result["relationships"].get(parent_id, ""),
                     "rationale": result["rationale"],
                 }
             )
     parents = pd.DataFrame(
         parent_rows,
-        columns=["source_concept_id", "source_term", "parent_concept_id", "parent_concept_name", "rationale"],
+        columns=[
+            "source_concept_id",
+            "source_term",
+            "parent_concept_id",
+            "parent_concept_name",
+            "relationship",
+            "rationale",
+        ],
     )
     pool_df = pd.concat(pools, ignore_index=True) if pools else pd.DataFrame(columns=POOL_COLUMNS)
     return parents, pool_df

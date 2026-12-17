@@ -35,6 +35,17 @@ class FakeHierarchy:
     def direct_parents(self, concept_ids):
         return {i: [NAMES[a] for a, d in sorted(PAIRS) if d == i and (a, i) in DIRECT] for i in concept_ids}
 
+    def parents(self, concept_ids, concept_filter):
+        return self.direct_parents(concept_ids)
+
+    def synonyms(self, concept_ids):
+        return {i: [f"{NAMES[i]} syn", NAMES[i]] for i in concept_ids}
+
+    def children(self, parent_ids, concept_filter):
+        return {
+            i: [(d, NAMES[d], 0) for a, d in sorted(PAIRS) if a == i and (a, d) in DIRECT] for i in parent_ids
+        }
+
     def ancestor_descendant_pairs(self, concept_ids):
         ids = set(concept_ids)
         return {(a, d) for a, d in PAIRS if a in ids and d in ids}
@@ -62,7 +73,8 @@ def _fake_llm(monkeypatch, approved, calls=None):
         return {
             "parsed_json": {
                 "valid_ancestors": [
-                    {"term": NAMES[i], "row": rows[NAMES[i]], "subsumption_check": "r"} for i in approved
+                    {"term": NAMES[i], "row": rows[NAMES[i]], "relationship": "broader_ancestor", "subsumption_check": "r"}
+                    for i in approved
                 ]
             },
             "content": "",
@@ -152,7 +164,7 @@ def test_mismatch_is_retried_then_succeeds(tmp_path, monkeypatch):
     calls = []
     _bad_then_good(monkeypatch, 2, calls)
     pool = pd.DataFrame({"matched_concept_id": [1], "matched_concept_name": ["Root"]})
-    approved, _, cost = LlmParentReviewer("sys", str(tmp_path)).review(3, "Source", pool)
+    approved, _, cost, _ = LlmParentReviewer("sys", str(tmp_path)).review(3, "Source", pool)
     assert approved == [1] and len(calls) == 3 and cost == pytest.approx(0.03)
 
 
@@ -287,3 +299,27 @@ def test_parent_detail_flags():
     assert detail.loc[5, ["in_gold", "selected", "in_pool"]].tolist() == [False, True, True]
     assert detail.loc[4, "parent_concept_name"] == "" or detail.loc[4, "parent_concept_name"] is not None
     assert detail.loc[5, "pool_origin"] == "hyde"
+
+def test_relationship_and_context_are_forwarded(tmp_path, monkeypatch):
+    calls = []
+    _fake_llm(monkeypatch, [1, 2], calls)
+    mapper = SimpleHierarchyMapper(
+        FakeSearcher(SEARCH),
+        FakeHierarchy(),
+        LlmParentReviewer("sys", str(tmp_path / "llm")),
+        _settings(tmp_path),
+    )
+    result = mapper.map_term(3, "Source", {3})
+    prompt = calls[0]
+    assert "  Direct parents: Root" in prompt and "  Synonyms: Mid syn" in prompt
+    assert result["relationships"] == {1: "broader_ancestor", 2: "broader_ancestor"}
+    pool = result["pool"].set_index("matched_concept_id")
+    assert pool.loc[2, "relationship"] == "broader_ancestor" and pool.loc[5, "relationship"] == ""
+
+    parents, pool_df = results_to_frames([result])
+    assert set(parents["relationship"]) == {"broader_ancestor"}
+    gold = pd.DataFrame({"source_concept_id": [3], "source_term": ["Source"], "target_concept_id": [2]})
+    detail = evaluate_parent_detail(parents, pool_df, gold)
+    assert (detail["llm_relationship"][detail["selected"]] == "broader_ancestor").all()
+    per_term, _ = evaluate_simple_hierarchy(parents, gold, FakeHierarchy())
+    assert per_term.loc[0, "predicted_relationships"] == "broader_ancestor"

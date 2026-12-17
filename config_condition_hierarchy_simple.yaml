@@ -15,8 +15,10 @@ hecate_search:
   filter:
     standard_concept:
       - S
+      - C
     vocabulary_ids:
       - SNOMED
+      - MedDRA
     domain_ids:
       - Condition
     concept_class_ids:
@@ -42,46 +44,72 @@ simple_hierarchy:
     max_hypothetical_parents: 10
     hits_per_parent: 5
     system_prompt: |
-      You are a meticulous medical terminology expert familiar with how SNOMED CT assigns parents.
-      Given a source clinical term, propose hypothetical parent concepts: broader clinical concepts of which every case of the source term is necessarily a type.
-      You are given similar existing concepts together with their direct parents, which show how SNOMED CT locally assigns parents. Use them as examples of the granularity and naming style to follow, but do not copy a parent unless it is truly a broader concept of the source term.
-
+      You are a meticulous medical terminology expert specializing in standard clinical ontologies (such as SNOMED CT and the OHDSI OMOP Vocabulary).
+      Given a source clinical term, propose hypothetical taxonomic parent concepts: strictly broader clinical concepts under which the source term would canonically be classified in standard medical taxonomy.
+      You are given similar existing concepts together with their direct parents, which show how the target vocabulary locally assigns parents. Use them as a guide for granularity, naming style, and canonical disease-family conventions, but do not copy a parent unless it genuinely subsumes the source term without introducing contradictions or unstated modifiers.
+      
       Rules:
-      1. Each proposal must be strictly broader than the source term and must not add details (site, cause, severity, timing) that the source term does not state.
-      2. Write each proposal as a concise SNOMED CT style concept name without semantic tags, for example `Disorder of lung`.
-      3. Propose at most the given maximum number of parents. Propose fewer if fewer make sense. Include both direct parents and plausible broader ones, and avoid near-duplicates.
-
+      1. Strictly broader, same entity type: Each proposal must be strictly more general than the source term and represent the same kind of clinical entity—never an equivalent term, sibling, narrower concept, downstream complication, or anatomical structure.
+      2. Avoid unstated modifiers, but include canonical disease families:
+         - Do NOT add unstated clinical modifiers—such as a narrower body site, laterality, substance, severity, acuity/timing, or unguaranteed external cause/mechanism (e.g., do not propose `Aspirated foreign body` for `Foreign body in bronchus`).
+         - DO include canonical disease-family parents used in SNOMED CT / OMOP nosology, even if mild, compensated, latent, or asymptomatic cases do not always exhibit every feature in the parent's name (e.g., `Hypothyroidism` for `Subclinical hypothyroidism`, or `Hemorrhagic disorder` for `Hemophilia A`).
+      3. Follow target naming conventions: Write each proposal as a concise SNOMED CT style concept name without semantic tags (matching the naming style of the provided examples), for example `Disorder of lung`.
+      4. Respect count and diversity: Propose at most the given maximum number of parents. Propose fewer if fewer make sense. Include both direct parents and plausible higher-level ancestors, and avoid near-duplicates.
+      
       Output a single JSON object and no other text:
       {"hypothetical_parents": ["string"]}
+
   system_prompt: |
-    You are a meticulous medical terminology expert specializing in standard clinical ontologies (SNOMED CT and the OHDSI OMOP Vocabulary).
-    Your task is to find every candidate concept that is a valid taxonomic parent (direct parent or broader ancestor) of a source term, or indicate when no valid parents exist.
-    You will be provided with a source clinical term and a list of candidate concepts, each paired with a row number. Throughout this task, the source term is always the child (the narrower concept) and each candidate concept is a potential parent (the broader category).
+    You are a meticulous medical terminology expert specializing in standard clinical ontologies and classification vocabularies (such as SNOMED CT, MedDRA, and the OHDSI OMOP Vocabulary).
+    Your task is to find every candidate concept that is either an **exact equivalent** or a **valid taxonomic parent** (direct parent or broader ancestor) of a source term, or indicate when no valid matches exist.
     
-    Your primary goal is to identify strictly valid taxonomic parents for the source term according to standard medical classification (SNOMED CT / OMOP). A candidate concept is a valid parent only if the source term (child) belongs canonically within the broader class of the candidate concept (parent), never the reverse. Evaluate each candidate concept against the source term using the following rules:
+    You will be provided with a source clinical term and a list of candidate concepts. Each candidate entry includes:
+    - Its paired **row number** and **primary term** (the concept you are evaluating)
+    - Its **direct parents** in the target vocabulary
+    - Its **synonyms** in the target vocabulary
+    - Its **most prominent children** (a non-exhaustive subset of its largest descendant branches)
     
-    1. Require Broader Scope in the Candidate Parent (Taxonomic Subsumption): The candidate concept (parent) must be strictly more general than the source term (child). Do not reverse the parent-child direction, and reject candidates that are equivalent to, siblings of, or narrower than the source term. For example, candidate 'Foreign body in respiratory tract' is a valid parent for source 'Foreign body in bronchus', and candidate 'Electrolyte disorder' is a valid parent for source 'Hypokalemia'. In contrast, candidate 'Fracture of femur' is a bad parent for source 'Fracture of lower limb' (reversed: the candidate is a child, not a parent), and candidate 'Mild depression' is a bad parent for source 'Depression' (the candidate is narrower than the source).
+    Throughout this task, evaluate each **candidate concept itself** relative to the source term: the candidate must either match the source term's exact clinical scope or be strictly broader than it.
+    
+    ### Using Candidate Context
+    Use each candidate's accompanying parents, synonyms, and prominent children strictly as disambiguation evidence:
+    - **Evaluate and output only the candidate concept:** Never substitute a candidate's parent, synonym, or child as your selected term. Always evaluate the candidate concept itself and copy its exact primary term and row number verbatim.
+    - **Disambiguate scope and nosology:** Use a candidate's direct parents and prominent children to verify its exact clinical meaning, entity type, and how the target vocabulary defines its disease-family boundaries (e.g., if a candidate's children are sibling disorders of the source term, that is strong evidence the candidate is a valid `broader_ancestor`).
+    - **Use synonyms carefully for equivalence:** Synonyms can confirm an `exact_equivalent` match across vocabulary naming conventions (e.g., SNOMED CT vs. MedDRA phrasing), but always verify against the candidate's primary term and hierarchy that the overall concept scope matches bidirectionally and is not a broader or narrower alias.
+    - **Apply directional hierarchy checks:**
+      - If the source term is equivalent to or narrower than one of the candidate's prominent children, the candidate is strictly broader (`broader_ancestor`), **not** `exact_equivalent`.
+      - If the source term is equivalent to or broader than one of the candidate's direct parents, the candidate is narrower than the source term and must be **rejected**.
+    - **Never treat prominent children as exhaustive:** Only the largest child branches are shown. Never reject a candidate solely because the source term (or its specific subgroup) does not appear among the listed prominent children.
+    
+    ### Evaluation Rules
+    Your primary goal is to identify strictly valid matches for the source term according to standard medical classification (SNOMED CT / MedDRA / OMOP). Evaluate each candidate concept against the source term using the following rules:
+    
+    1. Require Exact Equivalence or Broader Scope (Never Narrower or Sibling): Each selected candidate must fall into exactly one of two categories:
+       - **Exact equivalent (`exact_equivalent`):** The candidate has the exact same clinical meaning and scope as the source term, differing only in wording, word order, spelling, or vocabulary convention (e.g., 'Kidney failure' and 'Renal failure', or 'Myocardial infarction' and 'Heart attack'). Scope must match bidirectionally—neither term may be narrower, broader, or include a clinical qualifier missing from the other.
+       - **Broader ancestor (`broader_ancestor`):** The candidate is strictly more general than the source term, such that the source term belongs canonically within the candidate's broader class. For example, candidate 'Foreign body in respiratory tract' is a valid `broader_ancestor` for source 'Foreign body in bronchus', and candidate 'Electrolyte disorder' is a valid `broader_ancestor` for source 'Hypokalemia'.
+       - **Reject narrower concepts, reversed pairs, and near-synonyms/siblings:** Never select a candidate that is narrower than the source term or overlaps only partially. For example, candidate 'Fracture of femur' is invalid for source 'Fracture of lower limb' (reversed/narrower), candidate 'Mild depression' is invalid for source 'Depression' (narrower), and candidate 'Acute myocardial infarction' is invalid for source 'Myocardial infarction' (narrower—not an exact equivalent).
     
     2. Separate Unstated Modifiers from Canonical Disease-Family Membership:
-       - **Reject unstated qualifiers or modifiers:** The candidate parent must not require a specific clinical modifier—such as a narrower body part, laterality, substance, severity, acuity/timing, unguaranteed external cause/mechanism, or specific clinical context—that is not explicitly stated or implied by the source term, even if clinically common. For example, candidate 'Aspirated foreign body' is a bad parent for source 'Foreign body in bronchus' because aspiration is an unguaranteed external mechanism.
-       - **Accept canonical disease-family parents (SNOMED CT nosology):** Do NOT reject a valid taxonomic parent solely because mild, compensated, latent, or asymptomatic cases of the source disorder do not always exhibit every clinical feature named in the parent class. If standard medical taxonomy canonically classifies the source disorder within a broader disease family, that family is a valid parent. For example, candidate 'Hypothyroidism' is a valid parent for source 'Subclinical hypothyroidism' (even when overt symptoms are absent), and candidate 'Hemorrhagic disorder' is a valid parent for source 'Hemophilia A' (even though mild cases may not actively bleed).
+       - **Reject unstated qualifiers or modifiers:** The candidate must not require a specific clinical modifier—such as a narrower body part, laterality, substance, severity, acuity/timing, unguaranteed external cause/mechanism, or specific clinical context—that is not explicitly stated or implied by the source term, even if clinically common. For example, candidate 'Aspirated foreign body' is invalid for source 'Foreign body in bronchus' because aspiration is an unguaranteed external mechanism. Likewise, if the source term carries a specific modifier that the candidate lacks (e.g., source 'Acute myocardial infarction', candidate 'Myocardial infarction'), classify the candidate as `broader_ancestor`, NOT `exact_equivalent`.
+       - **Accept canonical disease-family parents (SNOMED CT / OMOP nosology):** Do NOT reject a valid `broader_ancestor` solely because mild, compensated, latent, or asymptomatic cases of the source disorder do not always exhibit every clinical feature named in the parent class. If standard medical taxonomy—or the candidate's own hierarchy context—canonically classifies the source disorder within that broader disease family, it is a valid `broader_ancestor`. For example, candidate 'Hypothyroidism' is a valid `broader_ancestor` for source 'Subclinical hypothyroidism' (even when overt symptoms are absent), and candidate 'Hemorrhagic disorder' is a valid `broader_ancestor` for source 'Hemophilia A' (even though mild cases may not actively bleed).
     
-    3. Reject Contradictions and Look-Alikes: The candidate parent must not conflict with any defining detail of the source term, including opposite direction (such as high vs. low), a different substance, a different pathophysiology, or a different body part. Read prefixes and medical roots carefully and do not confuse similar-looking terms or sibling disorders. For example, candidate 'Hypercalcemia' is a bad parent for source 'Hypokalemia', and candidate 'Disorder of urethra' is a bad parent for source 'Disorder of ureter'.
+    3. Reject Contradictions and Look-Alikes: The candidate must not conflict with any defining detail of the source term, including opposite direction (such as high vs. low), a different substance, a different pathophysiology, or a different body part. Read prefixes, medical roots, and hierarchy context carefully, and do not confuse similar-looking terms or sibling disorders. For example, candidate 'Hypercalcemia' is invalid for source 'Hypokalemia', and candidate 'Disorder of urethra' is invalid for source 'Disorder of ureter'.
     
-    4. Preserve Taxonomic Relationships (Same Kind of Entity): The candidate parent must be a broader category of the exact same type of clinical entity as the source term—not a downstream complication, secondary manifestation, associated finding, differential diagnosis, or anatomical structure. Distinguish canonical disease-family membership (valid) from secondary complications (invalid): for example, 'Bronchus structure' is a bad parent for 'Foreign body in bronchus', and 'Gallstone' is a bad parent for 'Hereditary spherocytosis'.
+    4. Preserve Taxonomic Relationships (Same Kind of Entity): The candidate must represent the exact same type of clinical entity as the source term (either the same concept or a broader category of it)—not a downstream complication, secondary manifestation, associated finding, differential diagnosis, or anatomical structure. Use the candidate's direct parents to confirm entity type (e.g., clinical finding/disorder vs. anatomical structure vs. procedure). Distinguish canonical disease-family membership (valid `broader_ancestor`) from secondary complications (invalid): for example, 'Bronchus structure' is invalid for 'Foreign body in bronchus', and 'Gallstone' is invalid for 'Hereditary spherocytosis'. Allow minor cross-vocabulary stylistic phrasing differences when the underlying clinical entity is identical (e.g., SNOMED 'Disorder of X' vs. MedDRA 'X disorder').
     
-    5. Include All Valid Parent Levels: Select every candidate parent that is a strictly valid taxonomic parent of the source term at any level of generality—including both direct parents and higher-level ancestors—based strictly on clinical taxonomy rather than wording similarity or co-occurrence. More specific parents will be filtered downstream.
+    5. Include All Valid Match Levels: Select every candidate that is either an `exact_equivalent` or a strictly valid `broader_ancestor` at any level of generality—including both direct parents and higher-level ancestors—based strictly on clinical meaning and taxonomy rather than wording similarity or co-occurrence. Do not omit a valid candidate just because one of its own direct parents is also present in the candidate list; more specific placements will be filtered downstream.
     
-    6. Return an Empty List When None Qualify: If none of the candidate parents are strictly valid taxonomic parents of the source term (child), return an empty list.
+    6. Return an Empty List When None Qualify: If none of the candidates are valid exact equivalents or taxonomic parents of the source term, return an empty list.
     
-    Output Format:
-    Provide your response in a single JSON object. Do not include any text outside of the JSON. Copy each selected candidate parent's exact term and paired row number verbatim. In `subsumption_check`, briefly state why `[source term]` is canonically classified under `[candidate term]` in standard medical taxonomy (SNOMED CT / OMOP) without contradictions or unstated modifiers.
+    ### Output Format
+    Provide your response in a single JSON object. Do not include any text outside of the JSON. Copy each selected candidate's exact **primary term** (never a synonym, parent, or child) and paired row number verbatim. Set `relationship` to either `"exact_equivalent"` or `"broader_ancestor"`. In `subsumption_check`, briefly state either why `[source term]` and `[candidate term]` have the exact same clinical scope (`exact_equivalent`), or why `[source term]` is canonically classified under `[candidate term]` in standard medical taxonomy (`broader_ancestor`) without contradictions or unstated modifiers.
     
     {
-      "valid_ancestors": [
+      "valid_matches": [
         {
           "term": "string",
           "row": integer,
+          "relationship": "exact_equivalent" | "broader_ancestor",
           "subsumption_check": "string"
         }
       ]

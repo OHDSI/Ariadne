@@ -44,6 +44,13 @@ def evaluate_simple_hierarchy(
     if "parent_concept_name" in predictions.columns:
         names.update(zip(predictions["parent_concept_id"].astype(int), predictions["parent_concept_name"]))
 
+    relationships: Dict[Tuple[int, int], str] = {}
+    if "relationship" in predictions.columns:
+        relationships = {
+            (sid, int(pid)): str(rel)
+            for sid, pid, rel in zip(predictions["source_concept_id"], predictions["parent_concept_id"], predictions["relationship"])
+        }
+
     def join_names(ids: Iterable[int]) -> str:
         return "; ".join(names.get(i, "") for i in sorted(ids))
 
@@ -69,6 +76,7 @@ def evaluate_simple_hierarchy(
                 "gold_parent_names": join_names(gold),
                 "predicted_parents": ";".join(map(str, sorted(predicted))),
                 "predicted_parent_names": join_names(predicted),
+                "predicted_relationships": "; ".join(relationships.get((source_id, i), "") for i in sorted(predicted)),
                 "exact_precision": exact[0],
                 "exact_recall": exact[1],
                 "exact_f1": exact[2],
@@ -93,14 +101,15 @@ def evaluate_parent_detail(
     Args:
         predictions: Columns ``source_concept_id``, ``parent_concept_id`` (optional ``parent_concept_name``).
         pool: Columns ``source_concept_id``, ``matched_concept_id``, ``matched_concept_name``, plus optionally
-            ``origin``, ``hyde_query`` and ``approved``.
+            ``origin``, ``hyde_query``, ``approved`` and ``relationship``.
         gold_standard: Columns ``source_concept_id``, ``source_term``, ``target_concept_id`` (optional
             ``target_concept_name``).
 
     Returns:
         Columns ``source_concept_id``, ``source_term``, ``parent_concept_id``, ``parent_concept_name``,
         ``in_gold``, ``selected``, ``in_pool`` and, when available in the pool, ``pool_origin``,
-        ``pool_hyde_query`` and ``llm_approved`` (the LLM approved it, before keeping only the lowest-level parents).
+        ``pool_hyde_query``, ``llm_approved`` (the LLM approved it, before keeping only the lowest-level parents) and
+        ``llm_relationship`` (``exact_equivalent`` or ``broader_ancestor`` as reported by the LLM).
     """
     terms = gold_standard.drop_duplicates("source_concept_id").set_index("source_concept_id")["source_term"]
     names: Dict[int, str] = {}
@@ -130,10 +139,11 @@ def evaluate_parent_detail(
             "pool_origin": pool_row.get("origin", "") if pool_row else "",
             "pool_hyde_query": pool_row.get("hyde_query", "") if pool_row else "",
             "llm_approved": bool(pool_row.get("approved", False)) if pool_row else False,
+            "llm_relationship": pool_row.get("relationship", "") if pool_row else "",
         }
         rows.append(row)
     detail = pd.DataFrame(rows)
-    optional = {"pool_origin": "origin", "pool_hyde_query": "hyde_query", "llm_approved": "approved"}
+    optional = {"pool_origin": "origin", "pool_hyde_query": "hyde_query", "llm_approved": "approved", "llm_relationship": "relationship"}
     return detail.drop(columns=[c for c, source in optional.items() if source not in pool.columns])
 
 

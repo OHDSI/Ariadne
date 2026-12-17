@@ -2,7 +2,7 @@ import hashlib
 import json
 import logging
 from pathlib import Path
-from typing import Any, Dict, List, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 
 import pandas as pd
 
@@ -12,6 +12,7 @@ logger = logging.getLogger(__name__)
 
 MAX_ATTEMPTS = 3
 DEFAULT_BATCH_SIZE = 25
+RELATIONSHIPS = ["exact_equivalent", "broader_ancestor"]
 
 def build_schema(pool: pd.DataFrame) -> Dict[str, Any]:
     """JSON schema constraining each ancestor's term to a candidate name and its row to a valid row number."""
@@ -26,9 +27,10 @@ def build_schema(pool: pd.DataFrame) -> Dict[str, Any]:
                     "properties": {
                         "term": {"type": "string", "enum": names},
                         "row": {"type": "integer", "enum": list(range(1, len(pool) + 1))},
+                        "relationship": {"type": "string", "enum": RELATIONSHIPS},
                         "subsumption_check": {"type": "string"},
                     },
-                    "required": ["term", "row", "subsumption_check"],
+                    "required": ["term", "row", "relationship", "subsumption_check"],
                     "additionalProperties": False,
                 },
             },
@@ -38,19 +40,30 @@ def build_schema(pool: pd.DataFrame) -> Dict[str, Any]:
     }
 
 
-def build_prompt(source_term: str, pool: pd.DataFrame) -> str:
-    lines = [f"- `{i}`: `{row.matched_concept_name}`" for i, row in enumerate(pool.itertuples(), start=1)]
+def build_prompt(source_term: str, pool: pd.DataFrame, context: Optional[Dict[int, str]] = None) -> str:
+    """``context`` maps a concept ID to extra lines (parents, synonyms, children) shown under its candidate row."""
+    context = context or {}
+    lines = []
+    for i, row in enumerate(pool.itertuples(), start=1):
+        lines.append(f"- `{i}`: `{row.matched_concept_name}`")
+        extra = context.get(int(row.matched_concept_id))
+        if extra:
+            lines.extend(f"  {line}" for line in extra.splitlines())
     return f"Source Term: `{source_term}`\nCandidates Parents:\n" + "\n".join(lines)
 
 
-def validate_ancestors(parsed: Dict[str, Any], pool: pd.DataFrame) -> Tuple[List[int], str, List[str]]:
+def validate_ancestors(
+    parsed: Dict[str, Any], pool: pd.DataFrame
+) -> Tuple[List[int], str, List[str], Dict[int, str]]:
     """Checks that each ancestor's row number exists and its term matches the candidate name in that row.
 
-    Returns ``(approved concept IDs, rationale, errors)``; the rationale joins the subsumption checks.
+    Returns ``(approved concept IDs, rationale, errors, relationship per approved ID)``; the rationale joins the
+    subsumption checks. The relationship is passed through unvalidated and only reported.
     """
     ids = [int(i) for i in pool["matched_concept_id"]]
     names = [str(n) for n in pool["matched_concept_name"]]
     approved: List[int] = []
+    relationships: Dict[int, str] = {}
     checks: List[str] = []
     errors: List[str] = []
     for item in parsed.get("valid_ancestors", []):
@@ -70,8 +83,9 @@ def validate_ancestors(parsed: Dict[str, Any], pool: pd.DataFrame) -> Tuple[List
         if concept_id in approved:
             continue
         approved.append(concept_id)
+        relationships[concept_id] = str(item.get("relationship", ""))
         checks.append(f"{concept_id} {names[row - 1]}: {item.get('subsumption_check', '')}")
-    return approved, "\n".join(checks), errors
+    return approved, "\n".join(checks), errors, relationships
 
 
 class LlmParentReviewer:
@@ -85,28 +99,41 @@ class LlmParentReviewer:
         self.batch_size = batch_size
         self.cache_folder.mkdir(parents=True, exist_ok=True)
 
-    def review(self, source_id: Any, source_term: str, pool: pd.DataFrame) -> Tuple[List[int], str, float]:
-        """Returns ``(approved concept IDs, rationale, cost in USD)``; the cost is 0 for cached responses.
+    def review(
+        self, source_id: Any, source_term: str, pool: pd.DataFrame, context: Optional[Dict[int, str]] = None
+    ) -> Tuple[List[int], str, float, Dict[int, str]]:
+        """Returns ``(approved concept IDs, rationale, cost in USD, relationship per approved ID)``.
 
-        The pool is presented to the LLM in batches of at most ``batch_size`` candidates.
+        The cost is 0 for cached responses. The pool is presented to the LLM in batches of at most ``batch_size``
+        candidates; ``context`` maps concept IDs to extra lines (parents, synonyms, children) shown with them.
         """
         approved: List[int] = []
+        relationships: Dict[int, str] = {}
         rationales: List[str] = []
         total_cost = 0.0
         for batch_index, start in enumerate(range(0, len(pool), self.batch_size)):
             batch = pool.iloc[start : start + self.batch_size]
-            batch_approved, rationale, cost = self._review_batch(source_id, source_term, batch, batch_index)
+            batch_approved, rationale, cost, batch_relationships = self._review_batch(
+                source_id, source_term, batch, batch_index, context
+            )
             approved.extend(i for i in batch_approved if i not in approved)
+            for concept_id, relationship in batch_relationships.items():
+                relationships.setdefault(concept_id, relationship)
             if rationale:
                 rationales.append(rationale)
             total_cost += cost
-        return approved, "\n".join(rationales), total_cost
+        return approved, "\n".join(rationales), total_cost, relationships
 
     def _review_batch(
-        self, source_id: Any, source_term: str, pool: pd.DataFrame, batch_index: int
-    ) -> Tuple[List[int], str, float]:
+        self,
+        source_id: Any,
+        source_term: str,
+        pool: pd.DataFrame,
+        batch_index: int,
+        context: Optional[Dict[int, str]] = None,
+    ) -> Tuple[List[int], str, float, Dict[int, str]]:
         suffix = f"_b{batch_index}" if batch_index else ""
-        prompt = build_prompt(source_term, pool)
+        prompt = build_prompt(source_term, pool, context)
         prompt_hash = hashlib.sha256((self.system_prompt + "\n" + prompt).encode("utf-8")).hexdigest()
         input_file = self.cache_folder / f"input_{source_id}{suffix}.txt"
         response_file = self.cache_folder / f"response_{source_id}{suffix}.json"
@@ -114,9 +141,9 @@ class LlmParentReviewer:
         if response_file.exists():
             cached = json.loads(response_file.read_text(encoding="utf-8"))
             if cached.get("prompt_hash") == prompt_hash and "valid_ancestors" in cached:
-                approved, rationale, errors = validate_ancestors(cached, pool)
+                approved, rationale, errors, relationships = validate_ancestors(cached, pool)
                 if not errors:
-                    return approved, rationale, 0.0
+                    return approved, rationale, 0.0, relationships
 
         input_file.write_text(f"{self.system_prompt}\n\n{prompt}", encoding="utf-8")
         total_cost = 0.0
@@ -132,7 +159,7 @@ class LlmParentReviewer:
             parsed = response.get("parsed_json")
             if parsed is None:
                 parsed = json.loads(response.get("content") or "")
-            approved, rationale, errors = validate_ancestors(parsed, pool)
+            approved, rationale, errors, relationships = validate_ancestors(parsed, pool)
             if not errors:
                 break
             logger.warning(
@@ -155,4 +182,4 @@ class LlmParentReviewer:
             ),
             encoding="utf-8",
         )
-        return approved, rationale, total_cost
+        return approved, rationale, total_cost, relationships
