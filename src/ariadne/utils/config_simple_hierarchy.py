@@ -29,6 +29,8 @@ class ConfigSimpleHierarchy:
 
         self.hecate_search = build_dataclass(HecateSearchSettings, raw.get("hecate_search", {}))
         self.simple_hierarchy = build_dataclass(SimpleHierarchySettings, raw.get("simple_hierarchy", {}))
+        if self.simple_hierarchy.filter is None:
+            self.simple_hierarchy.filter = self.hecate_search.filter
 
     def to_dict(self) -> Dict[str, Any]:
         return {

@@ -14,7 +14,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 import re
-from typing import Optional
+from typing import List, Optional
 
 import requests
 
@@ -53,9 +53,13 @@ class HecateConceptSearcher(AbstractConceptSearcher):
         self.default_params = {}
         standard_concepts = self.settings.filter.standard_concept
         uses_standard_only_endpoint = len(standard_concepts) == 1 and standard_concepts[0] == "S"
+        # Hecate accepts only a single standard_concept value per request, so several values are queried separately
+        self._standard_concept_values: List[str] = []
         if not uses_standard_only_endpoint:
             self.default_url = _HECATE_SEARCH_URL
-            self.default_params["standard_concept"] = ",".join(standard_concepts)
+            self._standard_concept_values = list(standard_concepts)
+            if len(standard_concepts) == 1:
+                self.default_params["standard_concept"] = standard_concepts[0]
 
         if self.settings.filter.domain_ids:
             self.default_params["domain_id"] = ",".join(self.settings.filter.domain_ids)
@@ -92,21 +96,30 @@ class HecateConceptSearcher(AbstractConceptSearcher):
         cleaned_query = cleaned_query.strip()
 
         endpoint = self.default_url
-        params = dict(self.default_params)
-        params.update({"q": cleaned_query, "limit": self.settings.max_candidates})
+        param_sets = [dict(self.default_params)]
+        if len(self._standard_concept_values) > 1:
+            param_sets = [{**self.default_params, "standard_concept": value} for value in self._standard_concept_values]
         response = None
 
         try:
-            response = requests.get(endpoint, params=params, timeout=15)
-            response.raise_for_status()
-            terms = response.json()
             concepts = []
-            for term in terms:
-                # add score:
-                for concept in term.get("concepts", []):
-                    concept["score"] = term.get("score", None)
-                concepts.extend(term.get("concepts", []))
+            for extra_params in param_sets:
+                params = {**extra_params, "q": cleaned_query, "limit": self.settings.max_candidates}
+                response = requests.get(endpoint, params=params, timeout=15)
+                response.raise_for_status()
+                for term in response.json():
+                    # add score:
+                    for concept in term.get("concepts", []):
+                        concept["score"] = term.get("score", None)
+                    concepts.extend(term.get("concepts", []))
             results_df = pd.DataFrame(concepts)
+            if len(param_sets) > 1 and not results_df.empty:
+                results_df = (
+                    results_df.sort_values("score", ascending=False, kind="stable", na_position="last")
+                    .drop_duplicates("concept_id")
+                    .head(self.settings.max_candidates)
+                    .reset_index(drop=True)
+                )
             if results_df.empty:
                 return results_df
             if self.settings.filter.vocabulary_ids and "vocabulary_id" in results_df.columns:

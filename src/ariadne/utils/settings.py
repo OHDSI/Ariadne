@@ -517,9 +517,9 @@ class SimpleHierarchySettings:
     # Context shown to the reviewer with every candidate parent: direct parents, synonyms and children
     max_synonyms: int = 5
     max_children: int = 5
-    filter: ConceptFilterSettings = field(
-        default_factory=lambda: ConceptFilterSettings(vocabulary_ids=["SNOMED"], domain_ids=["Condition"])
-    )
+    # Restricts the ancestors, direct parents and children taken from the vocabulary. ConfigSimpleHierarchy defaults
+    # it to hecate_search.filter so that the search and the downstream steps use the same filters.
+    filter: Optional[ConceptFilterSettings] = None
 
     def __post_init__(self) -> None:
         if self.max_candidates < 1 or self.max_ancestor_levels < 0:

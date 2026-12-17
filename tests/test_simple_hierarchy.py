@@ -16,7 +16,7 @@ from ariadne.simple_hierarchy.llm_parent_reviewer import LlmParentReviewer
 from ariadne.simple_hierarchy.simple_hierarchy_mapper import SimpleHierarchyMapper, results_to_frames
 from ariadne.simple_hierarchy.vocabulary_hierarchy import lowest_level_concepts
 from ariadne.utils.config_simple_hierarchy import ConfigSimpleHierarchy
-from ariadne.utils.settings import HydeSettings, SimpleHierarchySettings
+from ariadne.utils.settings import ConceptFilterSettings, HydeSettings, SimpleHierarchySettings
 
 # 1 -> 2 -> 3 (source) ; 1 -> 4 ; 5 unrelated. Edges are (ancestor, descendant).
 PAIRS = {(1, 2), (1, 3), (2, 3), (1, 4)}
@@ -26,22 +26,25 @@ DIRECT = {(1, 2), (2, 3), (1, 4)}
 
 
 class FakeHierarchy:
+    def __init__(self):
+        self.filters = []
+
     def descendant_ids(self, concept_id):
         return {d for a, d in PAIRS if a == concept_id} | {concept_id}
 
-    def ancestors(self, concept_ids, max_levels):
+    def ancestors(self, concept_ids, max_levels, concept_filter=None):
+        self.filters.append(concept_filter)
         return {a: NAMES[a] for a, d in PAIRS if d in set(concept_ids)}
 
-    def direct_parents(self, concept_ids):
-        return {i: [NAMES[a] for a, d in sorted(PAIRS) if d == i and (a, i) in DIRECT] for i in concept_ids}
-
     def parents(self, concept_ids, concept_filter):
-        return self.direct_parents(concept_ids)
+        self.filters.append(concept_filter)
+        return {i: [NAMES[a] for a, d in sorted(PAIRS) if d == i and (a, i) in DIRECT] for i in concept_ids}
 
     def synonyms(self, concept_ids):
         return {i: [f"{NAMES[i]} syn", NAMES[i]] for i in concept_ids}
 
     def children(self, parent_ids, concept_filter):
+        self.filters.append(concept_filter)
         return {
             i: [(d, NAMES[d], 0) for a, d in sorted(PAIRS) if a == i and (a, d) in DIRECT] for i in parent_ids
         }
@@ -323,3 +326,21 @@ def test_relationship_and_context_are_forwarded(tmp_path, monkeypatch):
     assert (detail["llm_relationship"][detail["selected"]] == "broader_ancestor").all()
     per_term, _ = evaluate_simple_hierarchy(parents, gold, FakeHierarchy())
     assert per_term.loc[0, "predicted_relationships"] == "broader_ancestor"
+
+def test_downstream_steps_use_the_configured_filter(tmp_path, monkeypatch):
+    _fake_llm(monkeypatch, [1])
+    concept_filter = ConceptFilterSettings(standard_concept=["S", "C"], vocabulary_ids=["SNOMED", "MedDRA"])
+    hierarchy = FakeHierarchy()
+    mapper = SimpleHierarchyMapper(
+        FakeSearcher(SEARCH),
+        hierarchy,
+        LlmParentReviewer("sys", str(tmp_path / "llm")),
+        _settings(tmp_path, filter=concept_filter),
+    )
+    mapper.map_term(3, "Source", {3})
+    assert hierarchy.filters and all(f is concept_filter for f in hierarchy.filters)
+
+
+def test_repo_config_shares_the_hecate_filter():
+    config = ConfigSimpleHierarchy()
+    assert config.simple_hierarchy.filter is config.hecate_search.filter

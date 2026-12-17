@@ -10,7 +10,7 @@ from ariadne.simple_hierarchy.hyde_parent_proposer import HydeParentProposer
 from ariadne.simple_hierarchy.llm_parent_reviewer import LlmParentReviewer
 from ariadne.simple_hierarchy.vocabulary_hierarchy import lowest_level_concepts
 from ariadne.utils.concurrency import run_concurrently
-from ariadne.utils.settings import SimpleHierarchySettings
+from ariadne.utils.settings import ConceptFilterSettings, SimpleHierarchySettings
 
 POOL_COLUMNS = [
     "source_concept_id",
@@ -29,11 +29,12 @@ class SimpleHierarchyMapper:
 
     Args:
         searcher: Concept searcher with ``search_term(query) -> DataFrame`` (``concept_id``, ``concept_name``).
-        hierarchy: Provides ``descendant_ids``, ``ancestors`` and ``ancestor_descendant_pairs``.
+        hierarchy: Provides ``descendant_ids``, ``ancestors``, ``ancestor_descendant_pairs``, ``parents``,
+            ``synonyms`` and ``children``. Ancestors, parents and children are restricted to ``settings.filter``.
         reviewer: The LLM review step.
         settings: Workflow settings.
         proposer: HyDE parent proposer; required when ``settings.hyde.enabled``. The hierarchy must then also
-            provide ``direct_parents``.
+            provide ``parents``.
     """
 
     def __init__(
@@ -48,6 +49,7 @@ class SimpleHierarchyMapper:
         self.hierarchy = hierarchy
         self.reviewer = reviewer
         self.settings = settings
+        self.concept_filter = settings.filter or ConceptFilterSettings()
         if settings.hyde.enabled and proposer is None:
             raise ValueError("simple_hierarchy.hyde.enabled requires a HydeParentProposer")
         self.proposer = proposer
@@ -95,7 +97,7 @@ class SimpleHierarchyMapper:
         """Adds the hits of the hypothetical parents to ``rows``; returns the LLM cost."""
         hyde = self.settings.hyde
         example_ids = list(rows)
-        parents = self.hierarchy.direct_parents(example_ids)
+        parents = self.hierarchy.parents(example_ids, self.concept_filter)
         examples = [(rows[i]["matched_concept_name"], parents.get(i, [])) for i in example_ids]
         proposals, cost = self.proposer.propose(source_id, source_term, examples)
         for proposal in proposals:
@@ -136,7 +138,7 @@ class SimpleHierarchyMapper:
                 "hyde_query": "",
             }
         cost = self._hyde_hits(source_id, source_term, rows, excluded) if hyde_enabled else 0.0
-        ancestors = self.hierarchy.ancestors(list(rows), self.settings.max_ancestor_levels)
+        ancestors = self.hierarchy.ancestors(list(rows), self.settings.max_ancestor_levels, self.concept_filter)
         for concept_id, name in sorted(ancestors.items(), key=lambda item: (item[1], item[0])):
             if concept_id in excluded:
                 continue
@@ -161,9 +163,9 @@ class SimpleHierarchyMapper:
     def _candidate_context(self, pool: pd.DataFrame, excluded: set) -> Dict[int, str]:
         """Direct parents, synonyms and the most prominent children (most descendants) per pooled concept."""
         ids = [int(i) for i in pool["matched_concept_id"]]
-        parents = self.hierarchy.parents(ids, self.settings.filter)
+        parents = self.hierarchy.parents(ids, self.concept_filter)
         synonyms = self.hierarchy.synonyms(ids)
-        children = self.hierarchy.children(ids, self.settings.filter)
+        children = self.hierarchy.children(ids, self.concept_filter)
         context: Dict[int, str] = {}
         for concept_id, name in zip(ids, pool["matched_concept_name"]):
             lines = []

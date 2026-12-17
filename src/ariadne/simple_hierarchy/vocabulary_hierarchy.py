@@ -1,4 +1,4 @@
-from typing import Any, Dict, Iterable, List, Set, Tuple
+from typing import Any, Dict, Iterable, List, Optional, Set, Tuple
 
 from sqlalchemy import bindparam, create_engine, text
 
@@ -32,18 +32,24 @@ class VocabularyHierarchy:
         )
         return {int(r[0]) for r in rows} | {int(concept_id)}
 
-    def ancestors(self, concept_ids: Iterable[int], max_levels: int) -> Dict[int, str]:
-        """Standard, valid ancestors (1..max_levels up) of any of the concepts, as ``{ancestor_id: name}``."""
+    def ancestors(
+        self, concept_ids: Iterable[int], max_levels: int, concept_filter: Optional[ConceptFilterSettings] = None
+    ) -> Dict[int, str]:
+        """Ancestors (1..max_levels up) of any of the concepts passing the filter, as ``{ancestor_id: name}``.
+
+        Without a filter only standard, valid concepts are returned.
+        """
         ids = sorted({int(i) for i in concept_ids})
         if not ids or max_levels < 1:
             return {}
+        params: Dict[str, Any] = {"ids": ids, "max_levels": int(max_levels)}
+        filter_sql = self._filter_clauses(concept_filter or ConceptFilterSettings(), params)
         rows = self._query(
             "SELECT DISTINCT c.concept_id, c.concept_name "
             "FROM {schema}.concept_ancestor ca JOIN {schema}.concept c ON c.concept_id = ca.ancestor_concept_id "
-            "WHERE ca.descendant_concept_id IN :ids AND ca.min_levels_of_separation BETWEEN 1 AND :max_levels "
-            "AND c.standard_concept = 'S' AND c.invalid_reason IS NULL",
-            ids=ids,
-            max_levels=int(max_levels),
+            "WHERE ca.descendant_concept_id IN :ids AND ca.min_levels_of_separation BETWEEN 1 AND :max_levels"
+            + filter_sql,
+            **params,
         )
         return {int(r[0]): r[1] for r in rows}
 
@@ -126,25 +132,6 @@ class VocabularyHierarchy:
             )
             for child_id, parent_name in rows:
                 result[int(child_id)].append(parent_name)
-        for names in result.values():
-            names.sort()
-        return result
-
-    def direct_parents(self, concept_ids: Iterable[int]) -> Dict[int, List[str]]:
-        """Names of the standard, valid direct parents as ``{concept_id: [name, ...]}`` sorted by name."""
-        ids = sorted({int(i) for i in concept_ids})
-        result: Dict[int, List[str]] = {i: [] for i in ids}
-        if not ids:
-            return result
-        rows = self._query(
-            "SELECT ca.descendant_concept_id, c.concept_name "
-            "FROM {schema}.concept_ancestor ca JOIN {schema}.concept c ON c.concept_id = ca.ancestor_concept_id "
-            "WHERE ca.descendant_concept_id IN :ids AND ca.min_levels_of_separation = 1 "
-            "AND c.standard_concept = 'S' AND c.invalid_reason IS NULL",
-            ids=ids,
-        )
-        for child_id, parent_name in rows:
-            result[int(child_id)].append(parent_name)
         for names in result.values():
             names.sort()
         return result

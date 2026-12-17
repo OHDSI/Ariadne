@@ -24,6 +24,11 @@ hecate_search:
     concept_class_ids:
       - Clinical Finding
       - Disorder
+      - PT
+      - LLT
+      - HLT
+      - HLGT
+      - SOC
 
 simple_hierarchy:
   gold_standard_file: data/gold_standards/hierarchy_snomed_gs.csv
