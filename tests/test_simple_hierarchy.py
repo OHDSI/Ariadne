@@ -4,18 +4,25 @@ import re
 
 import pandas as pd
 
-from ariadne.evaluation.simple_hierarchy_evaluator import evaluate_simple_hierarchy
+from ariadne.evaluation.simple_hierarchy_evaluator import (
+    evaluate_parent_detail,
+    evaluate_pool_recall,
+    evaluate_simple_hierarchy,
+)
+from ariadne.simple_hierarchy import hyde_parent_proposer as hyde_module
+from ariadne.simple_hierarchy.hyde_parent_proposer import HydeParentProposer, clean_proposals
 from ariadne.simple_hierarchy import llm_parent_reviewer as reviewer_module
 from ariadne.simple_hierarchy.llm_parent_reviewer import LlmParentReviewer
 from ariadne.simple_hierarchy.simple_hierarchy_mapper import SimpleHierarchyMapper, results_to_frames
 from ariadne.simple_hierarchy.vocabulary_hierarchy import lowest_level_concepts
 from ariadne.utils.config_simple_hierarchy import ConfigSimpleHierarchy
-from ariadne.utils.settings import SimpleHierarchySettings
+from ariadne.utils.settings import HydeSettings, SimpleHierarchySettings
 
 # 1 -> 2 -> 3 (source) ; 1 -> 4 ; 5 unrelated. Edges are (ancestor, descendant).
 PAIRS = {(1, 2), (1, 3), (2, 3), (1, 4)}
 NAMES = {1: "Root", 2: "Mid", 3: "Source", 4: "Side", 5: "Other"}
 SEARCH = [3, 2, 4, 5]
+DIRECT = {(1, 2), (2, 3), (1, 4)}
 
 
 class FakeHierarchy:
@@ -24,6 +31,9 @@ class FakeHierarchy:
 
     def ancestors(self, concept_ids, max_levels):
         return {a: NAMES[a] for a, d in PAIRS if d in set(concept_ids)}
+
+    def direct_parents(self, concept_ids):
+        return {i: [NAMES[a] for a, d in sorted(PAIRS) if d == i and (a, i) in DIRECT] for i in concept_ids}
 
     def ancestor_descendant_pairs(self, concept_ids):
         ids = set(concept_ids)
@@ -172,3 +182,108 @@ def test_repo_config_loads():
     config = ConfigSimpleHierarchy()
     assert config.simple_hierarchy.max_candidates == 25
     assert config.hecate_search.max_candidates >= config.simple_hierarchy.max_candidates
+
+
+class QuerySearcher:
+    def __init__(self, by_query):
+        self.by_query = by_query
+        self.queries = []
+
+    def search_term(self, query):
+        self.queries.append(query)
+        ids = self.by_query.get(query, [])
+        return pd.DataFrame({"concept_id": ids, "concept_name": [NAMES[i] for i in ids]})
+
+
+def _hyde_settings(tmp_path, **kwargs):
+    hyde = HydeSettings(enabled=True, initial_candidates=2, max_hypothetical_parents=3, hits_per_parent=2, **kwargs)
+    return _settings(tmp_path, hyde=hyde)
+
+
+def _fake_hyde_llm(monkeypatch, proposals, calls=None):
+    def fake(prompt, **kwargs):
+        if calls is not None:
+            calls.append(prompt)
+        return {"parsed_json": {"hypothetical_parents": proposals}, "content": "", "usage": {"total_cost_usd": 0.02}}
+
+    monkeypatch.setattr(hyde_module.gen_ai_api, "get_llm_response", fake)
+
+
+def test_clean_proposals_dedupes_and_caps():
+    parsed = {"hypothetical_parents": [" A ", "a", "", "B", "C", "D"]}
+    assert clean_proposals(parsed, 3) == ["A", "B", "C"]
+
+
+def test_hyde_pool_merges_origins_and_excludes(tmp_path, monkeypatch):
+    prompts = []
+    _fake_hyde_llm(monkeypatch, ["Side parent", "Other parent"], prompts)
+    searcher = QuerySearcher({"Source": [3, 2, 4, 5], "Side parent": [4, 5, 3], "Other parent": [5]})
+    settings = _hyde_settings(tmp_path)
+    proposer = HydeParentProposer("sys", str(tmp_path / "llm"), 3)
+    mapper = SimpleHierarchyMapper(searcher, FakeHierarchy(), None, settings, proposer)
+
+    pool, cost = mapper._build_pool_with_cost(3, "Source", {3})
+    rows = pool.set_index("matched_concept_id")
+    assert cost == 0.02
+    assert rows.loc[2, "origin"] == "candidate" and rows.loc[2, "match_rank"] == 1
+    assert rows.loc[4, "origin"] == "both" and rows.loc[4, "hyde_query"] == "Side parent"
+    assert rows.loc[5, "origin"] == "hyde" and rows.loc[5, "hyde_query"] == "Side parent; Other parent"
+    assert rows.loc[1, "origin"] == "ancestor"
+    assert 3 not in rows.index and pool["matched_concept_id"].is_unique
+    assert "`Mid` -> parents: `Root`" in prompts[0]
+
+    mapper._build_pool_with_cost(3, "Source", {3})
+    assert len(prompts) == 1
+    assert searcher.queries.count("Side parent") == 1
+
+
+def test_hyde_requires_proposer(tmp_path):
+    with pytest.raises(ValueError):
+        SimpleHierarchyMapper(FakeSearcher(SEARCH), FakeHierarchy(), None, _hyde_settings(tmp_path))
+
+
+def test_hyde_end_to_end_adds_cost(tmp_path, monkeypatch):
+    def fake(prompt, **kwargs):
+        if "hypothetical_parents" in kwargs["json_schema"]["properties"]:
+            parsed = {"hypothetical_parents": ["Side parent"]}
+        else:
+            parsed = {"valid_ancestors": [{"term": "Side", "row": 2, "subsumption_check": "r"}]}
+        return {"parsed_json": parsed, "content": "", "usage": {"total_cost_usd": 0.01}}
+
+    monkeypatch.setattr(hyde_module.gen_ai_api, "get_llm_response", fake)
+    searcher = QuerySearcher({"Source": [2], "Side parent": [4]})
+    proposer = HydeParentProposer("sys", str(tmp_path / "llm"), 3)
+    mapper = SimpleHierarchyMapper(
+        searcher, FakeHierarchy(), LlmParentReviewer("sys", str(tmp_path / "llm")), _hyde_settings(tmp_path), proposer
+    )
+    result = mapper.map_term(3, "Source", {3})
+    assert result["parent_concept_ids"] == [4]
+    assert result["cost"] == pytest.approx(0.02)
+    assert "hyde_query" in result["pool"].columns
+
+def test_pool_recall():
+    gold = pd.DataFrame({"source_concept_id": [3, 3, 6], "target_concept_id": [2, 4, 5]})
+    pool = pd.DataFrame({"source_concept_id": [3, 3], "matched_concept_id": [2, 1]})
+    per_term, summary = evaluate_pool_recall(pool, gold)
+    assert per_term.set_index("source_concept_id")["pool_recall"].to_dict() == {3: 0.5, 6: 0.0}
+    assert summary["macro_pool_recall"] == 0.25
+
+def test_parent_detail_flags():
+    gold = pd.DataFrame({"source_concept_id": [3, 3], "source_term": ["Source"] * 2, "target_concept_id": [2, 4]})
+    predictions = pd.DataFrame({"source_concept_id": [3, 3], "parent_concept_id": [2, 5], "parent_concept_name": ["Mid", "Other"]})
+    pool = pd.DataFrame(
+        {
+            "source_concept_id": [3, 3, 3],
+            "matched_concept_id": [2, 5, 1],
+            "matched_concept_name": ["Mid", "Other", "Root"],
+            "origin": ["candidate", "hyde", "ancestor"],
+            "approved": [True, True, True],
+        }
+    )
+    detail = evaluate_parent_detail(predictions, pool, gold).set_index("parent_concept_id")
+    assert list(detail.index) == [2, 4, 5]
+    assert detail.loc[2, ["in_gold", "selected", "in_pool"]].tolist() == [True, True, True]
+    assert detail.loc[4, ["in_gold", "selected", "in_pool"]].tolist() == [True, False, False]
+    assert detail.loc[5, ["in_gold", "selected", "in_pool"]].tolist() == [False, True, True]
+    assert detail.loc[4, "parent_concept_name"] == "" or detail.loc[4, "parent_concept_name"] is not None
+    assert detail.loc[5, "pool_origin"] == "hyde"

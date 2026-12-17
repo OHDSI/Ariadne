@@ -1,16 +1,26 @@
+import hashlib
 import json
 import logging
 from pathlib import Path
-from typing import Any, Dict, Iterable, List, Optional
+from typing import Any, Dict, Iterable, List, Optional, Tuple
 
 import pandas as pd
 
+from ariadne.simple_hierarchy.hyde_parent_proposer import HydeParentProposer
 from ariadne.simple_hierarchy.llm_parent_reviewer import LlmParentReviewer
 from ariadne.simple_hierarchy.vocabulary_hierarchy import lowest_level_concepts
 from ariadne.utils.concurrency import run_concurrently
 from ariadne.utils.settings import SimpleHierarchySettings
 
-POOL_COLUMNS = ["source_concept_id", "matched_concept_id", "matched_concept_name", "match_rank", "origin", "approved"]
+POOL_COLUMNS = [
+    "source_concept_id",
+    "matched_concept_id",
+    "matched_concept_name",
+    "match_rank",
+    "origin",
+    "hyde_query",
+    "approved",
+]
 
 
 class SimpleHierarchyMapper:
@@ -21,23 +31,35 @@ class SimpleHierarchyMapper:
         hierarchy: Provides ``descendant_ids``, ``ancestors`` and ``ancestor_descendant_pairs``.
         reviewer: The LLM review step.
         settings: Workflow settings.
+        proposer: HyDE parent proposer; required when ``settings.hyde.enabled``. The hierarchy must then also
+            provide ``direct_parents``.
     """
 
-    def __init__(self, searcher, hierarchy, reviewer: LlmParentReviewer, settings: SimpleHierarchySettings):
+    def __init__(
+        self,
+        searcher,
+        hierarchy,
+        reviewer: LlmParentReviewer,
+        settings: SimpleHierarchySettings,
+        proposer: Optional[HydeParentProposer] = None,
+    ):
         self.searcher = searcher
         self.hierarchy = hierarchy
         self.reviewer = reviewer
         self.settings = settings
+        if settings.hyde.enabled and proposer is None:
+            raise ValueError("simple_hierarchy.hyde.enabled requires a HydeParentProposer")
+        self.proposer = proposer
         self.search_cache_folder = Path(settings.output_folder) / "search_cache"
         self.search_cache_folder.mkdir(parents=True, exist_ok=True)
 
-    def _search(self, source_id: Any, source_term: str) -> List[Dict[str, Any]]:
-        cache_file = self.search_cache_folder / f"search_{source_id}.json"
+    def _search(self, source_id: Any, query: str, cache_key: Optional[str] = None) -> List[Dict[str, Any]]:
+        cache_file = self.search_cache_folder / f"search_{source_id}{'_' + cache_key if cache_key else ''}.json"
         if cache_file.exists():
             return json.loads(cache_file.read_text(encoding="utf-8"))
-        hits = self.searcher.search_term(source_term)
+        hits = self.searcher.search_term(query)
         if hits is None:
-            raise RuntimeError(f"Vector search failed for '{source_term}'")
+            raise RuntimeError(f"Vector search failed for '{query}'")
         records = [] if hits.empty else hits[["concept_id", "concept_name"]].to_dict("records")
         cache_file.write_text(json.dumps(records, default=int), encoding="utf-8")
         return records
@@ -45,21 +67,74 @@ class SimpleHierarchyMapper:
     def build_pool(
         self, source_id: Any, source_term: str, exclude_concept_ids: Optional[Iterable[int]] = None
     ) -> pd.DataFrame:
-        """Top similar concepts (minus exclusions) plus their ancestors up to ``max_ancestor_levels`` levels."""
-        excluded = {int(i) for i in (exclude_concept_ids or [])}
-        rows: Dict[int, Dict[str, Any]] = {}
-        for hit in self._search(source_id, source_term):
+        """Top similar concepts (minus exclusions) plus their ancestors up to ``max_ancestor_levels`` levels.
+
+        In HyDE mode the pool also holds the hits of the LLM's hypothetical parents.
+        """
+        return self._build_pool_with_cost(source_id, source_term, exclude_concept_ids)[0]
+
+    def _top_hits(
+        self, hits: List[Dict[str, Any]], limit: int, excluded: set, skip: Optional[set] = None
+    ) -> List[Dict[str, Any]]:
+        selected: List[Dict[str, Any]] = []
+        seen = set(skip or ())
+        for hit in hits:
             concept_id = int(hit["concept_id"])
-            if concept_id in excluded or concept_id in rows:
+            if concept_id in excluded or concept_id in seen:
                 continue
-            if len(rows) >= self.settings.max_candidates:
+            if len(selected) >= limit:
                 break
+            seen.add(concept_id)
+            selected.append(hit)
+        return selected
+
+    def _hyde_hits(
+        self, source_id: Any, source_term: str, rows: Dict[int, Dict[str, Any]], excluded: set
+    ) -> float:
+        """Adds the hits of the hypothetical parents to ``rows``; returns the LLM cost."""
+        hyde = self.settings.hyde
+        example_ids = list(rows)
+        parents = self.hierarchy.direct_parents(example_ids)
+        examples = [(rows[i]["matched_concept_name"], parents.get(i, [])) for i in example_ids]
+        proposals, cost = self.proposer.propose(source_id, source_term, examples)
+        for proposal in proposals:
+            key = "hyde_" + hashlib.sha256(proposal.lower().encode("utf-8")).hexdigest()[:16]
+            for hit in self._top_hits(self._search(source_id, proposal, key), hyde.hits_per_parent, excluded):
+                concept_id = int(hit["concept_id"])
+                row = rows.get(concept_id)
+                if row is None:
+                    rows[concept_id] = {
+                        "matched_concept_id": concept_id,
+                        "matched_concept_name": hit["concept_name"],
+                        "match_rank": None,
+                        "origin": "hyde",
+                        "hyde_query": proposal,
+                    }
+                else:
+                    if row["origin"] == "candidate":
+                        row["origin"] = "both"
+                    queries = row["hyde_query"].split("; ") if row["hyde_query"] else []
+                    if proposal not in queries:
+                        row["hyde_query"] = "; ".join(queries + [proposal])
+        return cost
+
+    def _build_pool_with_cost(
+        self, source_id: Any, source_term: str, exclude_concept_ids: Optional[Iterable[int]] = None
+    ) -> Tuple[pd.DataFrame, float]:
+        excluded = {int(i) for i in (exclude_concept_ids or [])}
+        hyde_enabled = self.settings.hyde.enabled
+        limit = self.settings.hyde.initial_candidates if hyde_enabled else self.settings.max_candidates
+        rows: Dict[int, Dict[str, Any]] = {}
+        for hit in self._top_hits(self._search(source_id, source_term), limit, excluded):
+            concept_id = int(hit["concept_id"])
             rows[concept_id] = {
                 "matched_concept_id": concept_id,
                 "matched_concept_name": hit["concept_name"],
                 "match_rank": len(rows) + 1,
                 "origin": "candidate",
+                "hyde_query": "",
             }
+        cost = self._hyde_hits(source_id, source_term, rows, excluded) if hyde_enabled else 0.0
         ancestors = self.hierarchy.ancestors(list(rows), self.settings.max_ancestor_levels)
         for concept_id, name in sorted(ancestors.items(), key=lambda item: (item[1], item[0])):
             if concept_id in excluded:
@@ -72,18 +147,20 @@ class SimpleHierarchyMapper:
                     "matched_concept_name": name,
                     "match_rank": None,
                     "origin": "ancestor",
+                    "hyde_query": "",
                 }
-        pool = pd.DataFrame(
-            list(rows.values()),
-            columns=["matched_concept_id", "matched_concept_name", "match_rank", "origin"],
-        )
+        columns = ["matched_concept_id", "matched_concept_name", "match_rank", "origin"]
+        if hyde_enabled:
+            columns.append("hyde_query")
+        pool = pd.DataFrame([{c: r[c] for c in columns} for r in rows.values()], columns=columns)
         pool.insert(0, "source_concept_id", source_id)
-        return pool
+        logging.info("Source %s: pool of %d concepts", source_id, len(pool))
+        return pool, cost
 
     def map_term(
         self, source_id: Any, source_term: str, exclude_concept_ids: Optional[Iterable[int]] = None
     ) -> Dict[str, Any]:
-        pool = self.build_pool(source_id, source_term, exclude_concept_ids)
+        pool, hyde_cost = self._build_pool_with_cost(source_id, source_term, exclude_concept_ids)
         approved, rationale, cost = self.reviewer.review(source_id, source_term, pool)
         pairs = self.hierarchy.ancestor_descendant_pairs(approved)
         parents = lowest_level_concepts(approved, pairs)
@@ -95,9 +172,8 @@ class SimpleHierarchyMapper:
             "approved_concept_ids": approved,
             "parent_concept_ids": parents,
             "rationale": rationale,
-            "cost": cost,
+            "cost": cost + hyde_cost,
         }
-
     def map_terms(
         self,
         terms: pd.DataFrame,

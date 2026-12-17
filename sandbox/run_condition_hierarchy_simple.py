@@ -5,7 +5,12 @@ from pathlib import Path
 import pandas as pd
 from dotenv import load_dotenv
 
-from ariadne.evaluation.simple_hierarchy_evaluator import evaluate_simple_hierarchy
+from ariadne.evaluation.simple_hierarchy_evaluator import (
+    evaluate_parent_detail,
+    evaluate_pool_recall,
+    evaluate_simple_hierarchy,
+)
+from ariadne.simple_hierarchy.hyde_parent_proposer import HydeParentProposer
 from ariadne.simple_hierarchy.llm_parent_reviewer import LlmParentReviewer
 from ariadne.simple_hierarchy.simple_hierarchy_mapper import SimpleHierarchyMapper, results_to_frames
 from ariadne.simple_hierarchy.vocabulary_hierarchy import VocabularyHierarchy
@@ -22,6 +27,7 @@ def main():
 
     config = ConfigSimpleHierarchy()
     settings = config.simple_hierarchy
+    settings.max_terms = 25  # testing only; remove to use simple_hierarchy.max_terms from the config
     output_folder = Path(settings.output_folder)
     output_folder.mkdir(parents=True, exist_ok=True)
 
@@ -32,11 +38,19 @@ def main():
         gold_standard = gold_standard[gold_standard["source_concept_id"].isin(terms["source_concept_id"])]
 
     hierarchy = VocabularyHierarchy()
+    proposer = (
+        HydeParentProposer(
+            settings.hyde.system_prompt, str(output_folder / "llm_cache"), settings.hyde.max_hypothetical_parents
+        )
+        if settings.hyde.enabled
+        else None
+    )
     mapper = SimpleHierarchyMapper(
         searcher=HecateConceptSearcher(config.hecate_search),
         hierarchy=hierarchy,
         reviewer=LlmParentReviewer(settings.system_prompt, str(output_folder / "llm_cache")),
         settings=settings,
+        proposer=proposer,
     )
     results = mapper.map_terms(terms)
 
@@ -49,7 +63,10 @@ def main():
 
     per_term, summary = evaluate_simple_hierarchy(parents, gold_standard, hierarchy)
     per_term.to_csv(output_folder / "evaluation_per_term.csv", index=False)
-    for key, value in summary.items():
+    pool_per_term, pool_summary = evaluate_pool_recall(pool, gold_standard)
+    pool_per_term.to_csv(output_folder / "evaluation_pool_recall.csv", index=False)
+    evaluate_parent_detail(parents, pool, gold_standard).to_csv(output_folder / "evaluation_parent_detail.csv", index=False)
+    for key, value in {**summary, **pool_summary}.items():
         print(f"{key}: {value:.3f}" if isinstance(value, float) else f"{key}: {value}")
 
 

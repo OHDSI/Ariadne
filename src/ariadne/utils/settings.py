@@ -484,6 +484,23 @@ class MrcmSettings:
 
 
 @dataclass
+class HydeSettings:
+    """HyDE mode of the simple hierarchy workflow: the LLM proposes hypothetical parents that are then searched."""
+
+    enabled: bool = False
+    initial_candidates: int = 5
+    max_hypothetical_parents: int = 10
+    hits_per_parent: int = 5
+    system_prompt: str = ""
+
+    def __post_init__(self) -> None:
+        if self.initial_candidates < 1 or self.max_hypothetical_parents < 1 or self.hits_per_parent < 1:
+            raise ValueError(
+                "simple_hierarchy.hyde.initial_candidates, max_hypothetical_parents and hits_per_parent must be >= 1."
+            )
+
+
+@dataclass
 class SimpleHierarchySettings:
     """Everything the simple vector-search + LLM parent placement workflow needs."""
 
@@ -496,6 +513,7 @@ class SimpleHierarchySettings:
     max_terms: Optional[int] = None
     max_workers: int = 4
     system_prompt: str = ""
+    hyde: HydeSettings = field(default_factory=HydeSettings)
 
     def __post_init__(self) -> None:
         if self.max_candidates < 1 or self.max_ancestor_levels < 0:

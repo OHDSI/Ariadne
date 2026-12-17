@@ -130,6 +130,25 @@ class VocabularyHierarchy:
             names.sort()
         return result
 
+    def direct_parents(self, concept_ids: Iterable[int]) -> Dict[int, List[str]]:
+        """Names of the standard, valid direct parents as ``{concept_id: [name, ...]}`` sorted by name."""
+        ids = sorted({int(i) for i in concept_ids})
+        result: Dict[int, List[str]] = {i: [] for i in ids}
+        if not ids:
+            return result
+        rows = self._query(
+            "SELECT ca.descendant_concept_id, c.concept_name "
+            "FROM {schema}.concept_ancestor ca JOIN {schema}.concept c ON c.concept_id = ca.ancestor_concept_id "
+            "WHERE ca.descendant_concept_id IN :ids AND ca.min_levels_of_separation = 1 "
+            "AND c.standard_concept = 'S' AND c.invalid_reason IS NULL",
+            ids=ids,
+        )
+        for child_id, parent_name in rows:
+            result[int(child_id)].append(parent_name)
+        for names in result.values():
+            names.sort()
+        return result
+
     def synonyms(self, concept_ids: Iterable[int]) -> Dict[int, List[str]]:
         """English synonyms per concept (``{concept_id: [synonym, ...]}``, sorted)."""
         ids = sorted({int(i) for i in concept_ids})
