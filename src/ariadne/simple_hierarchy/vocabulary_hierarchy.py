@@ -1,8 +1,12 @@
-from typing import Dict, Iterable, List, Set, Tuple
+from typing import Any, Dict, Iterable, List, Set, Tuple
 
 from sqlalchemy import bindparam, create_engine, text
 
+from ariadne.utils.settings import ConceptFilterSettings
 from ariadne.utils.utils import get_environment_variable
+
+ENGLISH_LANGUAGE_CONCEPT_ID = 4180186
+_IN_CLAUSE_CHUNK = 500
 
 
 class VocabularyHierarchy:
@@ -55,6 +59,102 @@ class VocabularyHierarchy:
             ids=ids,
         )
         return {(int(r[0]), int(r[1])) for r in rows}
+
+    @staticmethod
+    def _filter_clauses(concept_filter: ConceptFilterSettings, params: Dict[str, Any]) -> str:
+        """SQL conditions (on alias ``c``, each prefixed with AND) implementing a :class:`ConceptFilterSettings`."""
+        sql = " AND c.invalid_reason IS NULL"
+        explicit = [v for v in concept_filter.standard_concept if v != "None"]
+        include_null = "None" in concept_filter.standard_concept
+        if explicit and include_null:
+            sql += " AND (c.standard_concept IN :standard_concept OR c.standard_concept IS NULL)"
+        elif explicit:
+            sql += " AND c.standard_concept IN :standard_concept"
+        else:
+            sql += " AND c.standard_concept IS NULL"
+        if explicit:
+            params["standard_concept"] = explicit
+        for column, name, values, negate in (
+            ("domain_id", "domain_ids", concept_filter.domain_ids, False),
+            ("vocabulary_id", "vocabulary_ids", concept_filter.vocabulary_ids, False),
+            ("concept_class_id", "concept_class_ids", concept_filter.concept_class_ids, False),
+            ("concept_class_id", "exclude_concept_class_ids", concept_filter.exclude_concept_class_ids, True),
+            ("vocabulary_id", "exclude_vocabulary_ids", concept_filter.exclude_vocabulary_ids, True),
+        ):
+            if values:
+                sql += f" AND c.{column} {'NOT IN' if negate else 'IN'} :{name}"
+                params[name] = list(values)
+        return sql
+
+    def children(
+        self, parent_ids: Iterable[int], concept_filter: ConceptFilterSettings
+    ) -> Dict[int, List[Tuple[int, str, int]]]:
+        """Direct children (``min_levels_of_separation = 1``) passing the filter, as
+        ``{parent_id: [(id, name, descendant_count)]}``, sorted by descendant count (highest first), then name.
+        Descendants are counted over the full hierarchy, unfiltered. Every requested parent has an entry."""
+        ids = sorted({int(i) for i in parent_ids})
+        result: Dict[int, List[Tuple[int, str, int]]] = {i: [] for i in ids}
+        for start in range(0, len(ids), _IN_CLAUSE_CHUNK):
+            params: Dict[str, Any] = {"parent_ids": ids[start : start + _IN_CLAUSE_CHUNK]}
+            filter_sql = self._filter_clauses(concept_filter, params)
+            rows = self._query(
+                "SELECT ca.ancestor_concept_id, c.concept_id, c.concept_name, "
+                "(SELECT COUNT(*) FROM {schema}.concept_ancestor d "
+                "WHERE d.ancestor_concept_id = c.concept_id AND d.descendant_concept_id <> c.concept_id) "
+                "FROM {schema}.concept_ancestor ca JOIN {schema}.concept c ON c.concept_id = ca.descendant_concept_id "
+                "WHERE ca.ancestor_concept_id IN :parent_ids AND ca.min_levels_of_separation = 1" + filter_sql,
+                **params,
+            )
+            for parent_id, child_id, child_name, n_descendants in rows:
+                result[int(parent_id)].append((int(child_id), child_name, int(n_descendants or 0)))
+        for children in result.values():
+            children.sort(key=lambda child: (-child[2], child[1], child[0]))
+        return result
+
+    def parents(self, concept_ids: Iterable[int], concept_filter: ConceptFilterSettings) -> Dict[int, List[str]]:
+        """Names of the direct parents passing the filter, as ``{concept_id: [name, ...]}`` sorted by name."""
+        ids = sorted({int(i) for i in concept_ids})
+        result: Dict[int, List[str]] = {i: [] for i in ids}
+        for start in range(0, len(ids), _IN_CLAUSE_CHUNK):
+            params: Dict[str, Any] = {"child_ids": ids[start : start + _IN_CLAUSE_CHUNK]}
+            filter_sql = self._filter_clauses(concept_filter, params)
+            rows = self._query(
+                "SELECT ca.descendant_concept_id, c.concept_name "
+                "FROM {schema}.concept_ancestor ca JOIN {schema}.concept c ON c.concept_id = ca.ancestor_concept_id "
+                "WHERE ca.descendant_concept_id IN :child_ids AND ca.min_levels_of_separation = 1" + filter_sql,
+                **params,
+            )
+            for child_id, parent_name in rows:
+                result[int(child_id)].append(parent_name)
+        for names in result.values():
+            names.sort()
+        return result
+
+    def synonyms(self, concept_ids: Iterable[int]) -> Dict[int, List[str]]:
+        """English synonyms per concept (``{concept_id: [synonym, ...]}``, sorted)."""
+        ids = sorted({int(i) for i in concept_ids})
+        result: Dict[int, List[str]] = {i: [] for i in ids}
+        for start in range(0, len(ids), _IN_CLAUSE_CHUNK):
+            rows = self._query(
+                "SELECT concept_id, concept_synonym_name FROM {schema}.concept_synonym "
+                "WHERE concept_id IN :ids AND language_concept_id = " + str(ENGLISH_LANGUAGE_CONCEPT_ID),
+                ids=ids[start : start + _IN_CLAUSE_CHUNK],
+            )
+            for concept_id, synonym in rows:
+                result[int(concept_id)].append(synonym)
+        for synonyms in result.values():
+            synonyms.sort()
+        return result
+
+    def concept_names(self, concept_ids: Iterable[int]) -> Dict[int, str]:
+        """``{concept_id: concept_name}`` for the given concepts."""
+        ids = sorted({int(i) for i in concept_ids})
+        if not ids:
+            return {}
+        rows = self._query(
+            "SELECT concept_id, concept_name FROM {schema}.concept WHERE concept_id IN :ids", ids=ids
+        )
+        return {int(r[0]): r[1] for r in rows}
 
 
 def lowest_level_concepts(concept_ids: Iterable[int], pairs: Set[Tuple[int, int]]) -> List[int]:

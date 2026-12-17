@@ -1,0 +1,42 @@
+# ============================================
+# Top-down hierarchy placement configuration
+# (start below the root, ask a decision model per child whether it subsumes the new concept, recurse into passing
+# children, stop when no children pass)
+# Needs DECISION_MODEL, DECISION_MODEL_ENDPOINT and DECISION_MODEL_API_KEY.
+# ============================================
+top_down_hierarchy:
+  gold_standard_file: data/gold_standards/hierarchy_snomed_gs.csv
+  output_folder: data/top_down_hierarchy
+  # SNOMED "Clinical finding". The root itself is never asked about.
+  root_concept_id: 441840
+  # A child is descended into (and counts as a parent candidate) when P(subsumes) > this value.
+  # Probabilities are cached, so re-running with a higher threshold costs little; use the sweep for tuning.
+  descend_threshold: 0.7
+  max_children_per_request: 25
+  # Example subtypes (children with the most descendants) and max synonyms shown for each candidate ancestor
+  max_grandchild_names: 5
+  max_synonyms: 5
+  # Needed when the source terms are SNOMED concepts themselves (as in the SNOMED gold standard)
+  exclude_source_and_descendants: true
+  # Limit the number of terms for quick runs; null = all
+  max_terms: null
+  max_workers: 4
+  timeout_seconds: 30
+  max_retries: 3
+  long_context: false
+  # Same filter as the other workflows; applied to every concept in the traversal
+  filter:
+    standard_concept:
+      - S
+    vocabulary_ids:
+      - SNOMED
+    domain_ids:
+      - Condition
+  # Noul question templates; {name} is replaced by the candidate ancestor's name. The instructions sent to the model
+  # are the question, the guidance and the candidate's context (synonyms, direct parents, example subtypes).
+  question: 'In the SNOMED CT hierarchy, is the source term a direct or indirect IS-A descendant of SNOMED concept ("{name}")?'
+  guidance: Use official SNOMED CT taxonomy and modeling conventions rather than everyday clinical phrasing.
+  criteria_true: >-
+    Under SNOMED CT modeling conventions, the source term belongs under "{name}" as a direct or indirect IS-A
+    descendant (or is equivalent to it).
+  criteria_false: Under SNOMED CT modeling conventions, the source term does not belong under "{name}".

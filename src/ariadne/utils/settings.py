@@ -505,6 +505,52 @@ class SimpleHierarchySettings:
 
 
 @dataclass
+class TopDownHierarchySettings:
+    """Everything the top-down decision-model hierarchy placement workflow needs."""
+
+    gold_standard_file: str = "data/gold_standards/hierarchy_snomed_gs.csv"
+    output_folder: str = "data/top_down_hierarchy"
+    root_concept_id: int = 441840  # SNOMED "Clinical finding"; only its descendants are asked about
+    descend_threshold: float = 0.5
+    max_children_per_request: int = 25
+    max_grandchild_names: int = 5
+    max_synonyms: int = 5
+    exclude_source_and_descendants: bool = True
+    max_terms: Optional[int] = None
+    max_workers: int = 4
+    # Templates for each Noul question; {name} is replaced by the candidate ancestor's name. The instructions are
+    # the question, the guidance and the candidate's context (synonyms, direct parents, example subtypes).
+    question: str = (
+        'In the SNOMED CT hierarchy, is the source term a direct or indirect IS-A descendant of SNOMED concept ("{name}")?'
+    )
+    guidance: str = "Use official SNOMED CT taxonomy and modeling conventions rather than everyday clinical phrasing."
+    criteria_true: str = (
+        'Under SNOMED CT modeling conventions, the source term belongs under "{name}" as a direct or indirect IS-A '
+        "descendant (or is equivalent to it)."
+    )
+    criteria_false: str = 'Under SNOMED CT modeling conventions, the source term does not belong under "{name}".'
+    filter: ConceptFilterSettings = field(
+        default_factory=lambda: ConceptFilterSettings(vocabulary_ids=["SNOMED"], domain_ids=["Condition"])
+    )
+    timeout_seconds: float = 30
+    max_retries: int = 3
+    long_context: bool = False
+    input_cost_per_million: float = 0.042
+    output_cost_per_million: float = 0.0
+
+    def __post_init__(self) -> None:
+        if not 0.0 <= self.descend_threshold <= 1.0:
+            raise ValueError("top_down_hierarchy.descend_threshold must be between 0 and 1.")
+        if self.max_children_per_request < 1 or self.max_grandchild_names < 0 or self.max_synonyms < 0:
+            raise ValueError(
+                "top_down_hierarchy.max_children_per_request must be >= 1; "
+                "max_grandchild_names and max_synonyms must be >= 0."
+            )
+        self.gold_standard_file = resolve_path(self.gold_standard_file)
+        self.output_folder = resolve_path(self.output_folder)
+
+
+@dataclass
 class HierarchySettings:
     """Settings block loaded from the optional top-level ``hierarchy`` config key."""
 
