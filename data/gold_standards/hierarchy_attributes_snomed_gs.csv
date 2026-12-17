@@ -64,7 +64,6 @@ source_concept_id,source_concept_code,source_vocabulary_id,source_term,target_co
 23304,11731003,SNOMED,Neck webbing,4204670,308490002,Pathological developmental process,Has pathology
 23304,11731003,SNOMED,Neck webbing,4295289,76640006,Congenital webbing,Has asso morph
 23567,59857007,SNOMED,Branchial cleft cyst,4116830,255399007,Congenital,Has occurrence
-26286,60713008,SNOMED,Burn of neck,36674407,773760007,Traumatic event,Has due to
 23567,59857007,SNOMED,Branchial cleft cyst,4204670,308490002,Pathological developmental process,Has pathology
 23567,59857007,SNOMED,Branchial cleft cyst,4300167,774007,Structure of head and/or neck,Has finding site
 23567,59857007,SNOMED,Branchial cleft cyst,37206155,785762005,Branchial cyst,Has asso morph
@@ -171,7 +170,8 @@ source_concept_id,source_concept_code,source_vocabulary_id,source_term,target_co
 25757,93677000,SNOMED,Primary malignant neoplasm of aortic body,4327482,75061007,Aortic body,Has finding site
 25757,93677000,SNOMED,Primary malignant neoplasm of aortic body,37153816,1240414004,Malignant neoplasm,Has asso morph
 25757,93677000,SNOMED,Primary malignant neoplasm of aortic body,37157802,1234914003,Primary malignant neoplastic proliferation,Has pathology
-25780,367460001,SNOMED,Pituitary dwarfism,4154781,271603002,Height / growth measure,Has interprets
+25780,367460001,SNOMED,Pituitary dwarfism,607590,1153637007,Body height,Has interprets
+25780,367460001,SNOMED,Pituitary dwarfism,4083207,281300000,Below reference range,Has interpretation
 25780,367460001,SNOMED,Pituitary dwarfism,4200975,52618001,Structure of distal part of pituitary,Has finding site
 25780,367460001,SNOMED,Pituitary dwarfism,4204670,308490002,Pathological developmental process,Has pathology
 25780,367460001,SNOMED,Pituitary dwarfism,4266035,397827003,Growth hormone deficiency,Has due to
@@ -197,6 +197,7 @@ source_concept_id,source_concept_code,source_vocabulary_id,source_term,target_co
 26213,204635008,SNOMED,Congenital salivary gland fistula,4294042,385294005,Salivary gland structure,Has finding site
 26286,60713008,SNOMED,Burn of neck,4168004,48333001,Burn injury,Has asso morph
 26286,60713008,SNOMED,Burn of neck,4260843,45048000,Neck structure,Has finding site
+26286,60713008,SNOMED,Burn of neck,36674407,773760007,Traumatic event,Has due to
 26361,93962006,SNOMED,Primary malignant neoplasm of pineal gland,4164136,45793000,Pineal structure,Has finding site
 26361,93962006,SNOMED,Primary malignant neoplasm of pineal gland,37153816,1240414004,Malignant neoplasm,Has asso morph
 26361,93962006,SNOMED,Primary malignant neoplasm of pineal gland,37157802,1234914003,Primary malignant neoplastic proliferation,Has pathology
@@ -235,7 +236,7 @@ source_concept_id,source_concept_code,source_vocabulary_id,source_term,target_co
 26908,186963008,SNOMED,Vincent's angina,4139265,32763000,Fusobacterium nucleatum,Has causative agent
 26908,186963008,SNOMED,Vincent's angina,4171014,47474000,Treponema vincentii,Has causative agent
 26908,186963008,SNOMED,Vincent's angina,4207370,54066008,Pharyngeal structure,Has finding site
-26908,186963008,SNOMED,Vincent's angina,4217347,71877001,Acute necrotizing inflammation,Has asso morph
+26908,186963008,SNOMED,Vincent's angina,37466711,1386259000,Acute gangrenous inflammation,Has asso morph
 26908,186963008,SNOMED,Vincent's angina,40480911,441862004,Infectious process,Has pathology
 26935,73820008,SNOMED,Disorder of endocrine testis,4122979,304042006,Testicular endocrine structure,Has finding site
 27235,93740003,SNOMED,Primary malignant neoplasm of carotid body,4197418,51345006,Carotid body structure,Has finding site
@@ -283,7 +284,7 @@ source_concept_id,source_concept_code,source_vocabulary_id,source_term,target_co
 28716,91979007,SNOMED,Benign neoplasm of aortic body,4305589,3898006,"Neoplasm, benign",Has asso morph
 28716,91979007,SNOMED,Benign neoplasm of aortic body,4327482,75061007,Aortic body,Has finding site
 28779,17709002,SNOMED,Bleeding esophageal varices,4237283,57052009,Bleeding varices,Has asso morph
-28779,17709002,SNOMED,Bleeding esophageal varices,4237655,90895003,Structure of esophageal vein,Has finding site
+28779,17709002,SNOMED,Bleeding esophageal varices,37465185,1366412004,Structure of esophageal vein within esophagus,Has finding site
 28974,20639004,SNOMED,Candidiasis of the esophagus,4139129,3265006,Candida,Has causative agent
 28974,20639004,SNOMED,Candidiasis of the esophagus,4140098,32849002,Esophageal structure,Has finding site
 28974,20639004,SNOMED,Candidiasis of the esophagus,40480911,441862004,Infectious process,Has pathology
@@ -388,7 +389,7 @@ source_concept_id,source_concept_code,source_vocabulary_id,source_term,target_co
 72404,84445001,SNOMED,Joint stiffness,4083207,281300000,Below reference range,Has interpretation
 72404,84445001,SNOMED,Joint stiffness,4271646,364563006,Joint movement,Has interprets
 72404,84445001,SNOMED,Joint stiffness,37219112,785818007,Structure of joint region,Has finding site
-72405,67315001,SNOMED,Degenerative joint disease of shoulder region,4030637,107669003,Degenerative abnormality,Has asso morph
+72405,67315001,SNOMED,Degenerative joint disease of shoulder region,1447343,1343602002,Degeneration and inflammation,Has asso morph
 72405,67315001,SNOMED,Degenerative joint disease of shoulder region,4151929,31398001,Joint structure of shoulder region,Has finding site
 72407,40884005,SNOMED,Effusion of joint of shoulder region,4151929,31398001,Joint structure of shoulder region,Has finding site
 72407,40884005,SNOMED,Effusion of joint of shoulder region,4215818,41699000,Effusion,Has asso morph
@@ -461,14 +462,13 @@ source_concept_id,source_concept_code,source_vocabulary_id,source_term,target_co
 72757,14649006,SNOMED,Open wound of shoulder region with complication,36674407,773760007,Traumatic event,Has due to
 72817,111830007,SNOMED,Tuberculosis of urinary organs,4035081,113858008,Mycobacterium tuberculosis complex,Has causative agent
 72817,111830007,SNOMED,Tuberculosis of urinary organs,4269928,6266001,Granulomatous inflammation,Has asso morph
-72817,111830007,SNOMED,Tuberculosis of urinary organs,4329658,431938005,Structure of urinary tract proper,Has finding site
+72817,111830007,SNOMED,Tuberculosis of urinary organs,37017945,714321003,Structure of urinary organ,Has finding site
 72817,111830007,SNOMED,Tuberculosis of urinary organs,40480911,441862004,Infectious process,Has pathology
 72857,190641005,SNOMED,Late effect of rickets,4090739,2492009,Nutritional disorder,Occurs after
 72857,190641005,SNOMED,Late effect of rickets,4154333,272673000,Bone structure,Has finding site
 72926,89097000,SNOMED,Labyrinthine fistula,4043006,118622000,Fistula,Has asso morph
 72926,89097000,SNOMED,Labyrinthine fistula,4121004,302462009,Labyrinth structure,Has finding site
 72984,201497009,SNOMED,Reactive arthritis of joint of shoulder region due to and following dysentery,4151929,31398001,Joint structure of shoulder region,Has finding site
-73122,17136009,SNOMED,Tuberculosis of knee,4169744,49076000,Knee joint structure,Has finding site
 72984,201497009,SNOMED,Reactive arthritis of joint of shoulder region due to and following dysentery,4188221,46799006,Dysenteric diarrhea,Has due to
 72984,201497009,SNOMED,Reactive arthritis of joint of shoulder region due to and following dysentery,4253008,409774005,Inflammatory morphology,Has asso morph
 72986,128137003,SNOMED,Disorder of lower leg,4107527,30021000,Lower leg structure,Has finding site
@@ -537,6 +537,7 @@ source_concept_id,source_concept_code,source_vocabulary_id,source_term,target_co
 73091,89843004,SNOMED,Deep third degree burn of breast,4223957,40477005,Deep third degree burn injury,Has asso morph
 73091,89843004,SNOMED,Deep third degree burn of breast,36674407,773760007,Traumatic event,Has due to
 73122,17136009,SNOMED,Tuberculosis of knee,4035081,113858008,Mycobacterium tuberculosis complex,Has causative agent
+73122,17136009,SNOMED,Tuberculosis of knee,4169744,49076000,Knee joint structure,Has finding site
 73122,17136009,SNOMED,Tuberculosis of knee,4269928,6266001,Granulomatous inflammation,Has asso morph
 73122,17136009,SNOMED,Tuberculosis of knee,40480911,441862004,Infectious process,Has pathology
 73153,188241004,SNOMED,Malignant neoplasm of lateral wall of urinary bladder,4078693,19318009,Structure of lateral wall of urinary bladder,Has finding site
@@ -632,7 +633,7 @@ source_concept_id,source_concept_code,source_vocabulary_id,source_term,target_co
 73557,201968004,SNOMED,Allergic arthritis of the pelvic region and thigh,35626103,769261000,Non-immunoglobulin E-mediated allergic process,Has pathology
 73557,201968004,SNOMED,Allergic arthritis of the pelvic region and thigh,40589905,419076005,Allergic reaction,Has due to
 73560,55260003,SNOMED,Calcaneal spur,4196052,80144004,Bone structure of calcaneum,Has finding site
-73560,55260003,SNOMED,Calcaneal spur,4215424,80400009,External hyperostosis,Has asso morph
+73560,55260003,SNOMED,Calcaneal spur,4230331,88998003,Osteophyte,Has asso morph
 73561,202148007,SNOMED,Loose body in joint of shoulder region,4069416,20456003,Loose body,Has asso morph
 73561,202148007,SNOMED,Loose body in joint of shoulder region,4151929,31398001,Joint structure of shoulder region,Has finding site
 73564,202843000,SNOMED,Full thickness rotator cuff tear,4139813,263722006,Complete rupture,Has asso morph
@@ -649,7 +650,7 @@ source_concept_id,source_concept_code,source_vocabulary_id,source_term,target_co
 73580,77595004,SNOMED,Reduction deformity of lower limb,4112039,182281004,Entire lower limb,Has finding site
 73580,77595004,SNOMED,Reduction deformity of lower limb,4116830,255399007,Congenital,Has occurrence
 73580,77595004,SNOMED,Reduction deformity of lower limb,4204670,308490002,Pathological developmental process,Has pathology
-73580,77595004,SNOMED,Reduction deformity of lower limb,4260677,45056002,Abnormal shortening,Has asso morph
+73580,77595004,SNOMED,Reduction deformity of lower limb,4260677,45056002,Abnormally short,Has asso morph
 73609,111637008,SNOMED,Open fracture of clavicle,4178756,52329006,"Fracture, open",Has asso morph
 73609,111637008,SNOMED,Open fracture of clavicle,4197120,51299004,Bone structure of clavicle,Has finding site
 73609,111637008,SNOMED,Open fracture of clavicle,36674407,773760007,Traumatic event,Has due to
@@ -673,6 +674,7 @@ source_concept_id,source_concept_code,source_vocabulary_id,source_term,target_co
 73723,92088003,SNOMED,Benign neoplasm of epididymis,4305589,3898006,"Neoplasm, benign",Has asso morph
 73819,53430007,SNOMED,Pain of breast,4298444,76752008,Breast structure,Has finding site
 73838,34934005,SNOMED,Pyogenic arthritis of multiple sites,4164958,41034006,Suppurative inflammation,Has asso morph
+73838,34934005,SNOMED,Pyogenic arthritis of multiple sites,4249833,409822003,Domain Bacteria,Has causative agent
 73838,34934005,SNOMED,Pyogenic arthritis of multiple sites,36695780,773190007,Joint structure of multiple body sites,Has finding site
 73838,34934005,SNOMED,Pyogenic arthritis of multiple sites,40480911,441862004,Infectious process,Has pathology
 73842,35185008,SNOMED,Enthesopathy of elbow region,37111287,725971002,Structure of enthesis of elbow region,Has finding site
@@ -701,7 +703,7 @@ source_concept_id,source_concept_code,source_vocabulary_id,source_term,target_co
 73884,79546008,SNOMED,Closed fracture of three ribs,4011851,113197003,Bone structure of rib,Has finding site
 73884,79546008,SNOMED,Closed fracture of three ribs,36675156,771486008,Closed fracture of multiple bones,Has asso morph
 73888,73015009,SNOMED,Open fracture of navicular bone of foot,4178756,52329006,"Fracture, open",Has asso morph
-73888,73015009,SNOMED,Open fracture of navicular bone of foot,4328070,75772009,Bone structure of navicular,Has finding site
+73888,73015009,SNOMED,Open fracture of navicular bone of foot,4328070,75772009,Structure of navicular bone of foot,Has finding site
 73888,73015009,SNOMED,Open fracture of navicular bone of foot,36674407,773760007,Traumatic event,Has due to
 73889,74383007,SNOMED,Sprain of distal tibiofibular ligament,4298490,384709000,Sprain,Has asso morph
 73889,74383007,SNOMED,Sprain of distal tibiofibular ligament,4314540,87183004,Structure of ligament of distal tibiofibular joint,Has finding site
@@ -721,7 +723,6 @@ source_concept_id,source_concept_code,source_vocabulary_id,source_term,target_co
 74064,50603008,SNOMED,Ankylosis of temporomandibular joint,4271126,36504009,Ankylosis,Has asso morph
 74080,32482005,SNOMED,Orthostatic proteinuria,4047487,122489005,Urinary system structure,Has finding site
 74080,32482005,SNOMED,Orthostatic proteinuria,4084765,281302008,Above reference range,Has interpretation
-74080,32482005,SNOMED,Orthostatic proteinuria,4181040,363800008,General wellbeing,Has interprets
 74080,32482005,SNOMED,Orthostatic proteinuria,4211845,57378007,Urine protein measurement,Has interprets
 74124,58188004,SNOMED,Traumatic arthropathy,440921,417746004,Traumatic injury,Occurs after
 74124,58188004,SNOMED,Traumatic arthropathy,4214466,39352004,Joint structure,Has finding site
@@ -748,12 +749,15 @@ source_concept_id,source_concept_code,source_vocabulary_id,source_term,target_co
 761734,15949061000119103,SNOMED,Ulcer of right ankle due to postphlebitic syndrome,4206914,56208002,Ulcer,Has asso morph
 761734,15949061000119103,SNOMED,Ulcer of right ankle due to postphlebitic syndrome,4283074,6685009,Structure of right ankle,Has finding site
 762432,3620001000004104,SNOMED,Family history of hepatoma,4123303,303071001,Person in the family,Has relat context
+762432,3620001000004104,SNOMED,Family history of hepatoma,4130518,126851005,Neoplasm of liver,Has asso finding
 762432,3620001000004104,SNOMED,Family history of hepatoma,4132506,410511007,Current or past,Has temporal context
 762432,3620001000004104,SNOMED,Family history of hepatoma,4253628,410515003,Known present,Has finding context
+4215689,395105005,SNOMED,Heart failure confirmed,316139,84114007,Heart failure,Has asso finding
 4215689,395105005,SNOMED,Heart failure confirmed,4034855,15240007,Current,Has temporal context
 4215689,395105005,SNOMED,Heart failure confirmed,4259510,410512000,Current or specified,Has temporal context
 4215689,395105005,SNOMED,Heart failure confirmed,4259630,410604004,Subject of record,Has relat context
 4215689,395105005,SNOMED,Heart failure confirmed,4259631,410605003,Confirmed present,Has finding context
+4215689,395105005,SNOMED,Heart failure confirmed,4274025,64572001,Disease,Has asso finding
 37164934,1237075004,SNOMED,Intraoperative subcutaneous emphysema,4169883,49158009,Emphysema,Has asso morph
 37164934,1237075004,SNOMED,Intraoperative subcutaneous emphysema,4217988,71966008,Subcutaneous tissue structure,Has finding site
 37164934,1237075004,SNOMED,Intraoperative subcutaneous emphysema,4301351,387713003,Surgical procedure,During
@@ -767,11 +771,7 @@ source_concept_id,source_concept_code,source_vocabulary_id,source_term,target_co
 37207424,18321000175101,SNOMED,Severe muscle atrophy,4133963,127954009,Skeletal muscle structure,Has finding site
 37207425,18331000175103,SNOMED,Mild generalized edema,4116992,255604002,Mild,Has severity
 37207425,18331000175103,SNOMED,Mild generalized edema,4196943,79654002,Edema,Has asso morph
-46270436,306151000119106,SNOMED,Chronic tophaceous gout of elbow caused by drug,4061414,16953009,Elbow joint structure,Has finding site
-46270436,306151000119106,SNOMED,Chronic tophaceous gout of elbow caused by drug,4084765,281302008,Above reference range,Has interpretation
-46270436,306151000119106,SNOMED,Chronic tophaceous gout of elbow caused by drug,4156643,270984004,Blood urate measurement,Has interprets
-46270436,306151000119106,SNOMED,Chronic tophaceous gout of elbow caused by drug,4214466,39352004,Joint structure,Has finding site
+46270436,306151000119106,SNOMED,Chronic tophaceous gout of elbow caused by drug,4027910,127949000,Elbow region structure,Has finding site
 46270436,306151000119106,SNOMED,Chronic tophaceous gout of elbow caused by drug,4236661,90734009,Chronic,Has clinical course
-46270436,306151000119106,SNOMED,Chronic tophaceous gout of elbow caused by drug,4253008,409774005,Inflammatory morphology,Has asso morph
 46270436,306151000119106,SNOMED,Chronic tophaceous gout of elbow caused by drug,4254051,410942007,Drug or medicament,Has causative agent
-46270436,306151000119106,SNOMED,Chronic tophaceous gout of elbow caused by drug,4307013,3875003,Tophus,Has asso morph
+46270436,306151000119106,SNOMED,Chronic tophaceous gout of elbow caused by drug,37151899,1163015003,Sodium urate tophus,Has asso morph
