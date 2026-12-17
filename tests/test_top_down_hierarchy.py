@@ -6,6 +6,7 @@ import pytest
 from ariadne.evaluation.top_down_hierarchy_evaluator import (
     diagnose_pruning,
     evaluate_top_down,
+    gold_path_report,
     sweep_descend_threshold,
 )
 from ariadne.simple_hierarchy import top_down_hierarchy_mapper as module
@@ -51,6 +52,13 @@ class FakeHierarchy:
     def ancestor_descendant_pairs(self, ids):
         ids = set(ids)
         return {(a, d) for a, d in PAIRS if a in ids and d in ids}
+
+    def ancestors_under_root(self, ids, root_id):
+        levels = {(1, 2): 1, (1, 3): 1, (1, 4): 2, (1, 5): 2, (1, 6): 3, (2, 4): 1, (2, 5): 1, (2, 6): 2,
+                  (3, 5): 1, (4, 6): 1}
+        rows = [(i, i, NAMES[i], 0) for i in ids]
+        rows += [(d, a, NAMES[a], levels[(a, d)]) for a, d in PAIRS if d in ids]
+        return rows
 
 
 def _settings(tmp_path, **kwargs):
@@ -224,8 +232,48 @@ def test_evaluation_sweep_and_diagnosis(tmp_path, monkeypatch):
     assert per_term.loc[0, "concepts_asked"] == 4
 
     sweep = sweep_descend_threshold(results, gold, FakeHierarchy(), [0.3, 0.5, 0.95], run_threshold=0.5)
-    assert sweep["threshold"].tolist() == [0.5, 0.95]
+    assert sweep["descend_threshold"].tolist() == [0.5, 0.95]
+    assert sweep["accept_threshold"].tolist() == [0.5, 0.95]
+
+    grid = sweep_descend_threshold(
+        results, gold, FakeHierarchy(), [0.5, 0.95], run_threshold=0.5, accept_thresholds=[0.7, 0.8]
+    )
+    assert list(zip(grid["descend_threshold"], grid["accept_threshold"])) == [(0.5, 0.7), (0.5, 0.8)]
 
     # gold parent 6 sits below 4, which was rejected at depth 2 (Zeta)
     losses = diagnose_pruning(results, gold, FakeHierarchy(), 0.5)
     assert losses.loc[0, "rejected_concept_id"] == 4 and losses.loc[0, "depth"] == 2
+
+
+def test_gold_path_report(tmp_path, monkeypatch):
+    _fake_api(monkeypatch, {2, 5})
+    mapper = TopDownHierarchyMapper(FakeHierarchy(), _settings(tmp_path))
+    results = mapper.map_terms(pd.DataFrame({"source_concept_id": [100], "source_term": ["New"]}))
+    gold = pd.DataFrame({"source_concept_id": [100, 100], "source_term": ["New", "New"], "target_concept_id": [6, 5]})
+    report = gold_path_report(results, gold, FakeHierarchy())
+
+    path_to_6 = report[report["gold_parent_concept_id"] == 6]
+    # Top-down: Root -> A -> Zeta -> Zeta x
+    assert path_to_6["concept_name"].tolist() == ["Root", "A", "Zeta", "Zeta x"]
+    assert path_to_6["status"].tolist() == ["root", "passed", "rejected", "not_reached"]
+    assert path_to_6["probability"].isna().tolist() == [True, False, False, True]
+    assert (path_to_6["gold_parent_concept_name"] == "Zeta x").all()
+    assert (path_to_6["source_term"] == "New").all()
+
+    path_to_5 = report[report["gold_parent_concept_id"] == 5]
+    assert set(path_to_5["concept_name"]) == {"Root", "A", "B", "Shared"}  # both DAG branches
+    assert path_to_5.loc[path_to_5["concept_id"] == 5, "probability"].item() == 0.9
+
+def test_select_parents_backs_off_to_accepted_ancestor():
+    # Root 1 -> 2 -> 4 -> 6 and 1 -> 3 -> 5 ; 2 -> 5
+    edges = [(1, 2), (1, 3), (2, 4), (2, 5), (3, 5), (4, 6)]
+    probabilities = {2: 0.9, 3: 0.55, 4: 0.6, 5: 0.2, 6: 0.1}
+    # Leaf 4 (0.6) is below accept, so back off to 2 ; leaf 3 (0.55) has no accepted ancestor below the root
+    assert select_parents(probabilities, edges, 1, 0.5, 0.7) == [2]
+    # Without a separate accept threshold, every traversal leaf is a parent
+    assert select_parents(probabilities, edges, 1, 0.5) == [3, 4]
+    # An accepted leaf makes its backed-off ancestor redundant
+    probabilities[5] = 0.95
+    assert select_parents(probabilities, edges, 1, 0.5, 0.7) == [5]
+    probabilities[4] = 0.8
+    assert select_parents(probabilities, edges, 1, 0.5, 0.7) == [4, 5]

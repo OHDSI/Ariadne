@@ -512,6 +512,7 @@ class TopDownHierarchySettings:
     output_folder: str = "data/top_down_hierarchy"
     root_concept_id: int = 441840  # SNOMED "Clinical finding"; only its descendants are asked about
     descend_threshold: float = 0.5
+    accept_threshold: float = 0.7
     max_children_per_request: int = 25
     max_grandchild_names: int = 5
     max_synonyms: int = 5
@@ -541,6 +542,8 @@ class TopDownHierarchySettings:
     def __post_init__(self) -> None:
         if not 0.0 <= self.descend_threshold <= 1.0:
             raise ValueError("top_down_hierarchy.descend_threshold must be between 0 and 1.")
+        if not 0.0 <= self.accept_threshold <= 1.0:
+            raise ValueError("top_down_hierarchy.accept_threshold must be between 0 and 1.")
         if self.max_children_per_request < 1 or self.max_grandchild_names < 0 or self.max_synonyms < 0:
             raise ValueError(
                 "top_down_hierarchy.max_children_per_request must be >= 1; "

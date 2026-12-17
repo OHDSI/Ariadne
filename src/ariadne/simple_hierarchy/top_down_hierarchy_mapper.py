@@ -3,7 +3,8 @@ Top-down hierarchy placement with a decision model only.
 
 Starting below a root concept (e.g. SNOMED "Clinical finding"), every child is asked whether it subsumes the new
 concept. Passing children (P > ``descend_threshold``) are expanded in turn; the traversal stops where no children
-pass. The parents are the passing concepts that have no passing child.
+pass. A passing concept without a passing child becomes a parent if P > ``accept_threshold``; otherwise the
+nearest ancestor on its path with P > ``accept_threshold`` is used instead.
 """
 
 import hashlib
@@ -37,11 +38,21 @@ class TopDownHierarchyError(Exception):
 
 
 def select_parents(
-    probabilities: Mapping[int, float], edges: Iterable[Tuple[int, int]], root_id: int, threshold: float
+    probabilities: Mapping[int, float],
+    edges: Iterable[Tuple[int, int]],
+    root_id: int,
+    descend_threshold: float,
+    accept_threshold: Optional[float] = None,
 ) -> List[int]:
-    """Parents given the scored nodes: reachable from the root through nodes with P > threshold, and without a
-    passing child. ``edges`` are all ``(parent, child)`` links seen, also to children that were only asked about
-    under another parent. Unscored nodes never pass."""
+    """Parents given the scored nodes. The traversal reaches nodes from the root through nodes with
+    P > ``descend_threshold``. Each reached node without a reached child (a leaf of the traversal) is a parent if
+    P > ``accept_threshold``; otherwise, walking up through reached nodes, the nearest ancestor on each path with
+    P > ``accept_threshold`` is used. Selected concepts that are ancestors of other selected concepts are dropped.
+
+    ``edges`` are all ``(parent, child)`` links seen, also to children that were only asked about under another
+    parent. Unscored nodes never pass. ``accept_threshold`` defaults to ``descend_threshold``."""
+    if accept_threshold is None:
+        accept_threshold = descend_threshold
     children: Dict[int, List[int]] = {}
     for parent, child in edges:
         children.setdefault(parent, []).append(child)
@@ -51,12 +62,40 @@ def select_parents(
     while queue:
         node = queue.pop(0)
         for child in children.get(node, []):
-            if child not in seen and probabilities.get(child, 0.0) > threshold:
+            if child not in seen and probabilities.get(child, 0.0) > descend_threshold:
                 seen.add(child)
                 passed.append(child)
                 queue.append(child)
     passed_set = set(passed)
-    return sorted(c for c in passed if not any(g in passed_set for g in children.get(c, [])))
+    reached_parents: Dict[int, List[int]] = {}
+    for parent, child in edges:
+        if child in passed_set and (parent in passed_set or parent == root_id):
+            reached_parents.setdefault(child, []).append(parent)
+
+    def ancestors(node: int) -> Set[int]:
+        found: Set[int] = set()
+        stack = list(reached_parents.get(node, []))
+        while stack:
+            current = stack.pop()
+            if current not in found and current != root_id:
+                found.add(current)
+                stack.extend(reached_parents.get(current, []))
+        return found
+
+    selected: Set[int] = set()
+    for leaf in (c for c in passed if not any(g in passed_set for g in children.get(c, []))):
+        stack, visited = [leaf], set()
+        while stack:
+            node = stack.pop()
+            if node in visited or node == root_id:
+                continue
+            visited.add(node)
+            if probabilities.get(node, 0.0) > accept_threshold:
+                selected.add(node)
+            else:
+                stack.extend(reached_parents.get(node, []))
+    redundant = set().union(*(ancestors(s) for s in selected)) if selected else set()
+    return sorted(selected - redundant)
 
 
 class TopDownHierarchyMapper:
@@ -299,7 +338,9 @@ class TopDownHierarchyMapper:
             depth += 1
 
         probabilities = {n["concept_id"]: n["probability"] for n in nodes}
-        parents = select_parents(probabilities, edges, root_id, settings.descend_threshold)
+        parents = select_parents(
+            probabilities, edges, root_id, settings.descend_threshold, settings.accept_threshold
+        )
         cost = (
             stats["input_tokens"] * settings.input_cost_per_million
             + stats["output_tokens"] * settings.output_cost_per_million
@@ -314,7 +355,10 @@ class TopDownHierarchyMapper:
             "root_concept_id": root_id,
             "n_requests": stats["n_requests"],
             "n_cached": stats["n_cached"],
-            "rationale": f"Top-down decision model, threshold {settings.descend_threshold}",
+            "rationale": (
+                f"Top-down decision model, descend threshold {settings.descend_threshold}, "
+                f"accept threshold {settings.accept_threshold}"
+            ),
             "cost": cost,
         }
 

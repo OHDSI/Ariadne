@@ -9,9 +9,11 @@ top_down_hierarchy:
   output_folder: data/top_down_hierarchy
   # SNOMED "Clinical finding". The root itself is never asked about.
   root_concept_id: 441840
-  # A child is descended into (and counts as a parent candidate) when P(subsumes) > this value.
-  # Probabilities are cached, so re-running with a higher threshold costs little; use the sweep for tuning.
-  descend_threshold: 0.7
+  # A child is descended into when P(subsumes) > descend_threshold. Where the traversal stops, the concept becomes a
+  # parent if P > accept_threshold; otherwise the nearest ancestor on its path with P > accept_threshold is used.
+  # Probabilities are cached, so re-running with a higher descend threshold costs little; use the sweep for tuning.
+  descend_threshold: 0.5
+  accept_threshold: 0.7
   max_children_per_request: 25
   # Example subtypes (children with the most descendants) and max synonyms shown for each candidate ancestor
   max_grandchild_names: 5

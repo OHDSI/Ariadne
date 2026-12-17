@@ -156,6 +156,25 @@ class VocabularyHierarchy:
         )
         return {int(r[0]): r[1] for r in rows}
 
+    def ancestors_under_root(self, concept_ids: Iterable[int], root_id: int) -> List[Tuple[int, int, str, int]]:
+        """Every concept's ancestors that lie within the root's subtree (including the concept itself and the root),
+        as ``(concept_id, ancestor_id, ancestor_name, min_levels_of_separation)``."""
+        ids = sorted({int(i) for i in concept_ids})
+        result: List[Tuple[int, int, str, int]] = []
+        for start in range(0, len(ids), _IN_CLAUSE_CHUNK):
+            rows = self._query(
+                "SELECT ca.descendant_concept_id, ca.ancestor_concept_id, c.concept_name, ca.min_levels_of_separation "
+                "FROM {schema}.concept_ancestor ca "
+                "JOIN {schema}.concept c ON c.concept_id = ca.ancestor_concept_id "
+                "JOIN {schema}.concept_ancestor r "
+                "ON r.descendant_concept_id = ca.ancestor_concept_id AND r.ancestor_concept_id = :root_id "
+                "WHERE ca.descendant_concept_id IN :ids",
+                ids=ids[start : start + _IN_CLAUSE_CHUNK],
+                root_id=int(root_id),
+            )
+            result.extend((int(r[0]), int(r[1]), r[2], int(r[3])) for r in rows)
+        return result
+
 
 def lowest_level_concepts(concept_ids: Iterable[int], pairs: Set[Tuple[int, int]]) -> List[int]:
     """Drops every concept that has a descendant among ``concept_ids`` (``pairs`` are ancestor/descendant)."""
