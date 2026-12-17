@@ -1,7 +1,7 @@
 from typing import List
 
 import pandas as pd
-from ariadne.utils.utils import get_environment_variable
+from ariadne.utils.utils import get_environment_variable, get_vocab_connection_string
 from dotenv import load_dotenv
 from sqlalchemy import create_engine, MetaData, Table, select, func, cast, literal, Text, and_, literal_column
 from sqlalchemy.engine import Engine
@@ -14,6 +14,8 @@ def _create_query(
     domain_id_column: str,
     concept_class_id_column: str,
     vocabulary_id_column: str,
+    add_standard_concept: bool,
+    standard_concept_column: str,
     add_parents: bool,
     parents_column: str,
     add_children: bool,
@@ -90,6 +92,8 @@ def _create_query(
         concept.c.domain_id.label(domain_id_column),
         concept.c.vocabulary_id.label(vocabulary_id_column)
     ]
+    if add_standard_concept:
+        select_columns.append(concept.c.standard_concept.label(standard_concept_column))
     if add_parents:
         select_columns.append(func.coalesce(parent_names.parent_names, literal_column("")).label(parents_column))
     if add_children:
@@ -115,6 +119,8 @@ def add_concept_context(
     domain_id_column: str = "matched_domain_id",
     concept_class_id_column: str = "matched_concept_class_id",
     vocabulary_id_column: str = "matched_vocabulary_id",
+    add_standard_concept: bool = False,
+    standard_concept_column: str = "matched_standard_concept",
     add_parents: bool = True,
     parents_column: str = "matched_parents",
     add_children: bool = True,
@@ -133,6 +139,8 @@ def add_concept_context(
         domain_id_column: Name of the column for the domain ID.
         concept_class_id_column: Name of the column  for the domain concept class ID.
         vocabulary_id_column: Name of the column  for the domain vocabulary ID.
+        add_standard_concept: Whether to add the standard_concept flag ('S', 'C', or empty).
+        standard_concept_column: Name of the column for the standard_concept flag.
         add_parents:  Whether to add parent concepts.
         parents_column: Name of the column for parent concept names.
         add_children: Whether to add child concepts.
@@ -144,7 +152,7 @@ def add_concept_context(
         DataFrame enriched with concept context columns.
     """
 
-    engine = create_engine(get_environment_variable("VOCAB_CONNECTION_STRING"))
+    engine = create_engine(get_vocab_connection_string())
 
     concept_ids = concept_table[concept_id_column].unique().tolist()
     query = _create_query(
@@ -152,6 +160,8 @@ def add_concept_context(
         concept_class_id_column=concept_class_id_column,
         domain_id_column=domain_id_column,
         vocabulary_id_column=vocabulary_id_column,
+        add_standard_concept=add_standard_concept,
+        standard_concept_column=standard_concept_column,
         add_parents=add_parents,
         parents_column=parents_column,
         add_children=add_children,

@@ -415,7 +415,7 @@ def resolve_parent_names(
     import psycopg
     from pgvector.psycopg import register_vector
 
-    from ariadne.utils.utils import get_environment_variable
+    from ariadne.utils.utils import get_environment_variable, get_vocab_connection_string
 
     if is_a_df.empty:
         return pd.DataFrame(
@@ -468,7 +468,7 @@ def resolve_parent_names(
     else:
         real_parent_sctids = parent_sctids
 
-    conn_str = get_environment_variable("VOCAB_CONNECTION_STRING")
+    conn_str = get_vocab_connection_string()
     conn_str = conn_str.replace("+psycopg", "").replace("+psycopg2", "")
     schema = get_environment_variable("VOCAB_SCHEMA")
 

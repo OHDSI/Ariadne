@@ -14,6 +14,7 @@
 
 ## Critical Runtime Dependencies
 - Required env vars are documented in `.env.example` (`VOCAB_CONNECTION_STRING`, `VOCAB_SCHEMA`, `GENAI_PROVIDER`, model/API settings).
+- The vocabulary DB connection is read from `config.yml` in the project root when present (see `get_vocab_connection_string()` in `src/ariadne/utils/utils.py`), otherwise from `VOCAB_CONNECTION_STRING`.
 - OMOP vocabulary DB access is required for `term_downloader` and `concept_context_retriever`.
 - External services:
   - Hecate HTTP API (`https://hecate.pantheon-hds.com/api/search_standard`) for vector/candidate search.

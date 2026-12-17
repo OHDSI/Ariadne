@@ -18,7 +18,7 @@ Usage::
 
 Environment variables (loaded from .env):
     VOCAB_CONNECTION_STRING_ADM   psycopg DSN with write/DDL access
-    VOCAB_CONNECTION_STRING       SQLAlchemy URL for read-only data loading
+    VOCAB_CONNECTION_STRING       SQLAlchemy URL for read-only data loading (config.yml takes precedence)
     VOCAB_SCHEMA                  OMOP vocabulary schema name
     EMBEDDING_MODEL               Embedding model name (via GENAI_PROVIDER routing)
 """
@@ -35,7 +35,7 @@ from sqlalchemy import create_engine
 
 from ariadne.utils.settings import _DEFAULT_SNOMED_RELATIONSHIPS
 from ariadne.utils.gen_ai_api import get_embedding_vectors
-from ariadne.utils.utils import get_environment_variable
+from ariadne.utils.utils import get_environment_variable, get_vocab_connection_string
 
 logger = logging.getLogger(__name__)
 
@@ -147,7 +147,7 @@ def check_populated(conn: psycopg.Connection, table: str = "snomed_attribute") -
 
 def load_attributes_from_db() -> pd.DataFrame:
     """Load SNOMED attribute value rows from the OMOP vocabulary DB."""
-    engine = create_engine(get_environment_variable("VOCAB_CONNECTION_STRING"))
+    engine = create_engine(get_vocab_connection_string())
     schema = get_environment_variable("VOCAB_SCHEMA")
     rel_list = ", ".join(f"'{r}'" for r in SNOMED_RELATIONSHIPS)
     df = pd.read_sql(f"""
@@ -173,7 +173,7 @@ def load_reference_from_db(sample_size: int = REFERENCE_SAMPLE_SIZE) -> pd.DataF
     Args:
         sample_size: Number of unique source concepts to include (default 10 000).
     """
-    engine = create_engine(get_environment_variable("VOCAB_CONNECTION_STRING"))
+    engine = create_engine(get_vocab_connection_string())
     schema = get_environment_variable("VOCAB_SCHEMA")
     rel_list = ", ".join(f"'{r}'" for r in SNOMED_RELATIONSHIPS)
     df = pd.read_sql(f"""

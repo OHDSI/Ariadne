@@ -27,6 +27,8 @@ def evaluate(
     mapped_concept_name_column: str = "mapped_concept_name",
     mapped_rationale_column: Optional[str] = "mapped_rationale",
     mapped_method_column: Optional[str] = "map_method",
+    mapped_predicate_column: Optional[str] = None,
+    accept_broad_matches: bool = False,
     source_ids: Optional[List[str]] = None,
 ) -> pd.DataFrame:
     """
@@ -41,6 +43,12 @@ def evaluate(
         mapped_concept_name_column: Name of the column with mapped concept names.
         mapped_method_column: Optional: Name of the column with mapping methods, e.g. "verbatim" or "llm".
         mapped_rationale_column: Optional: Name of the column with mapping rationales.
+        mapped_predicate_column: Optional: Name of the column with mapping predicates ("exactMatch" or
+            "broadMatch"). Only used when accept_broad_matches is True.
+        accept_broad_matches: If False (default), only exact matches are expected, so a gold standard broadMatch
+            is correct when no match (-1) was made. If True, a mapping is correct when it equals a gold standard
+            target with an exactMatch or broadMatch predicate (and, when mapped_predicate_column is provided, the
+            mapped predicate equals the gold standard predicate).
         source_ids: Optional list of source concept IDs to evaluate. If None, evaluate all.
 
     Returns:
@@ -75,12 +83,26 @@ def evaluate(
             map_method = row[mapped_method_column]
         else:
             map_method = "unknown"
-        is_correct = (
-            (mapped_concept_id == gold_target_concept_id and gold_predicate == EXACT_MATCH)
-            or (mapped_concept_id == gold_target_concept_id_b and gold_predicate_b == EXACT_MATCH)
-            or (mapped_concept_id == -1 and gold_predicate == BROAD_MATCH)
-            or (mapped_concept_id == -1 and gold_predicate_b == BROAD_MATCH)
-        )
+        mapped_predicate = None
+        if mapped_predicate_column and mapped_predicate_column in row and not pd.isna(row[mapped_predicate_column]):
+            mapped_predicate = row[mapped_predicate_column]
+        if accept_broad_matches:
+            is_correct = any(
+                mapped_concept_id == target_concept_id
+                and predicate in (EXACT_MATCH, BROAD_MATCH)
+                and (mapped_predicate is None or mapped_predicate == predicate)
+                for target_concept_id, predicate in [
+                    (gold_target_concept_id, gold_predicate),
+                    (gold_target_concept_id_b, gold_predicate_b),
+                ]
+            )
+        else:
+            is_correct = (
+                (mapped_concept_id == gold_target_concept_id and gold_predicate == EXACT_MATCH)
+                or (mapped_concept_id == gold_target_concept_id_b and gold_predicate_b == EXACT_MATCH)
+                or (mapped_concept_id == -1 and gold_predicate == BROAD_MATCH)
+                or (mapped_concept_id == -1 and gold_predicate_b == BROAD_MATCH)
+            )
         result_row = {
             SOURCE_ID: source_id,
             SOURCE_TERM: gold_entry.get(SOURCE_TERM),
@@ -101,6 +123,8 @@ def evaluate(
                 "is_correct": is_correct,
             }
         )
+        if mapped_predicate_column and mapped_predicate_column in row:
+            result_row[mapped_predicate_column] = mapped_predicate
         if mapped_rationale_column and mapped_rationale_column in row:
             result_row[mapped_rationale_column] = row[mapped_rationale_column]
 

@@ -2,6 +2,7 @@ __pycache__/
 *.pyc
 .venv/
 .env
+config.yml
 .vscode/
 .idea/
 logs/
@@ -22,3 +23,4 @@ sandbox/phoebe.py
 docs/snomed_ref_description.md
 sandbox/drug_results/
 sandbox/procedure_results/
+sandbox/device_results/

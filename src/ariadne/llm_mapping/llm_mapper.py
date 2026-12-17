@@ -36,6 +36,28 @@ _FINAL_MAPPING_MULTI_SCHEMA = {
     "additionalProperties": False,
 }
 
+_PREDICATE_PREFIX = re.compile(r"^\s*(exactMatch|broadMatch|noMatch)\s*:\s*", flags=re.IGNORECASE)
+_PREDICATES = {"exactmatch": "exactMatch", "broadmatch": "broadMatch", "nomatch": "noMatch"}
+
+
+def split_predicate(rationale: Optional[str]) -> Tuple[Optional[str], str]:
+    """
+    Splits a mapping predicate prefix ("exactMatch: ", "broadMatch: ", or "noMatch: ") off an LLM rationale. Prompts
+    that allow broader matches ask the LLM to start the justification with such a prefix.
+
+    Args:
+        rationale: The rationale returned by the LLM.
+
+    Returns:
+        A tuple of (predicate, remaining rationale). The predicate is None if the rationale has no prefix.
+    """
+    if not isinstance(rationale, str):
+        return None, ""
+    match = _PREDICATE_PREFIX.match(rationale)
+    if not match:
+        return None, rationale
+    return _PREDICATES[match.group(1).lower()], rationale[match.end():]
+
 
 class LlmMapper:
     def __init__(self, settings: LlmMapperSettings):

@@ -35,7 +35,7 @@ _this_dir = os.path.dirname(os.path.abspath(__file__)) if "__file__" in dir() el
 sys.path.insert(0, os.path.join(_this_dir, "..", "src"))
 
 from ariadne.utils.gen_ai_api import get_embedding_vectors
-from ariadne.utils.utils import get_environment_variable, get_project_root
+from ariadne.utils.utils import get_environment_variable, get_project_root, get_vocab_connection_string
 
 load_dotenv(get_project_root() / ".env")
 
@@ -75,10 +75,10 @@ def _vocab_schema() -> str:
 
 
 def _reader_user() -> str | None:
-    """Extract the username from VOCAB_CONNECTION_STRING (the read-only connection)."""
+    """Extract the username from the vocabulary (read-only) connection string."""
     from urllib.parse import urlparse, unquote
     try:
-        conn_str = get_environment_variable("VOCAB_CONNECTION_STRING")
+        conn_str = get_vocab_connection_string()
         parsed = urlparse(conn_str)
         return unquote(parsed.username) if parsed.username else None
     except Exception:
@@ -139,7 +139,7 @@ def create_tables(conn: psycopg.Connection, dim: int) -> None:
 # ---------------------------------------------------------------------------
 
 def load_attributes_from_db() -> pd.DataFrame:
-    engine = create_engine(get_environment_variable("VOCAB_CONNECTION_STRING"))
+    engine = create_engine(get_vocab_connection_string())
     schema = get_environment_variable("VOCAB_SCHEMA")
     rel_list = ", ".join(f"'{r}'" for r in SNOMED_RELATIONSHIPS)
     df = pd.read_sql(f"""
@@ -159,7 +159,7 @@ def load_attributes_from_db() -> pd.DataFrame:
 
 
 def load_reference_from_db(sample_size: int = REFERENCE_SAMPLE_SIZE) -> pd.DataFrame:
-    engine = create_engine(get_environment_variable("VOCAB_CONNECTION_STRING"))
+    engine = create_engine(get_vocab_connection_string())
     schema = get_environment_variable("VOCAB_SCHEMA")
     rel_list = ", ".join(f"'{r}'" for r in SNOMED_RELATIONSHIPS)
     df = pd.read_sql(f"""

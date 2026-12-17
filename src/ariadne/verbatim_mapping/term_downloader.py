@@ -41,7 +41,7 @@ import pyarrow.parquet as pq
 
 from ariadne.utils.logger import open_log
 from ariadne.utils.settings import VerbatimMappingSettings
-from ariadne.utils.utils import get_environment_variable
+from ariadne.utils.utils import get_environment_variable, get_vocab_connection_string
 
 load_dotenv()
 
@@ -92,6 +92,8 @@ def _create_query(engine: Engine, settings: VerbatimMappingSettings) -> Select:
             concept_names.c.concept_name,
             concept_names.c.vocabulary_id,
         ).join(concept_names, cs_alias.c.concept_id == concept_names.c.concept_id)
+        if filter_config.exclude_synonym_vocabularies:
+            query2 = query2.where(concept_names.c.vocabulary_id.not_in(filter_config.exclude_synonym_vocabularies))
 
         # Combine queries
         final_query = union_all(query1, query2)
@@ -155,7 +157,7 @@ def download_terms(settings: VerbatimMappingSettings) -> None:
 
     logging.info("Starting downloading terms")
 
-    engine = create_engine(get_environment_variable("VOCAB_CONNECTION_STRING"))
+    engine = create_engine(get_vocab_connection_string())
     query = _create_query(engine=engine, settings=settings)
 
     with engine.connect() as connection:

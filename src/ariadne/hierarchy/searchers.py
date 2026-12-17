@@ -22,7 +22,7 @@ from ariadne.hierarchy.types import (
 from ariadne.utils.config import load_hierarchy_settings
 from ariadne.utils.gen_ai_api import get_embedding_vectors
 from ariadne.utils.settings import HierarchySettings
-from ariadne.utils.utils import get_environment_variable
+from ariadne.utils.utils import get_environment_variable, get_vocab_connection_string
 
 logger = logging.getLogger(__name__)
 
@@ -88,7 +88,7 @@ class AbstractSnomedSearcher(ABC):
         if cfg is None:
             cfg = load_hierarchy_settings()
         self.cfg = cfg
-        conn_str = get_environment_variable("VOCAB_CONNECTION_STRING")
+        conn_str = get_vocab_connection_string()
         conn_str = conn_str.replace("+psycopg", "").replace("+psycopg2", "")
         self.connection = psycopg.connect(conn_str, autocommit=True)
         try:

@@ -110,6 +110,8 @@ class StandardConceptFilter:
     concept_class_ids: Optional[List[str]] = None
     include_classification_concepts: bool = False
     include_synonyms: bool = True
+    # Vocabularies whose synonyms are skipped, e.g. because they are abbreviated descriptors that drop qualifiers
+    exclude_synonym_vocabularies: Optional[List[str]] = None
     standard_concept: bool = True  # True → restrict to standard_concept = 'S'
 
 

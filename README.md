@@ -5,13 +5,14 @@
 
 **Ariadne** is a Python toolkit to harmonize source vocabularies into the OHDSI Standardized Vocabularies.
 
-It currently supports three workflows:
+It currently supports four workflows:
 
 - **Conditions:** exact matching and hierarchy matching (for identifying a parent concept when no exact standard match is available).
 - **Drugs:** prepares source codes for inserting into the OHDSI Boiler software as described [here](https://github.com/OHDSI/Vocabulary-v5.0/wiki/Community-contribution.-Drug-vocabularies).
 - **Procedures:** exact source-to-standard concept mapping for procedure vocabularies.
+- **Devices:** source-to-standard concept mapping for device terms, using the most specific standard concept available and falling back to the closest higher-level standard concept when no exact match exists.
 
-The toolkit is designed to be extensible, allowing for the addition of new workflows (e.g., measurements, devices) and mapping strategies as needed.
+The toolkit is designed to be extensible, allowing for the addition of new workflows (e.g., measurements) and mapping strategies as needed.
 
 
 ## Features
