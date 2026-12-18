@@ -6,6 +6,7 @@ from typing import Any, Dict, Iterable, List, Optional, Tuple
 
 import pandas as pd
 
+from ariadne.simple_hierarchy.decision_model_parent_filter import DecisionModelParentFilter
 from ariadne.simple_hierarchy.hyde_parent_proposer import HydeParentProposer
 from ariadne.simple_hierarchy.llm_parent_reviewer import LlmParentReviewer
 from ariadne.simple_hierarchy.vocabulary_hierarchy import lowest_level_concepts
@@ -19,6 +20,8 @@ POOL_COLUMNS = [
     "match_rank",
     "origin",
     "hyde_query",
+    "dm_probability",
+    "dm_filtered",
     "approved",
     "relationship",
 ]
@@ -44,6 +47,7 @@ class SimpleHierarchyMapper:
         reviewer: LlmParentReviewer,
         settings: SimpleHierarchySettings,
         proposer: Optional[HydeParentProposer] = None,
+        parent_filter: Optional[DecisionModelParentFilter] = None,
     ):
         self.searcher = searcher
         self.hierarchy = hierarchy
@@ -53,6 +57,9 @@ class SimpleHierarchyMapper:
         if settings.hyde.enabled and proposer is None:
             raise ValueError("simple_hierarchy.hyde.enabled requires a HydeParentProposer")
         self.proposer = proposer
+        if settings.parent_filter.enabled and parent_filter is None:
+            raise ValueError("simple_hierarchy.parent_filter.enabled requires a DecisionModelParentFilter")
+        self.parent_filter = parent_filter if settings.parent_filter.enabled else None
         self.search_cache_folder = Path(settings.output_folder) / "search_cache"
         self.search_cache_folder.mkdir(parents=True, exist_ok=True)
 
@@ -186,7 +193,20 @@ class SimpleHierarchyMapper:
         excluded = {int(i) for i in (exclude_concept_ids or [])}
         pool, hyde_cost = self._build_pool_with_cost(source_id, source_term, excluded)
         context = self._candidate_context(pool, excluded)
-        approved, rationale, cost, relationships = self.reviewer.review(source_id, source_term, pool, context)
+        if self.parent_filter is not None:
+            probabilities = self.parent_filter.score(source_id, source_term, pool, context)
+            kept = set(self.parent_filter.keep(probabilities))
+            pool["dm_probability"] = pool["matched_concept_id"].map(probabilities)
+            pool["dm_filtered"] = ~pool["matched_concept_id"].isin(kept)
+            review_pool = pool[~pool["dm_filtered"]].reset_index(drop=True)
+        else:
+            review_pool = pool
+        if review_pool.empty:
+            approved, rationale, cost, relationships = [], "", 0.0, {}
+        else:
+            approved, rationale, cost, relationships = self.reviewer.review(
+                source_id, source_term, review_pool, context
+            )
         pairs = self.hierarchy.ancestor_descendant_pairs(approved)
         parents = lowest_level_concepts(approved, pairs)
         pool["approved"] = pool["matched_concept_id"].isin(approved)
@@ -201,6 +221,7 @@ class SimpleHierarchyMapper:
             "relationships": relationships,
             "cost": cost + hyde_cost,
         }
+
     def map_terms(
         self,
         terms: pd.DataFrame,

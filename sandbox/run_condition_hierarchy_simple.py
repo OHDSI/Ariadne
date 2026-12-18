@@ -10,6 +10,7 @@ from ariadne.evaluation.simple_hierarchy_evaluator import (
     evaluate_pool_recall,
     evaluate_simple_hierarchy,
 )
+from ariadne.simple_hierarchy.decision_model_parent_filter import DecisionModelParentFilter
 from ariadne.simple_hierarchy.hyde_parent_proposer import HydeParentProposer
 from ariadne.simple_hierarchy.llm_parent_reviewer import LlmParentReviewer
 from ariadne.simple_hierarchy.simple_hierarchy_mapper import SimpleHierarchyMapper, results_to_frames
@@ -27,7 +28,7 @@ def main():
 
     config = ConfigSimpleHierarchy()
     settings = config.simple_hierarchy
-    settings.max_terms = 25  # testing only; remove to use simple_hierarchy.max_terms from the config
+    #settings.max_terms = 25  # testing only; remove to use simple_hierarchy.max_terms from the config
     output_folder = Path(settings.output_folder)
     output_folder.mkdir(parents=True, exist_ok=True)
 
@@ -45,12 +46,18 @@ def main():
         if settings.hyde.enabled
         else None
     )
+    parent_filter = (
+        DecisionModelParentFilter(settings.parent_filter, str(output_folder / "dm_cache"))
+        if settings.parent_filter.enabled
+        else None
+    )
     mapper = SimpleHierarchyMapper(
         searcher=HecateConceptSearcher(config.hecate_search),
         hierarchy=hierarchy,
         reviewer=LlmParentReviewer(settings.system_prompt, str(output_folder / "llm_cache")),
         settings=settings,
         proposer=proposer,
+        parent_filter=parent_filter,
     )
     results = mapper.map_terms(terms)
 

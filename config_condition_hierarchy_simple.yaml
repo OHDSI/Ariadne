@@ -40,6 +40,25 @@ simple_hierarchy:
   # Limit the number of terms for quick runs; null = all
   max_terms: null
   max_workers: 4
+  # Decision-model pre-filter: before the LLM review, every pooled candidate gets a Noul question ("is this concept
+  # equivalent to or an ancestor of the source term?"). Candidates with P < threshold are not sent to the LLM.
+  # Needs DECISION_MODEL, DECISION_MODEL_ENDPOINT and DECISION_MODEL_API_KEY. Probabilities are cached in
+  # <output_folder>/dm_cache, so the threshold can be changed without new API calls.
+  parent_filter:
+    enabled: true
+    threshold: 0.10
+    max_questions_per_request: 25
+    timeout_seconds: 30
+    max_retries: 3
+    long_context: false
+    # {name} is replaced by the candidate parent's name
+    question: 'In the SNOMED CT hierarchy, is SNOMED concept ("{name}") equivalent to the source term, or a direct or indirect IS-A ancestor of it?'
+    guidance: Use official SNOMED CT taxonomy and modeling conventions rather than everyday clinical phrasing.
+    criteria_true: >-
+      Under SNOMED CT modeling conventions, "{name}" is equivalent to the source term or a direct or indirect IS-A
+      ancestor of it.
+    criteria_false: >-
+      Under SNOMED CT modeling conventions, "{name}" is neither equivalent to the source term nor an ancestor of it.
   # HyDE mode: retrieve a few similar concepts, let the LLM propose hypothetical parents (using the similar
   # concepts and their direct parents as examples), search each proposal, then continue as usual.
   # When enabled, only hyde.initial_candidates similar concepts are used instead of max_candidates.

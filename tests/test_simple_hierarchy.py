@@ -9,6 +9,8 @@ from ariadne.evaluation.simple_hierarchy_evaluator import (
     evaluate_pool_recall,
     evaluate_simple_hierarchy,
 )
+from ariadne.simple_hierarchy import decision_model_parent_filter as filter_module
+from ariadne.simple_hierarchy.decision_model_parent_filter import DecisionModelParentFilter
 from ariadne.simple_hierarchy import hyde_parent_proposer as hyde_module
 from ariadne.simple_hierarchy.hyde_parent_proposer import HydeParentProposer, clean_proposals
 from ariadne.simple_hierarchy import llm_parent_reviewer as reviewer_module
@@ -16,7 +18,7 @@ from ariadne.simple_hierarchy.llm_parent_reviewer import LlmParentReviewer
 from ariadne.simple_hierarchy.simple_hierarchy_mapper import SimpleHierarchyMapper, results_to_frames
 from ariadne.simple_hierarchy.vocabulary_hierarchy import lowest_level_concepts
 from ariadne.utils.config_simple_hierarchy import ConfigSimpleHierarchy
-from ariadne.utils.settings import ConceptFilterSettings, HydeSettings, SimpleHierarchySettings
+from ariadne.utils.settings import ConceptFilterSettings, HydeSettings, ParentFilterSettings, SimpleHierarchySettings
 
 # 1 -> 2 -> 3 (source) ; 1 -> 4 ; 5 unrelated. Edges are (ancestor, descendant).
 PAIRS = {(1, 2), (1, 3), (2, 3), (1, 4)}
@@ -344,3 +346,59 @@ def test_downstream_steps_use_the_configured_filter(tmp_path, monkeypatch):
 def test_repo_config_shares_the_hecate_filter():
     config = ConfigSimpleHierarchy()
     assert config.simple_hierarchy.filter is config.hecate_search.filter
+
+def _fake_noul(monkeypatch, probabilities, calls=None):
+    def fake(state, questions, **kwargs):
+        if calls is not None:
+            calls.append(list(questions))
+        return {"answers": {key: {"noul": probabilities[int(key[1:])]} for key in questions}}
+
+    monkeypatch.setattr(filter_module, "get_decision_model_response", fake)
+
+
+def test_parent_filter_drops_low_probability_candidates(tmp_path, monkeypatch):
+    llm_calls, dm_calls = [], []
+    _fake_llm(monkeypatch, [1, 2], llm_calls)
+    _fake_noul(monkeypatch, {1: 0.9, 2: 0.10, 4: 0.05, 5: 0.0}, dm_calls)
+    settings = _settings(tmp_path, parent_filter=ParentFilterSettings(enabled=True))
+    mapper = SimpleHierarchyMapper(
+        FakeSearcher(SEARCH),
+        FakeHierarchy(),
+        LlmParentReviewer("sys", str(tmp_path / "llm")),
+        settings,
+        parent_filter=DecisionModelParentFilter(settings.parent_filter, str(tmp_path / "dm")),
+    )
+    result = mapper.map_term(3, "Source", {3})
+    # Only 1 and 2 (P >= 0.10) reach the LLM
+    assert "`Side`" not in llm_calls[0] and "`Other`" not in llm_calls[0] and "`Mid`" in llm_calls[0]
+    pool = result["pool"].set_index("matched_concept_id")
+    assert pool["dm_filtered"].to_dict() == {1: False, 2: False, 4: True, 5: True}
+    assert pool.loc[4, "dm_probability"] == 0.05
+    assert result["parent_concept_ids"] == [2]
+
+    # Cached probabilities: no second API call; a stricter threshold needs no new call either
+    settings.parent_filter.threshold = 0.5
+    _fake_llm(monkeypatch, [1], llm_calls)
+    again = mapper.map_term(3, "Source", {3})
+    assert len(dm_calls) == 1
+    assert again["pool"]["dm_filtered"].tolist().count(False) == 1
+
+    gold = pd.DataFrame({"source_concept_id": [3, 3], "source_term": ["Source"] * 2, "target_concept_id": [2, 4]})
+    per_term, summary = evaluate_pool_recall(result["pool"], gold)
+    assert per_term.loc[0, "gold_filtered_out"] == 1 and per_term.loc[0, "recall_after_filter"] == 0.5
+    parents, pool_df = results_to_frames([result])
+    detail = evaluate_parent_detail(parents, pool_df, gold).set_index("parent_concept_id")
+    assert bool(detail.loc[4, "dm_filtered"]) and detail.loc[4, "dm_probability"] == 0.05
+
+
+def test_parent_filter_error_propagates_and_requires_instance(tmp_path, monkeypatch):
+    def fail(state, questions, **kwargs):
+        raise filter_module.DecisionModelApiError("down")
+
+    monkeypatch.setattr(filter_module, "get_decision_model_response", fail)
+    settings = ParentFilterSettings(enabled=True)
+    pool = pd.DataFrame({"matched_concept_id": [1], "matched_concept_name": ["Root"]})
+    with pytest.raises(filter_module.ParentFilterError):
+        DecisionModelParentFilter(settings, str(tmp_path)).score(3, "Source", pool)
+    with pytest.raises(ValueError):
+        SimpleHierarchyMapper(FakeSearcher(SEARCH), FakeHierarchy(), None, _settings(tmp_path, parent_filter=settings))

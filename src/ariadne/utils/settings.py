@@ -501,6 +501,38 @@ class HydeSettings:
 
 
 @dataclass
+class ParentFilterSettings:
+    """Decision-model pre-filter of the simple hierarchy workflow: drops easy-negative candidate parents (Noul
+    questions) before the LLM review. ``{name}`` in the templates is replaced by the candidate parent's name."""
+
+    enabled: bool = False
+    # Candidates with P(valid parent) < threshold are not sent to the LLM
+    threshold: float = 0.10
+    max_questions_per_request: int = 25
+    question: str = (
+        'In the SNOMED CT hierarchy, is SNOMED concept ("{name}") equivalent to the source term, or a direct or '
+        "indirect IS-A ancestor of it?"
+    )
+    guidance: str = "Use official SNOMED CT taxonomy and modeling conventions rather than everyday clinical phrasing."
+    criteria_true: str = (
+        'Under SNOMED CT modeling conventions, "{name}" is equivalent to the source term or a direct or indirect '
+        "IS-A ancestor of it."
+    )
+    criteria_false: str = (
+        'Under SNOMED CT modeling conventions, "{name}" is neither equivalent to the source term nor an ancestor of it.'
+    )
+    timeout_seconds: float = 30
+    max_retries: int = 3
+    long_context: bool = False
+
+    def __post_init__(self) -> None:
+        if not 0.0 <= self.threshold <= 1.0:
+            raise ValueError("simple_hierarchy.parent_filter.threshold must be between 0 and 1.")
+        if self.max_questions_per_request < 1:
+            raise ValueError("simple_hierarchy.parent_filter.max_questions_per_request must be >= 1.")
+
+
+@dataclass
 class SimpleHierarchySettings:
     """Everything the simple vector-search + LLM parent placement workflow needs."""
 
@@ -514,6 +546,7 @@ class SimpleHierarchySettings:
     max_workers: int = 4
     system_prompt: str = ""
     hyde: HydeSettings = field(default_factory=HydeSettings)
+    parent_filter: ParentFilterSettings = field(default_factory=ParentFilterSettings)
     # Context shown to the reviewer with every candidate parent: direct parents, synonyms and children
     max_synonyms: int = 5
     max_children: int = 5

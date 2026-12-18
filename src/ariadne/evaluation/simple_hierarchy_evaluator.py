@@ -140,10 +140,19 @@ def evaluate_parent_detail(
             "pool_hyde_query": pool_row.get("hyde_query", "") if pool_row else "",
             "llm_approved": bool(pool_row.get("approved", False)) if pool_row else False,
             "llm_relationship": pool_row.get("relationship", "") if pool_row else "",
+            "dm_probability": pool_row.get("dm_probability") if pool_row else None,
+            "dm_filtered": bool(pool_row.get("dm_filtered", False)) if pool_row else False,
         }
         rows.append(row)
     detail = pd.DataFrame(rows)
-    optional = {"pool_origin": "origin", "pool_hyde_query": "hyde_query", "llm_approved": "approved", "llm_relationship": "relationship"}
+    optional = {
+        "pool_origin": "origin",
+        "pool_hyde_query": "hyde_query",
+        "llm_approved": "approved",
+        "llm_relationship": "relationship",
+        "dm_probability": "dm_probability",
+        "dm_filtered": "dm_filtered",
+    }
     return detail.drop(columns=[c for c, source in optional.items() if source not in pool.columns])
 
 
@@ -158,21 +167,42 @@ def evaluate_pool_recall(pool: pd.DataFrame, gold_standard: pd.DataFrame) -> Tup
         A per-term DataFrame (``pool_size``, ``gold_in_pool``, ``pool_recall``) and the macro-averaged recall.
     """
     pooled = {sid: set(g["matched_concept_id"].astype(int)) for sid, g in pool.groupby("source_concept_id")}
+    has_filter = "dm_filtered" in pool.columns
+    reviewed = (
+        {
+            sid: set(g.loc[~g["dm_filtered"].astype(bool), "matched_concept_id"].astype(int))
+            for sid, g in pool.groupby("source_concept_id")
+        }
+        if has_filter
+        else pooled
+    )
     rows = []
     for source_id, group in gold_standard.groupby("source_concept_id"):
         gold = set(group["target_concept_id"].astype(int))
         in_pool = pooled.get(source_id, set())
-        rows.append(
-            {
-                "source_concept_id": source_id,
-                "pool_size": len(in_pool),
-                "gold_in_pool": len(gold & in_pool),
-                "pool_recall": len(gold & in_pool) / len(gold) if gold else 0.0,
-            }
-        )
-    per_term = pd.DataFrame(rows, columns=["source_concept_id", "pool_size", "gold_in_pool", "pool_recall"])
+        row = {
+            "source_concept_id": source_id,
+            "pool_size": len(in_pool),
+            "gold_in_pool": len(gold & in_pool),
+            "pool_recall": len(gold & in_pool) / len(gold) if gold else 0.0,
+        }
+        if has_filter:
+            sent = reviewed.get(source_id, set())
+            row["sent_to_llm"] = len(sent)
+            row["gold_sent_to_llm"] = len(gold & sent)
+            row["gold_filtered_out"] = len((gold & in_pool) - sent)
+            row["recall_after_filter"] = len(gold & sent) / len(gold) if gold else 0.0
+        rows.append(row)
+    columns = ["source_concept_id", "pool_size", "gold_in_pool", "pool_recall"]
+    if has_filter:
+        columns += ["sent_to_llm", "gold_sent_to_llm", "gold_filtered_out", "recall_after_filter"]
+    per_term = pd.DataFrame(rows, columns=columns)
     summary = {
         "macro_pool_recall": float(per_term["pool_recall"].mean()) if not per_term.empty else 0.0,
         "mean_pool_size": float(per_term["pool_size"].mean()) if not per_term.empty else 0.0,
     }
+    if has_filter and not per_term.empty:
+        summary["macro_recall_after_filter"] = float(per_term["recall_after_filter"].mean())
+        summary["mean_sent_to_llm"] = float(per_term["sent_to_llm"].mean())
+        summary["gold_filtered_out"] = int(per_term["gold_filtered_out"].sum())
     return per_term, summary
