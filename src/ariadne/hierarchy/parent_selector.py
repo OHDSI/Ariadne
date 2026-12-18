@@ -1,32 +1,20 @@
-"""Stated parent selection for new SNOMED CT clinical concepts.
+"""Candidate stated parents for new SNOMED CT clinical concepts.
 
 The RF2 exporter writes new concepts as sufficiently defined, so the classifier can infer fully
 defined supertypes from the attributes but never primitive ones. The stated parent therefore has to
 be a primitive concept, ideally the proximal primitive parent.
 
-Allowed parents are the primitive SNOMED descendants of ``root_concept_id`` (Clinical finding); the
-root itself is the fallback.
+This module proposes candidate parents; :mod:`ariadne.hierarchy.llm_parent_selector` lets an LLM
+choose among them. Allowed parents are the primitive SNOMED descendants of ``root_concept_id``
+(Clinical finding).
 
-Algorithm, per source term
---------------------------
-1. Neighbours: the ``num_neighbours`` most similar standard SNOMED concepts (embedding search) with
-   ``similarity >= min_similarity``. With ``exclude_source_descendants`` the source concept and its
-   descendants are dropped first, because they would not exist for a genuinely new concept.
-2. Candidates: the primitive ancestors of each neighbour (the neighbour itself excluded).
-3. Support: the similarity-weighted share of neighbours below each candidate.
-4. Selection: candidates with ``support >= min_support``, minus any candidate that is an ancestor of
-   another qualifying candidate, deepest first (``min_levels_of_separation`` from the root), capped
-   at ``max_parents``. When neighbours agree this is their proximal primitive parent; when they
-   disagree it is an intermediate primitive.
-5. Fallback: the root when no candidate qualifies.
-
-Usage::
-
-    with psycopg.connect(conn_str) as conn:
-        stated_parents, details = build_stated_parents_map(
-            raw_results, conn, schema, config.hierarchy.parent_selection
-        )
-    # stated_parents: {source_concept_id (or source_key): [parent_sctid, ...]}
+Per source term
+---------------
+1. Neighbours: the ``num_neighbours`` most similar standard SNOMED concepts (embedding search,
+   cached in ``neighbour_cache_file``). With ``exclude_source_descendants`` the source concept and
+   its descendants are dropped first, because they would not exist for a genuinely new concept.
+2. Candidates: the proximal primitive parents of each neighbour.
+3. Ranking: by number of supporting neighbours, then depth, then similarity-weighted support.
 """
 from __future__ import annotations
 
@@ -36,9 +24,8 @@ import os
 import threading
 from collections import defaultdict
 from dataclasses import dataclass, field
-from typing import Iterable, Sequence
+from typing import Any, Iterable, Mapping, Sequence
 
-import pandas as pd
 import psycopg
 from psycopg import sql
 
@@ -47,8 +34,6 @@ from ariadne.utils.settings import ConceptFilterSettings, ParentSelectionConfig,
 from ariadne.vector_search.pgvector_concept_searcher import PgvectorConceptSearcher
 
 logger = logging.getLogger(__name__)
-
-_SUPPORT_TOLERANCE = 1e-9
 
 
 @dataclass(frozen=True)
@@ -67,12 +52,6 @@ class PrimitiveConcept:
     depth: int
 
 
-@dataclass(frozen=True)
-class ParentCandidate:
-    concept: PrimitiveConcept
-    support: float
-
-
 @dataclass
 class PrimitiveAncestry:
     """Strict primitive ancestors per concept, restricted to the allowed parent set."""
@@ -85,7 +64,7 @@ class PrimitiveAncestry:
 
 
 # ---------------------------------------------------------------------------
-# Selection (pure)
+# Candidates (pure)
 # ---------------------------------------------------------------------------
 
 
@@ -95,45 +74,58 @@ def most_specific(concept_ids: Iterable[int], ancestry: PrimitiveAncestry) -> se
     return {a for a in ids if not any(ancestry.is_ancestor(a, b) for b in ids if b != a)}
 
 
-def select_primitive_parents(
-    neighbours: Sequence[Neighbour],
-    ancestry: PrimitiveAncestry,
-    *,
-    min_support: float,
-    max_parents: int,
-) -> list[ParentCandidate]:
-    """Pick the deepest primitive ancestors shared by enough of the neighbours.
-
-    Args:
-        neighbours: Usable neighbours (already filtered for exclusions and similarity).
-        ancestry: Primitive ancestors of the neighbours and of every candidate parent.
-        min_support: Minimum similarity-weighted share of neighbours below a candidate.
-        max_parents: Maximum number of parents returned.
-
-    Returns:
-        Parents ordered deepest first, then by support. Empty when nothing qualifies.
-    """
-    total = sum(n.similarity for n in neighbours)
-    if total <= 0:
-        return []
-
-    weight: dict[int, float] = defaultdict(float)
-    for neighbour in neighbours:
-        for parent_id in ancestry.ancestors.get(neighbour.concept_id, ()):
-            weight[parent_id] += neighbour.similarity
-
-    qualifying = {pid for pid, w in weight.items() if w / total >= min_support - _SUPPORT_TOLERANCE}
-    ranked = sorted(
-        most_specific(qualifying, ancestry),
-        key=lambda pid: (-ancestry.concepts[pid].depth, -weight[pid], pid),
-    )
-    return [ParentCandidate(ancestry.concepts[pid], weight[pid] / total) for pid in ranked[:max_parents]]
-
-
 def proximal_primitive_parents(concept_id: int, ancestry: PrimitiveAncestry) -> list[PrimitiveConcept]:
     """Proximal primitive parents of an existing concept, deepest first."""
     parent_ids = most_specific(ancestry.ancestors.get(concept_id, ()), ancestry)
     return sorted((ancestry.concepts[pid] for pid in parent_ids), key=lambda c: (-c.depth, c.concept_id))
+
+
+def rank_parent_candidates(neighbours: Sequence[Neighbour], ancestry: PrimitiveAncestry) -> list[dict[str, Any]]:
+    """Rank the proximal primitive parents of *neighbours* as candidate stated parents.
+
+    Returns:
+        One row per candidate, ordered by supporting-neighbour count, depth and similarity-weighted
+        support (``support_rank`` 1 = best). ``support`` is the share of the neighbours' total
+        similarity that sits directly below the candidate.
+    """
+    total_similarity = sum(n.similarity for n in neighbours)
+    weight: dict[int, float] = defaultdict(float)
+    supporters: dict[int, set[int]] = defaultdict(set)
+    concept_name: dict[int, str] = {}
+    for neighbour in neighbours:
+        for parent in proximal_primitive_parents(neighbour.concept_id, ancestry):
+            weight[parent.concept_id] += neighbour.similarity
+            supporters[parent.concept_id].add(neighbour.concept_id)
+            concept_name[neighbour.concept_id] = neighbour.concept_name
+
+    rows = []
+    for parent_id, w in weight.items():
+        concept = ancestry.concepts[parent_id]
+        support = (w / total_similarity) if total_similarity > 0 else 0.0
+        support_names = [concept_name[nid] for nid in sorted(supporters[parent_id], key=lambda nid: concept_name[nid])]
+        rows.append(
+            {
+                "candidate_concept_id": parent_id,
+                "candidate_concept_code": concept.concept_code,
+                "candidate_concept_name": concept.concept_name,
+                "candidate_depth": concept.depth,
+                "support": support,
+                "weight": w,
+                "n_supporting_neighbours": len(supporters[parent_id]),
+                "supporting_neighbours": support_names,
+            }
+        )
+    rows.sort(
+        key=lambda r: (
+            -r["n_supporting_neighbours"],
+            -r["candidate_depth"],
+            -r["support"],
+            r["candidate_concept_id"],
+        )
+    )
+    for i, row in enumerate(rows, start=1):
+        row["support_rank"] = i
+    return rows
 
 
 # ---------------------------------------------------------------------------
@@ -226,18 +218,6 @@ def fetch_descendants(
     return result
 
 
-def fetch_root_concept(conn: psycopg.Connection, schema: str, settings: ParentSelectionConfig) -> PrimitiveConcept:
-    query = sql.SQL("SELECT concept_code, concept_name FROM {schema}.concept WHERE concept_id = %s").format(
-        schema=sql.Identifier(schema)
-    )
-    with conn.cursor() as cur:
-        cur.execute(query, (settings.root_concept_id,))
-        row = cur.fetchone()
-    if row is None:
-        raise ValueError(f"Root concept {settings.root_concept_id} not found in {schema}.concept.")
-    return PrimitiveConcept(settings.root_concept_id, str(row[0]), row[1], 0)
-
-
 # ---------------------------------------------------------------------------
 # Neighbour retrieval
 # ---------------------------------------------------------------------------
@@ -323,53 +303,30 @@ def retrieve_neighbours(terms: Sequence[str], settings: ParentSelectionConfig) -
     return {term: cache[term] for term in terms}
 
 
-# ---------------------------------------------------------------------------
-# Public API
-# ---------------------------------------------------------------------------
-
-
-def _source_term(entry: dict) -> str:
-    return str(entry.get("source_term") or "")
-
-
-def _source_key(entry: dict) -> int | str | None:
-    sid = entry.get("source_concept_id")
-    if sid is not None and not (isinstance(sid, float) and pd.isna(sid)):
-        return int(sid)
-    return entry.get("source_key")
-
-
-def build_stated_parents_map(
-    raw_results: list[dict],
+def usable_neighbours(
+    entries: Sequence[tuple[int | str, str]],
+    neighbours: Mapping[str, Sequence[Neighbour]],
     conn: psycopg.Connection,
     schema: str,
     settings: ParentSelectionConfig,
-    *,
-    neighbours: dict[str, list[Neighbour]] | None = None,
-) -> tuple[dict[int | str, list[str]], pd.DataFrame]:
-    """Select stated parents for every entry of the hierarchy pipeline results.
+) -> dict[int | str, list[Neighbour]]:
+    """Keep the ``num_neighbours`` best neighbours per source.
 
     Args:
-        raw_results: Result dicts from ``process_hierarchy`` (``hierarchy_results_raw.json``). Uses
-            ``source_concept_id`` (or ``source_key``) and ``source_term``.
+        entries: ``(source_key, source_term)`` pairs; integer keys are OMOP concept_ids.
+        neighbours: ``{source_term: [Neighbour, ...]}`` ordered by similarity (``retrieve_neighbours``).
         conn: Open psycopg connection to the vocabulary database.
         schema: OHDSI Vocabularies schema name.
         settings: ``config.hierarchy.parent_selection``.
-        neighbours: Pre-computed ``{source_term: [Neighbour, ...]}``; searched (and cached) when omitted.
 
     Returns:
-        ``(stated_parents, details)``. *stated_parents* maps each source key to parent SCTIDs, as
-        expected by ``export_to_rf2(stated_parent=...)``. *details* has one row per selected parent
-        with its support, depth and whether it is the fallback.
+        ``{source_key: [Neighbour, ...]}``. With ``exclude_source_descendants`` the source concept and
+        its descendants are skipped for integer keys.
     """
-    entries = [(key, _source_term(e)) for e in raw_results if (key := _source_key(e)) is not None]
-    if neighbours is None:
-        neighbours = retrieve_neighbours([term for _, term in entries], settings)
-
     excluded: dict[int, set[int]] = defaultdict(set)
     if settings.exclude_source_descendants:
         source_ids = [key for key, _ in entries if isinstance(key, int)]
-        pool_ids = {n.concept_id for hits in neighbours.values() for n in hits}
+        pool_ids = {n.concept_id for _, term in entries for n in neighbours.get(term, [])}
         excluded = fetch_descendants(source_ids, pool_ids, conn, schema)
         for sid in source_ids:
             excluded.setdefault(sid, set()).add(sid)
@@ -377,47 +334,5 @@ def build_stated_parents_map(
     usable: dict[int | str, list[Neighbour]] = {}
     for key, term in entries:
         skip = excluded.get(key, set()) if isinstance(key, int) else set()
-        usable[key] = [
-            n for n in neighbours.get(term, []) if n.concept_id not in skip and n.similarity >= settings.min_similarity
-        ][: settings.num_neighbours]
-
-    ancestry = fetch_primitive_ancestry(
-        {n.concept_id for hits in usable.values() for n in hits}, conn, schema, settings
-    )
-    root = fetch_root_concept(conn, schema, settings)
-
-    stated_parents: dict[int | str, list[str]] = {}
-    rows = []
-    for key, term in entries:
-        parents = select_primitive_parents(
-            usable[key], ancestry, min_support=settings.min_support, max_parents=settings.max_parents
-        )
-        if not parents:
-            parents = [ParentCandidate(root, 0.0)]
-        is_fallback = all(p.concept.concept_id == root.concept_id for p in parents)
-        stated_parents[key] = [p.concept.concept_code for p in parents]
-        for rank, parent in enumerate(parents, start=1):
-            rows.append(
-                {
-                    "source_concept_id": key,
-                    "source_term": term,
-                    "parent_rank": rank,
-                    "parent_concept_id": parent.concept.concept_id,
-                    "parent_concept_code": parent.concept.concept_code,
-                    "parent_concept_name": parent.concept.concept_name,
-                    "parent_depth": parent.concept.depth,
-                    "support": round(parent.support, 4),
-                    "num_neighbours": len(usable[key]),
-                    "is_fallback": is_fallback,
-                }
-            )
-
-    details = pd.DataFrame(rows)
-    fallback_count = int(details.drop_duplicates("source_concept_id")["is_fallback"].sum()) if rows else 0
-    logger.info(
-        "Stated parents: %d terms with a primitive parent below the root, %d fell back to %s.",
-        len(stated_parents) - fallback_count,
-        fallback_count,
-        root.concept_name,
-    )
-    return stated_parents, details
+        usable[key] = [n for n in neighbours.get(term, []) if n.concept_id not in skip][: settings.num_neighbours]
+    return usable

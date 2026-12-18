@@ -4,6 +4,8 @@ import pandas as pd
 import pytest
 import yaml
 
+from conftest import BY_SITE, CF, DISEASE, LARYNX, NEOPLASM, make_parent_ancestry
+
 from ariadne.evaluation import stated_parent_evaluator as evaluator
 from ariadne.hierarchy import parent_selector as ps
 from ariadne.hierarchy.parent_selector import (
@@ -11,93 +13,29 @@ from ariadne.hierarchy.parent_selector import (
     PrimitiveAncestry,
     PrimitiveConcept,
     proximal_primitive_parents,
-    select_primitive_parents,
+    rank_parent_candidates,
 )
+from ariadne.hierarchy.semantic_tagger import ConceptInfo
 from ariadne.utils.settings import HierarchySettings, ParentSelectionConfig, build_dataclass
-
-# Toy allowed parent set (primitives) and fully defined neighbours:
-#
-#   1 Clinical finding (root)
-#   ├── 2 Disease
-#   │   ├── 3 Disorder of larynx      ← 101, 102
-#   │   └── 4 Neoplastic disease      ← 103
-#   └── 5 Finding by site             ← 104
-CF, DISEASE, LARYNX, NEOPLASM, BY_SITE = 1, 2, 3, 4, 5
-PRIMITIVES = {
-    CF: PrimitiveConcept(CF, "404684003", "Clinical finding", 0),
-    DISEASE: PrimitiveConcept(DISEASE, "64572001", "Disease", 1),
-    LARYNX: PrimitiveConcept(LARYNX, "1003", "Disorder of larynx", 2),
-    NEOPLASM: PrimitiveConcept(NEOPLASM, "1004", "Neoplastic disease", 2),
-    BY_SITE: PrimitiveConcept(BY_SITE, "1005", "Finding by site", 1),
-}
-ANCESTORS = {
-    CF: set(),
-    DISEASE: {CF},
-    LARYNX: {CF, DISEASE},
-    NEOPLASM: {CF, DISEASE},
-    BY_SITE: {CF},
-    101: {CF, DISEASE, LARYNX},
-    102: {CF, DISEASE, LARYNX},
-    103: {CF, DISEASE, NEOPLASM},
-    104: {CF, BY_SITE},
-}
 
 
 @pytest.fixture
 def ancestry() -> PrimitiveAncestry:
-    return PrimitiveAncestry(concepts=dict(PRIMITIVES), ancestors={k: set(v) for k, v in ANCESTORS.items()})
+    return make_parent_ancestry()
 
 
 def nb(concept_id: int, similarity: float = 0.9) -> Neighbour:
     return Neighbour(concept_id, f"c{concept_id}", similarity)
 
 
-def ids(parents) -> list[int]:
-    return [p.concept.concept_id for p in parents]
+def make_settings(**overrides) -> ParentSelectionConfig:
+    values = {"num_neighbours": 3, "candidate_pool_size": 10, "neighbour_cache_file": "", "llm_response_folder": "",
+              "semantic_tag_response_folder": ""}
+    values.update(overrides)
+    return ParentSelectionConfig(**values)
 
 
-# ── select_primitive_parents ────────────────────────────────────────────────
-
-
-def test_agreeing_neighbours_give_proximal_primitive_without_its_ancestors(ancestry):
-    parents = select_primitive_parents([nb(101), nb(102)], ancestry, min_support=0.5, max_parents=2)
-    assert ids(parents) == [LARYNX]
-    assert parents[0].support == pytest.approx(1.0)
-
-
-def test_split_neighbours_fall_back_to_shared_intermediate_primitive(ancestry):
-    parents = select_primitive_parents([nb(101), nb(103)], ancestry, min_support=0.67, max_parents=2)
-    assert ids(parents) == [DISEASE]
-
-
-def test_low_threshold_keeps_both_branches_up_to_max_parents(ancestry):
-    neighbours = [nb(101, 0.9), nb(103, 0.8)]
-    assert set(ids(select_primitive_parents(neighbours, ancestry, min_support=0.4, max_parents=2))) == {
-        LARYNX,
-        NEOPLASM,
-    }
-    # Same depth: higher support wins the single slot.
-    assert ids(select_primitive_parents(neighbours, ancestry, min_support=0.4, max_parents=1)) == [LARYNX]
-
-
-def test_deepest_parent_comes_first(ancestry):
-    parents = select_primitive_parents([nb(104, 0.9), nb(101, 0.8)], ancestry, min_support=0.4, max_parents=2)
-    assert ids(parents) == [LARYNX, BY_SITE]
-
-
-def test_unrelated_neighbours_only_share_the_root(ancestry):
-    parents = select_primitive_parents([nb(101), nb(104)], ancestry, min_support=0.67, max_parents=2)
-    assert ids(parents) == [CF]
-
-
-def test_primitive_neighbour_votes_for_its_ancestors_not_itself(ancestry):
-    parents = select_primitive_parents([nb(LARYNX)], ancestry, min_support=0.5, max_parents=2)
-    assert ids(parents) == [DISEASE]
-
-
-def test_no_neighbours_or_neighbours_outside_root_select_nothing(ancestry):
-    assert select_primitive_parents([], ancestry, min_support=0.5, max_parents=2) == []
-    assert select_primitive_parents([nb(999)], ancestry, min_support=0.5, max_parents=2) == []
+# ── candidates ──────────────────────────────────────────────────────────────
 
 
 def test_proximal_primitive_parents(ancestry):
@@ -105,70 +43,63 @@ def test_proximal_primitive_parents(ancestry):
     assert proximal_primitive_parents(CF, ancestry) == []
 
 
-# ── build_stated_parents_map ────────────────────────────────────────────────
+def test_candidates_are_proximal_parents_ranked_by_supporters_then_depth(ancestry):
+    neighbours = [nb(104, 0.95), nb(103, 0.9), nb(102, 0.8), nb(101, 0.7)]
+
+    rows = rank_parent_candidates(neighbours, ancestry)
+
+    assert [r["candidate_concept_id"] for r in rows] == [LARYNX, NEOPLASM, BY_SITE]
+    assert [r["support_rank"] for r in rows] == [1, 2, 3]
+    larynx = rows[0]
+    assert larynx["n_supporting_neighbours"] == 2
+    assert larynx["supporting_neighbours"] == ["c101", "c102"]
+    assert larynx["support"] == pytest.approx(1.5 / 3.35)
 
 
-@pytest.fixture
-def patched_vocab(monkeypatch, ancestry):
+def test_primitive_neighbour_proposes_its_parent_not_itself(ancestry):
+    assert [r["candidate_concept_id"] for r in rank_parent_candidates([nb(LARYNX)], ancestry)] == [DISEASE]
+
+
+def test_neighbours_outside_the_allowed_set_give_no_candidates(ancestry):
+    assert rank_parent_candidates([], ancestry) == []
+    assert rank_parent_candidates([nb(999)], ancestry) == []
+
+
+# ── usable neighbours ───────────────────────────────────────────────────────
+
+
+def test_usable_neighbours_drop_source_and_descendants_and_keep_top_n(monkeypatch):
     calls = {}
 
     def fake_descendants(ancestor_ids, candidate_ids, conn, schema):
         calls["descendants"] = (sorted(ancestor_ids), sorted(candidate_ids))
         return {500: {500, 501}}
 
-    def fake_ancestry(concept_ids, conn, schema, settings):
-        calls["ancestry"] = set(concept_ids)
-        return ancestry
-
     monkeypatch.setattr(ps, "fetch_descendants", fake_descendants)
-    monkeypatch.setattr(ps, "fetch_primitive_ancestry", fake_ancestry)
-    monkeypatch.setattr(ps, "fetch_root_concept", lambda conn, schema, settings: PRIMITIVES[CF])
-    return calls
-
-
-def make_settings(**overrides) -> ParentSelectionConfig:
-    values = {"num_neighbours": 3, "candidate_pool_size": 10, "neighbour_cache_file": ""}
-    values.update(overrides)
-    return ParentSelectionConfig(**values)
-
-
-def test_build_map_excludes_source_and_descendants_and_falls_back(patched_vocab):
-    raw_results = [
-        {"source_concept_id": 500, "source_term": "larynx thing"},
-        {"source_concept_id": 600, "source_term": "orphan"},
-        {"source_concept_id": None, "source_key": "ICD10:X1", "source_term": "new term"},
-    ]
+    entries = [(500, "larynx thing"), (600, "orphan"), ("ICD10:X1", "new term")]
     neighbours = {
-        # Self (500) and a descendant (501) would leak the answer; 102 at 0.3 is below min_similarity.
-        "larynx thing": [nb(500, 1.0), nb(501, 0.95), nb(101), nb(102, 0.3), nb(103, 0.85), nb(102, 0.84)],
-        "orphan": [],
-        "new term": [nb(104), nb(104)],
+        # Self (500) and a descendant (501) would leak the answer.
+        "larynx thing": [nb(500, 1.0), nb(501, 0.95), nb(101), nb(102, 0.3), nb(103)],
+        "new term": [nb(500), nb(104)],
     }
 
-    stated, details = ps.build_stated_parents_map(raw_results, None, "vocab", make_settings(), neighbours=neighbours)
+    usable = ps.usable_neighbours(entries, neighbours, None, "vocab", make_settings(num_neighbours=2))
 
-    assert stated == {500: ["1003"], 600: ["404684003"], "ICD10:X1": ["1005"]}
-    assert 500 not in patched_vocab["ancestry"] and 501 not in patched_vocab["ancestry"]
-    rows = details.set_index("source_concept_id")
-    assert rows.loc[500, "num_neighbours"] == 3
-    assert not rows.loc[500, "is_fallback"]
-    assert rows.loc[600, "is_fallback"]
-    assert list(details.columns) == [
-        "source_concept_id", "source_term", "parent_rank", "parent_concept_id", "parent_concept_code",
-        "parent_concept_name", "parent_depth", "support", "num_neighbours", "is_fallback",
-    ]
+    assert [n.concept_id for n in usable[500]] == [101, 102]
+    assert usable[600] == []
+    # Only integer keys are OMOP concepts that can leak.
+    assert [n.concept_id for n in usable["ICD10:X1"]] == [500, 104]
+    assert calls["descendants"] == ([500, 600], [101, 102, 103, 104, 500, 501])
 
 
-def test_build_map_without_leakage_guard_keeps_source_neighbours(patched_vocab):
-    raw_results = [{"source_concept_id": 101, "source_term": "t"}]
-    neighbours = {"t": [nb(LARYNX)]}
+def test_usable_neighbours_without_leakage_guard_keep_source(monkeypatch):
+    monkeypatch.setattr(ps, "fetch_descendants", lambda *args: pytest.fail("no exclusion expected"))
 
-    stated, _ = ps.build_stated_parents_map(
-        raw_results, None, "vocab", make_settings(exclude_source_descendants=False), neighbours=neighbours
+    usable = ps.usable_neighbours(
+        [(101, "t")], {"t": [nb(101), nb(102)]}, None, "vocab", make_settings(exclude_source_descendants=False)
     )
 
-    assert "descendants" not in patched_vocab
-    assert stated == {101: ["64572001"]}
+    assert [n.concept_id for n in usable[101]] == [101, 102]
 
 
 # ── neighbour retrieval and cache ───────────────────────────────────────────
@@ -234,18 +165,43 @@ def test_classify_parents(ancestry, predicted, expected, outcome):
 
 
 def test_evaluate_stated_parents(monkeypatch, ancestry):
-    monkeypatch.setattr(evaluator, "fetch_primitive_ancestry", lambda ids_, conn, schema, settings: ancestry)
-    details = pd.DataFrame(
-        [
-            {"source_concept_id": 101, "source_term": "a", "parent_concept_id": LARYNX, "parent_concept_name": "L"},
-            {"source_concept_id": 103, "source_term": "b", "parent_concept_id": CF, "parent_concept_name": "CF"},
-        ]
+    situation = 9
+    situation_ancestry = PrimitiveAncestry(
+        concepts={situation: PrimitiveConcept(situation, "243796009", "Situation with explicit context", 0)},
+        ancestors={900: {situation}, situation: set()},
     )
+    monkeypatch.setattr(
+        evaluator,
+        "fetch_primitive_ancestry",
+        lambda ids_, conn, schema, settings: situation_ancestry if settings.root_concept_id == situation else ancestry,
+    )
+    monkeypatch.setattr(evaluator, "fetch_concept_info", lambda ids_, conn, schema: {
+        101: ConceptInfo(101, "c101", "a", "disorder"),
+        900: ConceptInfo(900, "c900", "e", "situation"),
+    })
+    selections = pd.DataFrame(
+        [
+            {"source_concept_id": 101, "source_term": "a", "selected_parent_concept_ids": f"{LARYNX}",
+             "selected_parent_concept_names": "L", "semantic_tag": "disorder"},
+            {"source_concept_id": 103, "source_term": "b", "selected_parent_concept_ids": f"{CF}",
+             "selected_parent_concept_names": "CF", "semantic_tag": "finding"},
+            {"source_concept_id": 104, "source_term": "c", "selected_parent_concept_ids": "",
+             "selected_parent_concept_names": "", "semantic_tag": ""},
+            {"source_concept_id": None, "source_term": "d", "selected_parent_concept_ids": f"{LARYNX}",
+             "selected_parent_concept_names": "L", "semantic_tag": "disorder"},
+            {"source_concept_id": 900, "source_term": "e", "selected_parent_concept_ids": f"{situation}",
+             "selected_parent_concept_names": "Situation with explicit context", "semantic_tag": "situation"},
+        ]
+    ).astype({"source_concept_id": "Int64"})
 
-    result = evaluator.evaluate_stated_parents(details, None, "vocab", make_settings())
+    result = evaluator.evaluate_stated_parents(selections, None, "vocab", make_settings(situation_root_concept_id=situation))
 
-    assert result.set_index("source_concept_id")["outcome"].to_dict() == {101: "exact", 103: "too_general"}
-    assert result.set_index("source_concept_id").loc[103, "reference_parents"] == "Neoplastic disease"
+    assert result["outcome"].tolist() == ["exact", "too_general", "no_selection", "no_reference", "exact"]
+    assert result.loc[1, "reference_parents"] == "Neoplastic disease"
+    assert result.loc[1, "reference_parent_ids"] == str(NEOPLASM)
+    assert result.loc[4, "reference_parents"] == "Situation with explicit context"
+    assert result["reference_semantic_tag"].tolist() == ["disorder", "", "", "", "situation"]
+    assert result["semantic_tag"].tolist() == ["disorder", "finding", "", "disorder", "situation"]
 
 
 # ── settings ────────────────────────────────────────────────────────────────
@@ -256,8 +212,6 @@ def test_evaluate_stated_parents(monkeypatch, ancestry):
     [
         {"num_neighbours": 0},
         {"num_neighbours": 20, "candidate_pool_size": 10},
-        {"min_support": 0.0},
-        {"min_support": 1.5},
         {"max_parents": 0},
     ],
 )
@@ -271,7 +225,12 @@ def test_repo_config_parent_selection_block_loads():
     hierarchy = build_dataclass(HierarchySettings, yaml.safe_load(config_path.read_text())["hierarchy"])
 
     settings = hierarchy.parent_selection
-    assert settings.num_neighbours == 10
+    assert settings.num_neighbours == 25
     assert settings.root_concept_id == 441840
     assert settings.primitive_status_concept_id == 40642538
     assert Path(settings.neighbour_cache_file).is_absolute()
+    assert Path(settings.llm_response_folder).is_absolute()
+    assert Path(settings.semantic_tag_response_folder).is_absolute()
+    assert (settings.disease_concept_id, settings.situation_root_concept_id) == (4274025, 4086921)
+    assert "selected_parent_concept_ids" in hierarchy.prompts.parent_selection
+    assert '"semantic_tag"' in hierarchy.prompts.semantic_tag

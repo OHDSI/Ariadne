@@ -268,20 +268,31 @@ hierarchy:
     hnsw_ef_search: 1000
 
   parent_selection:
-    num_neighbours: 10
+    num_neighbours: 25
     candidate_pool_size: 50
-    min_similarity: 0.6
-    min_support: 0.5
     max_parents: 2
     root_concept_id: 441840
     primitive_status_concept_id: 40642538
     exclude_source_descendants: true
     max_workers: 4
     neighbour_cache_file: data/notebook_results/hierarchy_parent_selection_neighbours.json
+    # One cached LLM response per source term; delete this folder after changing the prompt or candidate settings.
+    llm_response_folder: data/hierarchy_parent_selection_responses
+    # One cached semantic tag (disorder / finding / situation) per source term; delete after changing the tag prompt.
+    semantic_tag_response_folder: data/hierarchy_semantic_tag_responses
+    # Disease (disorder), SNOMED 64572001: added as a parent when a term tagged disorder has no parent at or below it.
+    disease_concept_id: 4274025
+    # Situation with explicit context, SNOMED 243796009: stated parent of terms tagged situation that have context attributes.
+    situation_root_concept_id: 4086921
 
   evaluation:
     output_dir: "data/notebook_results"
     max_workers: 4
+
+  # ELK classification with the snomed-owl-toolkit; the release determines which SNOMED version results refer to.
+  classification:
+    base_release_zip: data/snomed_releases/SnomedCT_InternationalRF2_PRODUCTION_20260201T120000Z.zip
+    toolkit_jar: tools/snomed-owl-toolkit-5.3.0-executable.jar
 
   # SNOMED CT attributes used by the hierarchy pipeline:
   # pipeline key -> SNOMED attribute concept (RF2 typeId) and OHDSI relationship_id.
@@ -299,7 +310,7 @@ hierarchy:
     finding_asso_with:            {attribute_id: 47429007,  ohdsi_relationship: "Finding asso with"}
     interprets:                   {attribute_id: 363714003, ohdsi_relationship: "Has interprets"}
     interpretation:               {attribute_id: 363713009, ohdsi_relationship: "Has interpretation"}
-    associated_finding:           {attribute_id: 246090004, ohdsi_relationship: "Has asso finding"}  # not extracted yet
+    associated_finding:           {attribute_id: 246090004, ohdsi_relationship: "Has asso finding"}
     finding_context:              {attribute_id: 408729009, ohdsi_relationship: "Has finding context"}
     temporal_context:             {attribute_id: 408731000, ohdsi_relationship: "Has temporal context"}
     subject_relationship_context: {attribute_id: 408732007, ohdsi_relationship: "Has relat context"}
@@ -534,6 +545,7 @@ hierarchy:
               "finding_context": [{"concept_id": "123456", "concept_name": "name"}],
               "subject_relationship_context": [{"concept_id": "123456", "concept_name": "name"}],
               "temporal_context": [{"concept_id": "123456", "concept_name": "name"}],
+              "associated_finding": [{"concept_id": "123456", "concept_name": "name"}],
               "during": null,
               "occurs_after": null,
               "due_to": null,
@@ -541,3 +553,23 @@ hierarchy:
           },
           "reasoning": "Brief explanation of candidate selection, noting any rejected candidates and why."
       }
+
+    parent_selection: >-
+      You are selecting proximal primitive SNOMED parent concept(s) from listed candidates.
+      Source term must logically inherit properties from the selected parent(s).
+      Avoid choosing a narrower clinical subtype when a broader primitive parent better matches the target abstraction.
+      Return JSON only with this schema:
+      {"selected_parent_concept_ids":[int], "reasoning":string, "contrast_with_top_consensus":string}.
+      Rules: select 1 or 2 candidate IDs; keep reasoning to 1-2 short sentences; include candidate evidence
+      (supporting-neighbour counts) in reasoning; if you do not select a top-consensus candidate,
+      explain why in contrast_with_top_consensus; for two parents, prefer distinct branches over near-duplicates.
+      Self-check before responding: IDs exist in candidate list, JSON is valid, and source term is logically subsumed by selected parent(s).
+
+    semantic_tag: |-
+      You classify a clinical term by the SNOMED CT semantic tag it would get: disorder, finding or situation.
+
+      - disorder: a clinical state that is always and necessarily abnormal and has an underlying pathological (disease) process. It persists over time, also while treated, in remission or inactive, and may be a propensity to abnormal states. Typical: diseases, injuries, congenital anomalies, neoplasms, poisonings, complications.
+      - finding: an observation, judgment or assessment of the patient. It may be normal, may exist only at the time it is observed, and is not defined by an underlying disease process. Typical: signs, symptoms, examination and test results, observed functional states (e.g. 'Headache', 'Swelling of ankle', 'Finding of blood pressure').
+      - situation: the term carries explicit context that changes its meaning away from 'this condition is present now in the patient': it concerns someone other than the patient (family history), the past (history of), is absent or excluded, suspected or possible, explicitly confirmed, at risk, planned or not done.
+
+      Return JSON only: {"semantic_tag": "disorder" | "finding" | "situation", "reason": "<one sentence>"}

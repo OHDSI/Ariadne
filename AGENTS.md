@@ -22,6 +22,7 @@
   - OpenAI/Azure/LM Studio via `src/ariadne/utils/gen_ai_api.py` for embeddings + LLM calls.
 - spaCy model `en_core_web_sm` must be installed for term normalization (`TermNormalizer`).
 - SNOMED CT MRCM refset snapshots (Domain, AttributeDomain, AttributeRange) in `data/mrcm/` (copied from the SNOMED RF2 release `Snapshot/Refset/Metadata/`) for attribute validation.
+- Classification needs Java 17+, the snomed-owl-toolkit JAR (`tools/`) and a SNOMED CT RF2 snapshot ZIP (`data/snomed_releases/`); both paths are set in `hierarchy.classification`.
 
 ## Developer Workflows (Observed)
 - Install package in editable mode from repo root: `pip install -e .` (see `README.md`).
@@ -41,6 +42,9 @@
   - final: `mapped_concept_id`, `mapped_concept_name`, `mapped_rationale`, optional `map_method` (`verbatim`, `decision_model`, `llm`)
 - Paths in config are relative to project root through `resolve_path(...)` in `src/ariadne/utils/utils.py`.
 - Hierarchy role groups: `result["role_groups"] = [{"group": n, "members": [{attribute, concept_id, concept_name, concept_code}]}]` built by `group_attributes(...)` (`src/ariadne/hierarchy/role_grouper.py`); `result["attributes"]` stays flat for evaluation, and evaluator rows carry `relationship_groups` (e.g. `"1;2"`) used by the RF2 exporter. Grouping rules live in `hierarchy.mrcm.grouping`; `regroup_results(...)` regroups cached results without LLM calls; `validate_role_groups(...)` (`mrcm_validator.py`) reports violations.
+- Stated parents: `select_stated_parents_llm(...)` (`src/ariadne/hierarchy/llm_parent_selector.py`) shows an LLM the neighbours' proximal primitive parents (`rank_parent_candidates(...)` in `parent_selector.py`) and returns `(stated_parents_map, selections)` for `export_to_rf2(stated_parent=...)` and `evaluate_stated_parents(...)`. Responses are cached per source in `hierarchy.parent_selection.llm_response_folder` (delete after prompt/candidate changes; failures are not cached). The system prompt is `hierarchy.prompts.parent_selection`; the user prompt (`build_user_prompt`) also says "Select 1 or 2".
+- Semantic tags: `tag_terms(...)` (`src/ariadne/hierarchy/semantic_tagger.py`, prompt `hierarchy.prompts.semantic_tag`, cache `parent_selection.semantic_tag_response_folder`) tags each term disorder/finding/situation before parent selection. Situation + extracted context attributes → parent `situation_root_concept_id` (no parent LLM call); disorder without a parent at/below Disease → `disease_concept_id` added beyond `max_parents`. `evaluate_stated_parents` also looks for references under the situation root and reports `reference_semantic_tag` (OMOP concept class).
+- Classification results: never read raw *Is a* rows (the toolkit writes an artifact *Is a* between equivalent concepts and reroutes their children). Rebuild with `ClassifiedHierarchy` (`src/ariadne/hierarchy/classifier.py`: release inferred *Is a* − inactivated + new, equivalence groups merged into nodes). `evaluate_classification(...)` (`src/ariadne/evaluation/hierarchy_classification_evaluator.py`) labels each held-out concept `equivalent`/`broad`/`narrow`/`unrelated` (generated relative to original) or `not_classified`/`no_reference`, with `distance` and `success`.
 
 ## Guardrails for Changes
 - Keep YAML keys in sync with the settings dataclass field names in `src/ariadne/utils/settings.py` (built by `Config` in `src/ariadne/utils/config.py` via `build_dataclass`).

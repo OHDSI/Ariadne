@@ -28,6 +28,7 @@ Relationship type IDs come from ``hierarchy.attributes`` in the config
 from __future__ import annotations
 
 import logging
+import shutil
 import uuid
 import zipfile
 from collections import defaultdict
@@ -228,7 +229,7 @@ def export_to_rf2(
         module_id: SNOMED module concept ID (default: SNOMED CT core module).
         stated_parent: Either a single SCTID ``int`` applied to all concepts,
             or a ``dict[omop_concept_id, list[sctid_str]]`` for per-concept
-            parents (output of ``build_stated_parents_map``).  Defaults to
+            parents (output of ``select_stated_parents_llm``).  Defaults to
             404684003 (Clinical finding).
         rel_group: Relationship group used for rows without
             ``relationship_groups`` (default: 1 — grouped). Pass 0 for ungrouped.
@@ -245,6 +246,8 @@ def export_to_rf2(
     """
     date = date or datetime.today().strftime("%Y%m%d")
     output_dir = Path(output_dir)
+    # Files from an earlier export (e.g. another date) would otherwise end up in the ZIP.
+    shutil.rmtree(output_dir / "Delta", ignore_errors=True)
     term_dir = output_dir / "Delta" / "Terminology"
     term_dir.mkdir(parents=True, exist_ok=True)
     refset_content_dir = output_dir / "Delta" / "Refset" / "Content"

@@ -20,16 +20,25 @@ Usage::
     from ariadne.hierarchy.classifier import classify_delta, parse_classification_results
 
     results_zip = classify_delta("data/rf2_output/snomed_delta_20260404.zip")
-    new_is_a, removed = parse_classification_results(results_zip)
+    new_is_a, removed, equiv_df = parse_classification_results(results_zip)
+
+    # Full hierarchy after classification, with equivalent concepts merged
+    release = load_release_hierarchy("SnomedCT_InternationalRF2_...zip")
+    hierarchy = ClassifiedHierarchy.from_results(release, results_zip)
 """
 from __future__ import annotations
 
+import csv
 import glob
 import logging
 import os
 import subprocess
 import zipfile
+from collections import defaultdict
+from dataclasses import dataclass
+from functools import cached_property
 from pathlib import Path
+from typing import Callable, Mapping
 
 import pandas as pd
 
@@ -377,3 +386,218 @@ def parse_classification_results(
     )
 
     return new_is_a, removed, equiv_df
+
+
+# ---------------------------------------------------------------------------
+# Hierarchy after classification
+# ---------------------------------------------------------------------------
+
+DEFINITION_STATUS = {
+    "900000000000073002": "fully_defined",
+    "900000000000074008": "primitive",
+}
+
+
+@dataclass
+class ReleaseHierarchy:
+    """Active inferred *Is a* edges and definition status of a SNOMED CT release.
+
+    Attributes:
+        is_a: Active inferred *Is a* rows with columns ``id``, ``sourceId``, ``destinationId``.
+        definition_status: Active concept ID -> ``"fully_defined"`` or ``"primitive"``.
+    """
+
+    is_a: pd.DataFrame
+    definition_status: dict[str, str]
+
+    @cached_property
+    def _parents(self) -> dict[str, set[str]]:
+        parents: dict[str, set[str]] = defaultdict(set)
+        for source, destination in self.is_a[["sourceId", "destinationId"]].itertuples(index=False):
+            parents[source].add(destination)
+        return parents
+
+    def parents(self, concept_id: str) -> set[str]:
+        """Direct inferred parents of *concept_id* in the release."""
+        return set(self._parents.get(concept_id, ()))
+
+
+def _snapshot_member(zf: zipfile.ZipFile, prefix: str) -> str:
+    names = [n for n in zf.namelist() if Path(n).name.startswith(prefix) and n.endswith(".txt")]
+    if not names:
+        raise FileNotFoundError(f"No '{prefix}*.txt' file found in {zf.filename}")
+    return names[0]
+
+
+def load_release_hierarchy(base_snomed_zip: str | Path | None = None) -> ReleaseHierarchy:
+    """Read the inferred *Is a* hierarchy and definition statuses from an RF2 snapshot ZIP.
+
+    Args:
+        base_snomed_zip: The release used for classification.  Falls back to the
+            ``SNOMED_BASE_RELEASE_ZIP`` env var.
+    """
+    base = _base_release(str(base_snomed_zip) if base_snomed_zip else None)
+    with zipfile.ZipFile(base) as zf:
+        with zf.open(_snapshot_member(zf, "sct2_Concept_Snapshot")) as f:
+            concepts = pd.read_csv(
+                f, sep="\t", dtype=str, quoting=csv.QUOTE_NONE,
+                usecols=["id", "active", "definitionStatusId"],
+            )
+        with zf.open(_snapshot_member(zf, "sct2_Relationship_Snapshot")) as f:
+            chunks = pd.read_csv(
+                f, sep="\t", dtype=str, quoting=csv.QUOTE_NONE,
+                usecols=["id", "active", "sourceId", "destinationId", "typeId"],
+                chunksize=1_000_000,
+            )
+            is_a = pd.concat(
+                chunk.loc[
+                    (chunk["active"] == "1") & (chunk["typeId"] == IS_A_TYPE_ID),
+                    ["id", "sourceId", "destinationId"],
+                ]
+                for chunk in chunks
+            )
+    active = concepts[concepts["active"] == "1"]
+    status = dict(zip(active["id"], active["definitionStatusId"].map(DEFINITION_STATUS)))
+    logger.info("Release hierarchy: %d active concepts, %d inferred 'Is a' edges.", len(status), len(is_a))
+    return ReleaseHierarchy(is_a=is_a.reset_index(drop=True), definition_status=status)
+
+
+Node = frozenset[str]
+
+
+class ClassifiedHierarchy:
+    """The inferred hierarchy after classification, with equivalent concepts merged into nodes.
+
+    The results ZIP only lists changes, so the hierarchy is rebuilt as the release's inferred
+    *Is a* edges, minus the inactivated ones, plus the new ones.
+
+    snomed-owl-toolkit also writes an *Is a* edge (in either direction) between equivalent
+    concepts, and reroutes the children of an equivalent base concept through its new twin.
+    Merging each EquivalentConceptSimpleMap group into one node and ignoring edges inside a
+    node removes both artifacts, so always navigate through :meth:`node`, :meth:`parents`
+    and :meth:`children` instead of reading the raw *Is a* rows.
+    """
+
+    def __init__(
+        self,
+        release: ReleaseHierarchy,
+        new_is_a: pd.DataFrame,
+        removed: pd.DataFrame,
+        equiv_df: pd.DataFrame,
+    ) -> None:
+        self.release = release
+        removed_ids = set(removed["id"].dropna()) if "id" in removed.columns else set()
+        base = release.is_a
+        edges = pd.concat([
+            base.loc[~base["id"].isin(removed_ids), ["sourceId", "destinationId"]],
+            new_is_a[["sourceId", "destinationId"]],
+        ])
+        self._up: dict[str, set[str]] = defaultdict(set)
+        self._down: dict[str, set[str]] = defaultdict(set)
+        for source, destination in edges.itertuples(index=False):
+            self._up[source].add(destination)
+            self._down[destination].add(source)
+
+        self._nodes: dict[str, Node] = {}
+        if len(equiv_df):
+            for members in equiv_df.groupby("mapTarget")["referencedComponentId"].agg(frozenset):
+                for member in members:
+                    self._nodes[member] = members
+
+    @classmethod
+    def from_results(cls, release: ReleaseHierarchy, results_zip: str | Path) -> ClassifiedHierarchy:
+        """Build the hierarchy from a ``classification-results-*.zip``."""
+        return cls(release, *parse_classification_results(results_zip))
+
+    def node(self, concept_id: str) -> Node:
+        """The equivalence group containing *concept_id* (a singleton if it has no equivalents)."""
+        return self._nodes.get(concept_id, frozenset([concept_id]))
+
+    def parents(self, node: Node) -> set[Node]:
+        """Direct parent nodes of *node*."""
+        return {self.node(p) for m in node for p in self._up.get(m, ()) if p not in node}
+
+    def children(self, node: Node) -> set[Node]:
+        """Direct child nodes of *node*."""
+        return {self.node(c) for m in node for c in self._down.get(m, ()) if c not in node}
+
+    def _distance(self, node: Node, target: str, step: Callable[[Node], set[Node]]) -> int | None:
+        frontier, seen, depth = {node}, {node}, 0
+        while frontier:
+            depth += 1
+            next_frontier: set[Node] = set()
+            for current in frontier:
+                for neighbour in step(current):
+                    if target in neighbour:
+                        return depth
+                    if neighbour not in seen:
+                        seen.add(neighbour)
+                        next_frontier.add(neighbour)
+            frontier = next_frontier
+        return None
+
+    def levels_up(self, node: Node, target: str) -> int | None:
+        """Levels from *node* up to the ancestor containing *target*; ``None`` if not an ancestor."""
+        return self._distance(node, target, self.parents)
+
+    def levels_down(self, node: Node, target: str) -> int | None:
+        """Levels from *node* down to the descendant containing *target*; ``None`` if not a descendant."""
+        return self._distance(node, target, self.children)
+
+
+def classified_relationships(
+    hierarchy: ClassifiedHierarchy,
+    id_map: pd.DataFrame,
+    names: Mapping[str, str] | None = None,
+) -> pd.DataFrame:
+    """Relationships of each exported concept after classification, read from merged nodes.
+
+    - ``Is a``: members of each direct parent node.
+    - ``Subsumes``: members of each direct child node.
+    - ``Maps to``: the other members of the concept's own equivalence group.
+
+    Targets that are themselves exported concepts are reported by their source ID
+    (``omop_concept_id``) and source term; other targets by SCTID, named via *names*
+    (falling back to the SCTID).
+
+    Args:
+        hierarchy: The classified hierarchy.
+        id_map: ``export_to_rf2`` ID mapping (``omop_concept_id``, ``synthetic_sctid``, ``concept_name``).
+        names: SCTID -> display name for base concepts.
+
+    Returns:
+        DataFrame with ``source_concept_id``, ``source_term``, ``relationship_id``,
+        ``target_concept_code``, ``target_concept_name``.
+    """
+    names = names or {}
+    synth_to_source = dict(zip(id_map["synthetic_sctid"].astype(str), id_map["omop_concept_id"].astype(str)))
+    source_terms = dict(zip(id_map["omop_concept_id"].astype(str), id_map["concept_name"].astype(str)))
+
+    def target(code: str) -> tuple[str, str]:
+        if code in synth_to_source:
+            source_id = synth_to_source[code]
+            return source_id, source_terms.get(source_id, source_id)
+        return code, names.get(code, code)
+
+    rows = []
+    for synth, source_id in synth_to_source.items():
+        node = hierarchy.node(synth)
+        related = [
+            ("Is a", [m for parent in hierarchy.parents(node) for m in parent]),
+            ("Subsumes", [m for child in hierarchy.children(node) for m in child]),
+            ("Maps to", [m for m in node if m != synth]),
+        ]
+        for relationship_id, codes in related:
+            for code in sorted(codes):
+                target_code, target_name = target(code)
+                rows.append({
+                    "source_concept_id": source_id,
+                    "source_term": source_terms.get(source_id, source_id),
+                    "relationship_id": relationship_id,
+                    "target_concept_code": target_code,
+                    "target_concept_name": target_name,
+                })
+    return pd.DataFrame(rows, columns=[
+        "source_concept_id", "source_term", "relationship_id",
+        "target_concept_code", "target_concept_name",
+    ])

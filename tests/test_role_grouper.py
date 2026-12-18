@@ -1,5 +1,6 @@
 """Tests for role grouping and its use downstream (evaluator rows, RF2 export, extractor)."""
 
+import zipfile
 from dataclasses import replace
 from types import SimpleNamespace
 from typing import cast
@@ -297,6 +298,18 @@ def test_export_without_relationship_groups_uses_rel_group(tmp_path):
 
     assert _owl_lines(tmp_path / "grouped")[0].count(":609096000") == 1
     assert ":609096000" not in _owl_lines(tmp_path / "ungrouped")[0]
+
+
+def test_export_replaces_files_from_an_earlier_export(tmp_path):
+    df = pd.DataFrame([
+        {"source_concept_id": 1, "source_term": "t", "predicted_target_concept_code": "1",
+         "attribute_category": "Has finding site"},
+    ])
+    export_to_rf2(df, tmp_path, hierarchy_settings=HIERARCHY, date="20260301")
+    zip_path, _ = export_to_rf2(df, tmp_path, hierarchy_settings=HIERARCHY, date="20260302")
+
+    with zipfile.ZipFile(zip_path) as zf:
+        assert not [name for name in zf.namelist() if "20260301" in name]
 
 
 # ── Extractor integration ─────────────────────────────────────────────────────

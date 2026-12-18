@@ -295,19 +295,18 @@ class RetrievalConfig:
 
 @dataclass
 class ParentSelectionConfig:
-    """Stated-parent selection by primitive-ancestor consensus of nearest SNOMED neighbours.
+    """Stated-parent selection: an LLM picks primitive parents proposed by the nearest SNOMED neighbours.
 
-    Candidate parents are the primitive descendants of ``root_concept_id``. The root itself is the
-    fallback parent.
+    Candidate parents are the proximal primitive parents of the neighbours, restricted to the primitive
+    descendants of ``root_concept_id``. A semantic tag (disorder / finding / situation) per term adds
+    Disease for disorders and sends situations to ``situation_root_concept_id``.
     """
 
-    # Nearest standard SNOMED concepts that vote on the parent.
-    num_neighbours: int = 10
+    # Nearest standard SNOMED concepts whose primitive parents become candidates.
+    num_neighbours: int = 25
     # Concepts retrieved per term before exclusions; at least num_neighbours.
     candidate_pool_size: int = 40
-    min_similarity: float = 0.6
-    # Minimum similarity-weighted share of neighbours that must sit under a candidate parent.
-    min_support: float = 0.5
+    # Maximum number of parent IDs kept from an LLM answer.
     max_parents: int = 2
     # OMOP concept_id of the root of the allowed parent set (441840 = Clinical finding).
     root_concept_id: int = 441840
@@ -315,21 +314,33 @@ class ParentSelectionConfig:
     primitive_status_concept_id: int = 40642538
     # Evaluation guard: drop the source concept and its descendants from neighbours and parents.
     exclude_source_descendants: bool = True
-    # Concurrent neighbour searches (one database connection each).
+    # Concurrent neighbour searches (one database connection each) and concurrent LLM calls.
     max_workers: int = 4
     neighbour_cache_file: str = "data/notebook_results/hierarchy_parent_selection_neighbours.json"
+    # One cached LLM response per source term; delete after changing the prompt or candidate settings.
+    llm_response_folder: str = "data/hierarchy_parent_selection_responses"
+    # One cached semantic tag (disorder / finding / situation) per source term; delete after changing the tag prompt.
+    semantic_tag_response_folder: str = "data/hierarchy_semantic_tag_responses"
+    # OMOP concept_id of Disease (disorder) (64572001): added as a parent when a term tagged disorder has no
+    # selected parent at or below it.
+    disease_concept_id: int = 4274025
+    # OMOP concept_id of Situation with explicit context (243796009): stated parent of terms tagged situation that
+    # have context attributes, and the second root for reference parents in evaluation.
+    situation_root_concept_id: int = 4086921
 
     def __post_init__(self) -> None:
         if self.num_neighbours < 1:
             raise ValueError("parent_selection.num_neighbours must be >= 1.")
         if self.candidate_pool_size < self.num_neighbours:
             raise ValueError("parent_selection.candidate_pool_size must be >= num_neighbours.")
-        if not 0.0 < self.min_support <= 1.0:
-            raise ValueError("parent_selection.min_support must be in (0, 1].")
         if self.max_parents < 1:
             raise ValueError("parent_selection.max_parents must be >= 1.")
         if self.neighbour_cache_file:
             self.neighbour_cache_file = resolve_path(self.neighbour_cache_file)
+        if self.llm_response_folder:
+            self.llm_response_folder = resolve_path(self.llm_response_folder)
+        if self.semantic_tag_response_folder:
+            self.semantic_tag_response_folder = resolve_path(self.semantic_tag_response_folder)
 
 
 @dataclass
@@ -345,11 +356,31 @@ class EvaluationConfig:
 
 
 @dataclass
+class ClassificationConfig:
+    """Inputs for ELK classification with the snomed-owl-toolkit."""
+
+    # SNOMED CT RF2 snapshot ZIP the delta is classified against; SNOMED_BASE_RELEASE_ZIP is used when empty.
+    base_release_zip: str = ""
+    # snomed-owl-toolkit executable JAR; SNOMED_OWL_TOOLKIT_JAR is used when empty.
+    toolkit_jar: str = ""
+
+    def __post_init__(self) -> None:
+        if self.base_release_zip:
+            self.base_release_zip = resolve_path(self.base_release_zip)
+        if self.toolkit_jar:
+            self.toolkit_jar = resolve_path(self.toolkit_jar)
+
+
+@dataclass
 class PromptsConfig:
-    """Prompt templates for hierarchy extraction and candidate selection."""
+    """Prompt templates for hierarchy extraction, candidate selection, stated-parent selection and semantic tags."""
 
     extraction: str = ""
     selection: str = ""
+    # System prompt for the stated-parent LLM; used verbatim (no placeholders).
+    parent_selection: str = ""
+    # System prompt for the semantic-tag LLM (disorder / finding / situation); used verbatim.
+    semantic_tag: str = ""
 
 
 @dataclass
@@ -431,6 +462,7 @@ class HierarchySettings:
     retrieval: RetrievalConfig = field(default_factory=RetrievalConfig)
     parent_selection: ParentSelectionConfig = field(default_factory=ParentSelectionConfig)
     evaluation: EvaluationConfig = field(default_factory=EvaluationConfig)
+    classification: ClassificationConfig = field(default_factory=ClassificationConfig)
     prompts: PromptsConfig = field(default_factory=PromptsConfig)
     # The SNOMED attributes of the pipeline, keyed by pipeline attribute key (``hierarchy.attributes``).
     attributes: Dict[str, AttributeConfig] = field(default_factory=dict)

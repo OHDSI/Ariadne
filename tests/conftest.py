@@ -1,9 +1,10 @@
-"""Shared fixtures: synthetic SNOMED CT MRCM refsets and grouping settings."""
+"""Shared fixtures: synthetic SNOMED CT MRCM refsets, grouping settings and a toy primitive hierarchy."""
 
 from pathlib import Path
 
 import pytest
 
+from ariadne.hierarchy.parent_selector import PrimitiveAncestry, PrimitiveConcept
 from ariadne.utils.settings import AttributeConfig, HierarchySettings, MrcmSettings, RoleGroupingConfig
 
 _DOMAIN_HEADER = (
@@ -157,3 +158,35 @@ def make_hierarchy_settings(folder: str | Path = "data/mrcm") -> HierarchySettin
 
 def concept(concept_id, name=None, code=None) -> dict:
     return {"concept_id": concept_id, "concept_name": name or f"c{concept_id}", "concept_code": code or str(concept_id)}
+
+
+# Toy allowed parent set (primitives) and fully defined neighbours:
+#
+#   1 Clinical finding (root)
+#   ├── 2 Disease
+#   │   ├── 3 Disorder of larynx      ← 101, 102
+#   │   └── 4 Neoplastic disease      ← 103
+#   └── 5 Finding by site             ← 104
+CF, DISEASE, LARYNX, NEOPLASM, BY_SITE = 1, 2, 3, 4, 5
+PRIMITIVES = {
+    CF: PrimitiveConcept(CF, "404684003", "Clinical finding", 0),
+    DISEASE: PrimitiveConcept(DISEASE, "64572001", "Disease", 1),
+    LARYNX: PrimitiveConcept(LARYNX, "1003", "Disorder of larynx", 2),
+    NEOPLASM: PrimitiveConcept(NEOPLASM, "1004", "Neoplastic disease", 2),
+    BY_SITE: PrimitiveConcept(BY_SITE, "1005", "Finding by site", 1),
+}
+ANCESTORS = {
+    CF: set(),
+    DISEASE: {CF},
+    LARYNX: {CF, DISEASE},
+    NEOPLASM: {CF, DISEASE},
+    BY_SITE: {CF},
+    101: {CF, DISEASE, LARYNX},
+    102: {CF, DISEASE, LARYNX},
+    103: {CF, DISEASE, NEOPLASM},
+    104: {CF, BY_SITE},
+}
+
+
+def make_parent_ancestry() -> PrimitiveAncestry:
+    return PrimitiveAncestry(concepts=dict(PRIMITIVES), ancestors={k: set(v) for k, v in ANCESTORS.items()})

@@ -1,3 +1,5 @@
+from pathlib import Path
+
 import pytest
 
 from ariadne.utils.config import Config
@@ -25,5 +27,13 @@ def test_config_does_not_fallback_to_config_yaml(tmp_path, monkeypatch):
 
     with pytest.raises(FileNotFoundError):
         Config()
+
+
+def test_repo_config_classification_paths_resolve_to_project_files():
+    classification = Config().hierarchy.classification
+
+    assert Path(classification.toolkit_jar).is_file()
+    assert Path(classification.base_release_zip).is_absolute()
+    assert Path(classification.base_release_zip).name.endswith(".zip")
 
 
